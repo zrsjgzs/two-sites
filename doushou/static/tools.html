@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="logo.png">
+<title>术数速查 · 赛安馆吉祥堂</title>
+<style>
+  :root{
+    --paper:#f6f1e7; --card:#fffdf8; --ink:#2b2620; --ink2:#6b6257;
+    --cinnabar:#a43232; --cinnabar-deep:#7e2424; --line:#ddd2bd;
+    --gold:#8a6d3b; --tag-bg:#f0e8d8; --ji:#c0392b;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:15px;line-height:1.6}
+  .wrap{max-width:680px;margin:0 auto;padding:14px 14px 40px}
+  header.top{text-align:center;padding:14px 0 10px;border-bottom:2px solid var(--cinnabar);margin-bottom:12px}
+  header.top h1{font-size:20px;margin:0;letter-spacing:4px;color:var(--cinnabar-deep)}
+  header.top .sub{font-size:12px;color:var(--ink2);margin-top:4px;letter-spacing:1px}
+  header.top a{font-size:12px;color:var(--gold);text-decoration:none;letter-spacing:1px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .tabs button{flex:1 1 30%;padding:9px 4px;font-size:14px;font-family:inherit;letter-spacing:2px;
+    background:#fff;color:var(--ink2);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+  .tabs button.on{background:var(--cinnabar);color:#fff;border-color:var(--cinnabar);font-weight:bold}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;
+    margin-bottom:14px;box-shadow:0 1px 3px rgba(60,40,20,.06)}
+  .card h2{font-size:16px;margin:0 0 4px;color:var(--cinnabar-deep);letter-spacing:2px}
+  .hidden{display:none}
+  .h2note{font-size:11.5px;color:var(--ink2);margin:0 0 10px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .row>div{flex:1;min-width:130px}
+  label{display:block;font-size:12px;color:var(--ink2);margin-bottom:3px;letter-spacing:1px}
+  select,input[type=text],input[type=date],input[type=time]{
+    width:100%;padding:9px 10px;font-size:15px;font-family:inherit;color:var(--ink);
+    background:#fff;border:1px solid var(--line);border-radius:6px}
+  .btn{display:block;width:100%;padding:11px 0;font-size:16px;font-family:inherit;letter-spacing:4px;
+    background:var(--cinnabar);color:#fff;border:none;border-radius:8px;margin-top:4px;cursor:pointer}
+  .btn[disabled]{background:#b9b1a3}
+  .msg{font-size:13px;color:var(--ji);margin:6px 0;min-height:16px}
+  .out{font-size:13px;color:var(--ink);margin-top:8px}
+  .out table{width:100%;border-collapse:collapse;font-size:12.5px;margin:4px 0 10px}
+  .out th,.out td{border:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+  .out th{background:var(--tag-bg);color:var(--gold);font-weight:normal;white-space:nowrap;width:32%}
+  .out .k{font-size:13px;color:var(--cinnabar-deep);letter-spacing:1px;margin:10px 0 2px;font-weight:bold}
+  .out pre{white-space:pre-wrap;word-break:break-all;background:#faf6ec;border:1px solid var(--line);
+    border-radius:6px;padding:8px;font-size:12px;margin:4px 0}
+  footer{text-align:center;font-size:11.5px;color:var(--ink2);margin-top:16px;letter-spacing:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>术数速查</h1>
+    <div class="sub">斗首排盘 · 奇门排盘 · 玄空大卦 · 问事占断 · 术数基础</div>
+    <a href="/app/go.html">← 返回工作台</a>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button data-m="doushou" class="on">斗首排盘</button>
+    <button data-m="qimen">奇门排盘</button>
+    <button data-m="xuankong">玄空大卦</button>
+    <button data-m="wenshi">问事占断</button>
+    <button data-m="basics">术数基础</button>
+  </div>
+
+  <!-- 斗首 -->
+  <div class="card" id="p-doushou">
+    <h2>斗首四柱日课排盘</h2>
+    <div class="h2note">按坐山二十四山与用事日时，出四柱、纳甲五行与六亲（贪狼/武曲/破军/元辰）。</div>
+    <div class="row">
+      <div><label>坐山</label>
+        <input id="dsShan" list="shanList" placeholder="二十四山，如 子、艮">
+        <datalist id="shanList">
+          <option value="子"><option value="丑"><option value="艮"><option value="寅"><option value="甲">
+          <option value="卯"><option value="乙"><option value="辰"><option value="巽"><option value="巳">
+          <option value="丙"><option value="午"><option value="丁"><option value="未"><option value="坤">
+          <option value="申"><option value="庚"><option value="酉"><option value="辛"><option value="戌">
+          <option value="乾"><option value="亥"><option value="壬"><option value="癸">
+        </datalist>
+      </div>
+      <div><label>用事日期</label><input type="date" id="dsDate"></div>
+      <div><label>用事时辰</label><input type="time" id="dsHour" value="09:00"></div>
+    </div>
+    <button class="btn" id="dsGo">排 盘</button>
+    <div class="msg" id="dsMsg"></div>
+    <div class="out" id="dsOut"></div>
+  </div>
+
+  <!-- 奇门 -->
+  <div class="card hidden" id="p-qimen">
+    <h2>奇门排盘（转盘奇门 · 拆补定局）</h2>
+    <div class="h2note">先按公历时刻定局（节气/符头/元/阴阳遁），再排九宫、九星、八门、八神。</div>
+    <div class="row">
+      <div><label>日期</label><input type="date" id="qmDate"></div>
+      <div><label>时辰</label><input type="time" id="qmHour" value="09:00"></div>
+    </div>
+    <button class="btn" id="qmGo">定 局 并 排 盘</button>
+    <div class="msg" id="qmMsg"></div>
+    <div class="out" id="qmOut"></div>
+  </div>
+
+  <!-- 玄空 -->
+  <div class="card hidden" id="p-xuankong">
+    <h2>玄空大卦</h2>
+    <div class="h2note">六十四卦卦运全表与单卦查询（二元八运 / 三元九运）。</div>
+    <div class="row">
+      <div><label>卦名（可留空看全表）</label><input type="text" id="xkName" placeholder="如 乾、坤、既济"></div>
+      <div><label>运（选填）</label><input type="text" id="xkYun" placeholder="如 一运、八运"></div>
+    </div>
+    <button class="btn" id="xkGo">查 询</button>
+    <div class="msg" id="xkMsg"></div>
+    <div class="out" id="xkOut"></div>
+  </div>
+
+  <!-- 问事 -->
+  <div class="card hidden" id="p-wenshi">
+    <h2>问事占断（奇门用神）</h2>
+    <div class="h2note">一句事由 + 起局时刻，取用神落宫作参考判断；属民俗参考，不作决策依据。</div>
+    <div class="row">
+      <div style="flex:1 1 100%"><label>问事内容</label><input type="text" id="wsQ" placeholder="如：这单生意能不能谈成"></div>
+    </div>
+    <div class="row">
+      <div><label>起局日期</label><input type="date" id="wsDate"></div>
+      <div><label>起局时辰</label><input type="time" id="wsHour" value="09:00"></div>
+    </div>
+    <button class="btn" id="wsGo">起 局 占 断</button>
+    <div class="msg" id="wsMsg"></div>
+    <div class="out" id="wsOut"></div>
+  </div>
+
+  <!-- 基础 -->
+  <div class="card hidden" id="p-basics">
+    <h2>术数基础查典</h2>
+    <div class="h2note">十主题：阴阳 / 四象廿八宿 / 正五行 / 双山五行 / 五虎遁 / 五子遁 / 五运六气 / 先后天八卦 / 河图洛书 / 十二长生。</div>
+    <div class="row">
+      <div><label>主题</label><select id="bsTopic"></select></div>
+    </div>
+    <button class="btn" id="bsGo">查 典</button>
+    <div class="msg" id="bsMsg"></div>
+    <div class="out" id="bsOut"></div>
+  </div>
+
+  <footer>课由择日师排定，本页仅作查典与排盘辅助，吉凶仍请主家斟酌。</footer>
+</div>
+
+<script>
+var BASE = "";  // 同源
+var $ = function(id){ return document.getElementById(id); };
+
+function today(){
+  var d = new Date();
+  var p = function(n){ return (n < 10 ? "0" : "") + n; };
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+["dsDate","qmDate","wsDate"].forEach(function(id){ $(id).value = today(); });
+
+/* ---------------- 结果渲染：对象/数组 → 表格与段落 ---------------- */
+function esc(s){
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function isPlain(v){ return v === null || typeof v !== "object"; }
+function table(obj){
+  var h = '<table>';
+  Object.keys(obj).forEach(function(k){
+    var v = obj[k], val;
+    if (isPlain(v)) {
+      val = esc(v === null ? "—" : v);
+    } else if (Array.isArray(v)) {
+      if (!v.length) { val = "—"; }
+      else if (v.every(isPlain)) { val = esc(v.join(" · ")); }
+      else { val = render(v); }
+    } else {
+      val = render(v);
+    }
+    h += "<tr><th>" + esc(k) + "</th><td>" + val + "</td></tr>";
+  });
+  return h + "</table>";
+}
+function renderList(arr){
+  var h = "";
+  arr.forEach(function(item, i){
+    h += '<div class="k"># ' + (i + 1) + '</div>';
+    h += isPlain(item) ? esc(item) : render(item);
+  });
+  return h;
+}
+function render(obj){
+  if (obj === null || obj === undefined) return "—";
+  if (Array.isArray(obj)){
+    return obj.every(isPlain)
+      ? '<pre>' + esc(obj.join("\n")) + '</pre>'
+      : renderList(obj);
+  }
+  if (typeof obj === "object") {
+    if (Object.keys(obj).length === 0) return "—";
+    return table(obj);
+  }
+  return esc(obj);
+}
+function show(outEl, msgEl, data){
+  outEl.innerHTML = render(data);
+  msgEl.textContent = "";
+}
+function fail(outEl, msgEl, text){
+  outEl.innerHTML = "";
+  msgEl.textContent = text;
+}
+function call(url, opt){
+  return fetch(BASE + url, opt).then(function(r){
+    return r.text().then(function(t){
+      var j = null;
+      try { j = JSON.parse(t); } catch (e) { j = t; }
+      if (!r.ok) {
+        var d = (j && j.detail) ? j.detail : (typeof j === "string" ? j.slice(0, 200) : JSON.stringify(j).slice(0, 200));
+        throw new Error("HTTP " + r.status + "：" + d);
+      }
+      return j;
+    });
+  });
+}
+
+/* ---------------- 模块切换 ---------------- */
+var cur = "doushou";
+function pick(m){
+  cur = m;
+  ["doushou","qimen","xuankong","wenshi","basics"].forEach(function(k){
+    $("p-" + k).classList.toggle("hidden", k !== m);
+  });
+  Array.prototype.forEach.call($("tabs").children, function(b){
+    b.classList.toggle("on", b.getAttribute("data-m") === m);
+  });
+  if (m === "basics") loadTopics();
+  if (location.hash !== "#" + m) history.replaceState(null, "", "?m=" + m + "#" + m);
+}
+Array.prototype.forEach.call($("tabs").children, function(b){
+  b.onclick = function(){ pick(b.getAttribute("data-m")); };
+});
+
+/* ---------------- 斗首 ---------------- */
+$("dsGo").onclick = function(){
+  var shan = $("dsShan").value.trim(), date = $("dsDate").value, hour = $("dsHour").value || "09:00";
+  if (!shan) { fail($("dsOut"), $("dsMsg"), "请先填坐山（二十四山之一）"); return; }
+  if (!date) { fail($("dsOut"), $("dsMsg"), "请先选用事日期"); return; }
+  fail($("dsOut"), $("dsMsg"), "排盘中…");
+  call("/api/v1/doushou/paipan?shan=" + encodeURIComponent(shan) +
+       "&date=" + encodeURIComponent(date) + "&hour=" + encodeURIComponent(hour))
+    .then(function(j){ show($("dsOut"), $("dsMsg"), j); })
+    .catch(function(e){ fail($("dsOut"), $("dsMsg"), "排盘失败：" + e.message); });
+};
+
+/* ---------------- 奇门 ---------------- */
+$("qmGo").onclick = function(){
+  var date = $("qmDate").value, hour = $("qmHour").value || "09:00";
+  if (!date) { fail($("qmOut"), $("qmMsg"), "请先选日期"); return; }
+  fail($("qmOut"), $("qmMsg"), "定局中…");
+  call("/api/v1/qimen/dingju", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({date: date, time: hour})
+  }).then(function(dj){
+    $("qmOut").innerHTML = '<div class="k">一、定局</div>' + render(dj);
+    var pin = dj.paipan_input || {};
+    if (!pin.jushu) throw new Error("定局未返回局数，无法排盘");
+    $("qmMsg").textContent = "排盘中…";
+    return call("/api/v1/qimen/paipan", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(pin)
+    }).then(function(pp){
+      $("qmOut").innerHTML += '<div class="k">二、九宫盘</div>' + render(pp);
+      $("qmMsg").textContent = "";
+    });
+  }).catch(function(e){ fail($("qmOut"), $("qmMsg"), "排盘失败：" + e.message); });
+};
+
+/* ---------------- 玄空 ---------------- */
+$("xkGo").onclick = function(){
+  var name = $("xkName").value.trim(), yun = $("xkYun").value.trim();
+  fail($("xkOut"), $("xkMsg"), "查询中…");
+  var url = name ? "/api/v1/xuankong/hexagrams/" + encodeURIComponent(name)
+                 : "/api/v1/xuankong/hexagrams" + (yun ? "?yun=" + encodeURIComponent(yun) : "");
+  call(url).then(function(j){ show($("xkOut"), $("xkMsg"), j); })
+    .catch(function(e){ fail($("xkOut"), $("xkMsg"), "查询失败：" + e.message); });
+};
+
+/* ---------------- 问事 ---------------- */
+$("wsGo").onclick = function(){
+  var q = $("wsQ").value.trim(), date = $("wsDate").value, hour = $("wsHour").value || "09:00";
+  if (!q) { fail($("wsOut"), $("wsMsg"), "请先写问事内容"); return; }
+  fail($("wsOut"), $("wsMsg"), "起局中…");
+  call("/api/v1/wenshi/explain", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({question: q, date: date, time: hour})
+  }).then(function(j){ show($("wsOut"), $("wsMsg"), j); })
+    .catch(function(e){ fail($("wsOut"), $("wsMsg"), "占断失败：" + e.message); });
+};
+
+/* ---------------- 基础 ---------------- */
+var topicsLoaded = false;
+function loadTopics(){
+  if (topicsLoaded) return;
+  topicsLoaded = true;
+  call("/api/v1/basics").then(function(j){
+    var sel = $("bsTopic");
+    var list = (j.meta && j.meta.topics) || [];
+    sel.innerHTML = "";
+    list.forEach(function(t){
+      var o = document.createElement("option");
+      o.value = t; o.textContent = t;
+      sel.appendChild(o);
+    });
+    if (!list.length) fail($("bsOut"), $("bsMsg"), "未取到主题清单");
+  }).catch(function(e){ topicsLoaded = false; fail($("bsOut"), $("bsMsg"), "主题清单读取失败：" + e.message); });
+}
+$("bsGo").onclick = function(){
+  var t = $("bsTopic").value;
+  if (!t) { fail($("bsOut"), $("bsMsg"), "请先选主题"); return; }
+  fail($("bsOut"), $("bsMsg"), "查典中…");
+  call("/api/v1/basics/" + encodeURIComponent(t)).then(function(j){ show($("bsOut"), $("bsMsg"), j); })
+    .catch(function(e){ fail($("bsOut"), $("bsMsg"), "查典失败：" + e.message); });
+};
+
+/* ---------------- 入口：支持 ?m= 直达 ---------------- */
+(function(){
+  var m = (location.search.match(/[?&]m=([a-z]+)/) || [])[1] || "doushou";
+  if (["doushou","qimen","xuankong","wenshi","basics"].indexOf(m) < 0) m = "doushou";
+  pick(m);
+})();
+</script>
+</body>
+</html>

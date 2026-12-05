@@ -1,0 +1,30 @@
+services:
+  # 斗首择日03版  → neirong.dpdns.org
+  - type: web
+    name: doushou03
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: doushou
+    buildCommand: pip install -r requirements.txt
+    startCommand: python start.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: TZ
+        value: Asia/Shanghai
+
+  # 全流程 AI 创作平台（主）→ chuangzuo.dpdns.org
+  - type: web
+    name: studio
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: studio
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.1

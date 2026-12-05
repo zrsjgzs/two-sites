@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "name": "年紫白逆行外源 oracle（C.79-32 先红后绿）",
+    "purpose": "钉死「年紫白=逐年逆行（base - t_in）」。期望先于实现落地，当前顺行码下应红。",
+    "methodology": "已知例须满足：(i) 非退化——t_in % 9 != 0（对顺/逆两假设有区分力）；(ii) 外源独立——期望不得由被测实现反推。C.79-31 之败正是双犯：1684/1984 皆甲子退化例，2024 期望由错码自证。",
+    "degenerate_note": "顺逆同值 ⟺ t_in ≡ 0 (mod 9)（2 与 9 互素）。退化年顺逆同值，验了也白验，仅作文档不计入区分力。",
+    "coverage": "判别行 18/20：衍象坊 2024–2043 表中 2029 己酉(t=45)、2038 戊午(t=54) 为退化例（旧码亦过，不具方向区分力，已标 degenerate:true）；口诀例题 1984 甲子为退化基锚（钉七赤，非判别例，标 anchor:true）。故精确表述＝判别 18/20 ＋ 非退化例题序列（1985–1990/1994/1998/笔记 1865–1932/多源 2017–2025 全过）。",
+    "sources": [
+      "衍象坊《流年紫白速查表》2024–2043 附录三（20 行全文转录）",
+      "国易堂《年上起紫白歌》：上元甲子一白求，中元四绿中宫留，下元七赤居中位，逐年逆行是真宗；例题 1984七赤→1990",
+      "三僚大通书：逐年逆数顺宫游（上元甲子一白、乙丑九紫、丙寅八白）",
+      "八字帮/风水86 同载例题：1984–1990、1994=六白、1998=二黑",
+      "笔记《紫白飞星》docx：乙丑九紫/丙寅八白/壬申五黄",
+      "多源实值（≥5 源/项）：2017一白五黄南 / 2022五黄入中 / 2023四绿五黄西北 / 2024三碧五黄兑 / 2025二黑五黄艮",
+      "百度/搜狗百科《紫白期》：逐年星逆中宫始"
+    ]
+  },
+  "yanxiangfang_2024_2043": [
+    {"year": 2024, "gz": "甲辰", "center": 3, "wuhuang_gong": "兑", "erhei_gong": "东南", "distinguishing": true},
+    {"year": 2025, "gz": "乙巳", "center": 2, "wuhuang_gong": "艮", "erhei_gong": "中宫", "distinguishing": true},
+    {"year": 2026, "gz": "丙午", "center": 1, "wuhuang_gong": "离", "erhei_gong": "西北", "distinguishing": true},
+    {"year": 2027, "gz": "丁未", "center": 9, "wuhuang_gong": "坎", "erhei_gong": "正西", "distinguishing": true},
+    {"year": 2028, "gz": "戊申", "center": 8, "wuhuang_gong": "坤", "erhei_gong": "东北", "distinguishing": true},
+    {"year": 2029, "gz": "己酉", "center": 7, "wuhuang_gong": "震", "erhei_gong": "正南", "distinguishing": false, "degenerate": true},
+    {"year": 2030, "gz": "庚戌", "center": 6, "wuhuang_gong": "巽", "erhei_gong": "正北", "distinguishing": true},
+    {"year": 2031, "gz": "辛亥", "center": 5, "wuhuang_gong": "中", "erhei_gong": "西南", "distinguishing": true},
+    {"year": 2032, "gz": "壬子", "center": 4, "wuhuang_gong": "乾", "erhei_gong": "正东", "distinguishing": true},
+    {"year": 2033, "gz": "癸丑", "center": 3, "wuhuang_gong": "兑", "erhei_gong": "东南", "distinguishing": true},
+    {"year": 2034, "gz": "甲寅", "center": 2, "wuhuang_gong": "艮", "erhei_gong": "中宫", "distinguishing": true},
+    {"year": 2035, "gz": "乙卯", "center": 1, "wuhuang_gong": "离", "erhei_gong": "西北", "distinguishing": true},
+    {"year": 2036, "gz": "丙辰", "center": 9, "wuhuang_gong": "坎", "erhei_gong": "正西", "distinguishing": true},
+    {"year": 2037, "gz": "丁巳", "center": 8, "wuhuang_gong": "坤", "erhei_gong": "东北", "distinguishing": true},
+    {"year": 2038, "gz": "戊午", "center": 7, "wuhuang_gong": "震", "erhei_gong": "正南", "distinguishing": false, "degenerate": true},
+    {"year": 2039, "gz": "己未", "center": 6, "wuhuang_gong": "巽", "erhei_gong": "正北", "distinguishing": true},
+    {"year": 2040, "gz": "庚申", "center": 5, "wuhuang_gong": "中", "erhei_gong": "西南", "distinguishing": true},
+    {"year": 2041, "gz": "辛酉", "center": 4, "wuhuang_gong": "乾", "erhei_gong": "正东", "distinguishing": true},
+    {"year": 2042, "gz": "壬戌", "center": 3, "wuhuang_gong": "兑", "erhei_gong": "东南", "distinguishing": true},
+    {"year": 2043, "gz": "癸亥", "center": 2, "wuhuang_gong": "艮", "erhei_gong": "中宫", "distinguishing": true}
+  ],
+  "jueli_sequence": [
+    {"year": 1984, "center": 7, "distinguishing": false, "degenerate": true, "anchor": true, "note": "甲子·上元=t_in0，退化例（顺逆同值），基锚：钉七赤入中，非判别例"},
+    {"year": 1985, "center": 6, "distinguishing": true},
+    {"year": 1986, "center": 5, "distinguishing": true},
+    {"year": 1987, "center": 4, "distinguishing": true},
+    {"year": 1988, "center": 3, "distinguishing": true, "note": "国易堂散文例误作『二碧』，正确为三碧；口诀本身『逐年逆行』无误"},
+    {"year": 1989, "center": 2, "distinguishing": true},
+    {"year": 1990, "center": 1, "distinguishing": true},
+    {"year": 1994, "center": 6, "distinguishing": true},
+    {"year": 1998, "center": 2, "distinguishing": true, "note": "1998=戊寅（非戊午）；下元戊午=2038 且为退化例，不可作区分性已知例"}
+  ],
+  "biji": [
+    {"year": 1865, "center": 9, "distinguishing": true, "note": "乙丑九紫（上元 t_in=1）"},
+    {"year": 1866, "center": 8, "distinguishing": true, "note": "丙寅八白（上元 t_in=2）"},
+    {"year": 1932, "center": 5, "distinguishing": true, "note": "壬申五黄（中元 t_in=8）"}
+  ],
+  "duoyuan": [
+    {"year": 2017, "center": 1, "wuhuang_gong": "离", "distinguishing": true, "note": "一白入中，五黄正南（下元 t_in=33）"},
+    {"year": 2022, "center": 5, "wuhuang_gong": "中", "distinguishing": true, "note": "五黄入中（下元 t_in=38）"},
+    {"year": 2023, "center": 4, "wuhuang_gong": "乾", "distinguishing": true, "note": "四绿入中，五黄西北（下元 t_in=39）"},
+    {"year": 2024, "center": 3, "wuhuang_gong": "兑", "distinguishing": true, "note": "三碧入中，五黄正西（下元 t_in=40）"},
+    {"year": 2025, "center": 2, "wuhuang_gong": "艮", "distinguishing": true, "note": "二黑入中，五黄东北（下元 t_in=41）"}
+  ]
+}

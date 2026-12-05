@@ -1,0 +1,11 @@
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+test_*.py
+*.md
+*.log
+*.pid
+*.before_*
+Dockerfile
+.dockerignore

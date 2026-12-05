@@ -1,0 +1,9 @@
+{
+  "name": "ai-creation-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "全流程 AI 创作平台 · 多独立模型串行流水线 + LLM代理后端",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

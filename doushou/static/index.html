@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>首页 · 择日</title>
+<link rel="icon" href="logo.png">
+<style>
+  :root{
+    --paper:#f6f1e7; --card:#fffdf8; --ink:#2b2620; --ink2:#6b6257;
+    --cinnabar:#a43232; --cinnabar-deep:#7e2424; --line:#ddd2bd;
+    --gold:#8a6d3b; --gray:#4a4a4a; --tag-bg:#f0e8d8;
+    --ji:#c0392b; --ping:#8a6d1f; --zhong:#2e8b57; --blue:#2563eb;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:15px;line-height:1.6;}
+  .wrap{max-width:680px;margin:0 auto;padding:14px 14px 16px}
+  header.top{text-align:center;padding:16px 0 10px;border-bottom:2px solid var(--cinnabar);margin-bottom:10px}
+  header.top h1{font-size:21px;margin:0;letter-spacing:4px;color:var(--cinnabar-deep)}
+  .logo-img{display:block;height:64px;width:auto;margin:0 auto 8px}
+  header.top .sub{font-size:12px;color:var(--ink2);margin-top:4px;letter-spacing:1px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:14px;margin-bottom:14px;box-shadow:0 1px 3px rgba(60,40,20,.06);}
+  .card h2{font-size:16px;margin:0 0 4px;color:var(--cinnabar-deep);letter-spacing:2px}
+  .card .h2note{font-size:11.5px;color:var(--ink2);margin:0 0 12px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .row>div{flex:1;min-width:130px}
+  label{display:block;font-size:12px;color:var(--ink2);margin-bottom:3px;letter-spacing:1px}
+  label .req{color:var(--cinnabar);font-weight:bold}
+  label .opt{color:var(--gold);font-size:11px}
+  select,input[type=text],input[type=date],input[type=time]{
+    width:100%;padding:9px 10px;font-size:15px;font-family:inherit;color:var(--ink);
+    background:#fff;border:1px solid var(--line);border-radius:6px;}
+  .btn{display:block;width:100%;padding:12px 0;font-size:17px;font-family:inherit;letter-spacing:4px;
+    background:var(--cinnabar);color:#fff;border:none;border-radius:8px;margin-top:6px;cursor:pointer}
+  .btn-sc{background:linear-gradient(90deg,#b3000f,#d9202c);box-shadow:0 2px 8px rgba(150,0,10,.35);
+    font-weight:bold;border:2px solid #ffd9a0;margin-top:10px}
+  .seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .seg button{flex:1;padding:9px 0;font-size:15px;font-family:inherit;background:#fff;color:var(--ink2);border:none;}
+  .seg button.on{background:var(--cinnabar);color:#fff;font-weight:bold}
+  .bz-show{font-size:14px;color:var(--cinnabar-deep);background:#faf6ec;border:1px dashed var(--line);
+    border-radius:6px;padding:8px 10px;margin-top:6px;letter-spacing:2px}
+  .bz-show .tag{font-size:11px;color:var(--ink2);letter-spacing:0;margin-left:6px}
+  .pillars{display:flex;gap:6px;margin-top:6px}
+  .pillars .p{flex:1;text-align:center;background:#faf6ec;border:1px solid var(--line);border-radius:6px;padding:6px 2px}
+  .pillars .p .k{font-size:11px;color:var(--ink2)}
+  .pillars .p .v{font-size:16px;color:var(--cinnabar-deep);font-weight:bold;letter-spacing:1px}
+  .fam{border:1px dashed var(--line);border-radius:8px;padding:10px;margin-bottom:10px;background:#faf7f0;position:relative}
+  .fam .ft{font-size:12px;color:var(--ink2);margin-bottom:6px}
+  .fam .del{position:absolute;top:8px;right:10px;font-size:12px;color:var(--ji);cursor:pointer}
+  .addfam{font-size:13px;color:var(--gold);cursor:pointer;border:1px dashed var(--gold);
+    border-radius:6px;padding:6px;text-align:center;background:#fff;margin-top:6px}
+  details{margin-top:4px}
+  details summary{font-size:12.5px;color:var(--gold);cursor:pointer;letter-spacing:1px}
+  .cand{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:#fff}
+  .cand .top{display:flex;justify-content:space-between;align-items:center}
+  .cand .date{font-size:17px;font-weight:bold;color:var(--ink)}
+  .cand .date small{font-size:12px;color:var(--ink2);font-weight:normal;margin-left:6px}
+  .s-ji{color:var(--ji)} .s-ping{color:var(--ping)} .s-zhong{color:var(--zhong)}
+  .cand .meta{font-size:12.5px;color:var(--ink2);margin:6px 0}
+  .cand .acts{display:flex;gap:8px;margin-top:6px}
+  .cand .acts button{flex:1;padding:8px 0;font-size:14px;font-family:inherit;border-radius:6px;
+    border:1px solid var(--cinnabar);background:var(--cinnabar);color:#fff;letter-spacing:2px;cursor:pointer}
+  .ex-tag{display:inline-block;font-size:10.5px;color:#fff;background:var(--gold);border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+  /* —— 排盘推演区（2026-11-21：开始择日下一步即排盘，主法盘为主位）—— */
+  .pan-box{border:1px solid var(--line);border-left:3px solid var(--cinnabar);border-radius:6px;background:#fffdf8;margin:8px 0;padding:8px 10px}
+  .pan-box details summary{font-size:13px;color:var(--cinnabar-deep);cursor:pointer;letter-spacing:1px;font-weight:bold}
+  .pan-sub{font-size:12.5px;font-weight:normal;color:var(--ink2);margin-left:6px}
+  .pan-main-tag{display:inline-block;font-size:10.5px;color:#fff;background:var(--cinnabar);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+  .pan-aux-tag{display:inline-block;font-size:10.5px;color:var(--ink2);background:var(--tag-bg);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+  .pan-body{margin-top:8px}
+  .pan-cap{font-size:12.5px;color:var(--gold);margin:8px 0 4px;letter-spacing:1px}
+  .pan-verdict{font-size:13.5px;font-weight:bold;color:var(--cinnabar-deep);margin:6px 0;padding:6px 8px;background:#fff6ee;border-radius:6px;line-height:1.6}
+  .liu-pan{display:block;width:100%;max-width:600px;height:auto;margin:4px auto 8px}
+  .fv{border:1px solid var(--cinnabar);border-radius:8px;padding:12px;background:#fffaf4;margin-bottom:10px}
+  .scan-sum{font-size:13px;color:var(--ink2);background:#fbf6ee;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.6}
+  .scan-sum b.ok{color:var(--zhong)}
+  .badge{display:inline-block;font-size:11px;font-weight:bold;border-radius:10px;padding:1px 8px;margin-left:8px;vertical-align:middle;color:#fff}
+  .badge.st-ok{background:var(--zhong)} .badge.st-veto{background:#e8a13a}
+  .badge.st-err{background:var(--ji)} .badge.st-low{background:#b9b1a3}
+  .fv .verdict{font-size:20px;font-weight:bold;color:var(--cinnabar-deep);text-align:center;margin-bottom:8px}
+  .fv .flow{font-size:12px;color:var(--ink2);text-align:center;margin-bottom:10px}
+  .liuren-sec{border:1px dashed var(--cinnabar);border-radius:8px;padding:10px 12px;margin:10px 0;background:#fffdf8}
+  .liuren-sec h3{margin:0 0 8px;font-size:14.5px;color:var(--cinnabar-deep);letter-spacing:1px}
+  .lv-row{display:flex;align-items:flex-start;gap:8px;margin:5px 0;font-size:13.5px;line-height:1.7}
+  .lv-row>span.tag{margin-top:2px;flex:0 0 auto}
+  .lv-row ul{margin:0;padding-left:18px}
+  .tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;color:#fff;white-space:nowrap}
+  .tag-ji{background:var(--zhong)} .tag-xiong{background:var(--ji)} .tag-ping{background:var(--ping)}
+  .lv-verdict{margin-top:8px;font-size:14px;font-weight:bold;color:var(--cinnabar-deep)}
+  .lv-sub{font-size:12.5px;color:var(--gold);margin:8px 0 2px}
+  .lv-reasons ul{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink2);line-height:1.6}
+  table.tb{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+  table.tb th,table.tb td{border:1px solid var(--line);padding:6px 5px;text-align:center}
+  table.tb th{background:var(--tag-bg);color:var(--gold);font-weight:normal}
+  table.tb td.k{background:#faf6ec;white-space:nowrap;text-align:left}
+  .tie{border:2px solid var(--cinnabar-deep);border-radius:10px;padding:14px;background:#fffdf8;text-align:center}
+  .tie .tt{font-size:22px;letter-spacing:6px;color:var(--cinnabar-deep);margin:0 0 2px}
+  .tie .hp{font-size:13px;color:var(--gold);letter-spacing:4px;margin-bottom:10px}
+  .tie .gz{display:flex;gap:8px;justify-content:center;margin:8px 0}
+  .tie .gz .g{flex:1;max-width:220px;border:1px solid var(--line);border-radius:6px;padding:5px}
+  .tie .gz .g .lab{font-size:11px;color:var(--ink2)}
+  .tie .gz .g .val{font-size:15px;color:var(--cinnabar-deep);font-weight:bold;letter-spacing:1px}
+  /* 排版（2026-11-02 机主拍板）：栏目名独占一行，内容另起一行占满整行——手机上长文本不再窄栏折行 */
+  .tie .line{display:block;font-size:13.5px;padding:7px 2px 6px;border-bottom:1px dotted var(--line);text-align:left}
+  .tie .line b{display:block;color:var(--cinnabar-deep);font-weight:normal;line-height:1.5;margin-bottom:2px}
+  .tie .line span{display:block;text-align:left;line-height:1.6}
+  .tie .bless{font-size:15px;letter-spacing:3px;color:var(--cinnabar);margin-top:8px}
+  .tie .sign{font-size:11.5px;color:var(--ink2);margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+  .tie .bar{margin:12px 0 0;display:flex;gap:8px}
+  .tie .bar button{flex:1;padding:9px 0;font-size:15px;letter-spacing:3px;border-radius:8px;cursor:pointer;
+    background:#fff;color:var(--cinnabar);border:1px solid var(--cinnabar)}
+  .tie .bar button.print{background:var(--cinnabar);color:#fff}
+  .msg{font-size:13px;color:var(--ji);margin:6px 0;min-height:18px}
+  /* 古风日历弹层（替换原生 date 控件） */
+  input.date-ro{cursor:pointer}
+  #calPanel{position:fixed;left:50%;bottom:0;transform:translate(-50%,110%);width:min(400px,94vw);
+    background:var(--card);border:1px solid var(--cinnabar);border-bottom:none;border-radius:14px 14px 0 0;
+    padding:14px 12px 20px;box-shadow:0 -6px 24px rgba(60,20,10,.28);z-index:99;transition:transform .22s ease}
+  #calPanel.open{transform:translate(-50%,0)}
+  .cal-head{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+  .cal-head button{flex:0 0 42px;padding:8px 0;font-size:16px;font-family:inherit;background:var(--tag-bg);
+    color:var(--cinnabar-deep);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+  .cal-title{flex:1;text-align:center;font-size:16px;color:var(--cinnabar-deep);letter-spacing:2px}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .cal-wd{text-align:center;font-size:12px;color:var(--gold);padding:4px 0}
+  .cal-d{padding:9px 0;font-size:14px;font-family:inherit;background:#fff;border:1px solid var(--line);
+    border-radius:6px;color:var(--ink);cursor:pointer}
+  .cal-d.today{border-color:var(--gold);color:var(--gold);font-weight:bold}
+  .cal-d.sel{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff;font-weight:bold}
+  .cal-d{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+  .cal-d .cal-lun{font-size:10px;color:var(--gold);margin-bottom:1px}
+  .cal-d .cal-sol{font-size:13px}
+  .cal-d.sel .cal-lun,.cal-d.sel .cal-sol{color:#fff}
+  .cal-mode{flex:0 0 auto !important;padding:5px 10px !important;font-size:12px !important;background:var(--cinnabar) !important;color:#fff !important;border-color:var(--cinnabar) !important}
+  .cal-hint{font-size:12px;color:var(--ink2);text-align:center;margin:4px 0 8px}
+  .cal-hour{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .cal-hour button{display:flex;flex-direction:column;align-items:center;padding:9px 0;font-size:14px;font-family:inherit;
+    background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--ink);cursor:pointer}
+  .cal-hour button small{font-size:10px;color:var(--gold);margin-top:2px}
+  .cal-hour button:hover{border-color:var(--cinnabar)}
+  .cal-back{text-align:center;margin-top:10px}
+  .cal-back button{font-size:12px;color:var(--cinnabar-deep);background:transparent;border:1px solid var(--line);border-radius:6px;padding:5px 14px;cursor:pointer}
+  .lunar-tag{display:block;font-size:11px;color:var(--gold);margin-top:3px;min-height:14px}
+  .hidden{display:none}
+  @media print{
+    body{background:#fff} footer,.card .h2note,.bar,.msg{display:none}
+    .wrap{max-width:100%} #homeView{display:none}
+    .tie{border:2px solid #000}
+  }
+  /* —— 日课贴 overhaul（2026-11-03 对标别家·增强可读与交互） —— */
+  .chip{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;margin:1px 2px;line-height:1.7}
+  .chip-ji{background:#e9f6ee;color:#1e7e34;border:1px solid #b7e0c4}
+  .chip-xiong{background:#fdecec;color:#c0392b;border:1px solid #f0bfbf}
+  .chip-ping{background:#fbf2dc;color:#8a6d1f;border:1px solid #e6d39a}
+  .tie .verdict-line{font-size:16px;font-weight:bold;padding:6px 0}
+  .tie .verdict-line .v-ji{color:var(--zhong)} .tie .verdict-line .v-xiong{color:var(--ji)} .tie .verdict-line .v-ping{color:var(--ping)}
+  .tie .resolve{border:1px dashed var(--gold);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:13px;color:#7a5b00;background:#fffaf0}
+  /* 评课 · 综合评析（对标别家「日课评断」：条理清晰·有理有据·该有的都有） */
+  .sec-title{font-size:17px;font-weight:bold;letter-spacing:3px;color:var(--cinnabar-deep);
+    text-align:center;margin:14px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--cinnabar)}
+  .ping-sec{text-align:left;margin-bottom:12px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .ping-h{font-size:14.5px;font-weight:bold;color:var(--cinnabar-deep);letter-spacing:1px;margin-bottom:6px}
+  .ping-h::before{content:"▪ ";color:var(--gold)}
+  .ping-note{font-size:12px;color:var(--ink2);margin-top:6px;line-height:1.6}
+  table.tb.kz td.kz-sub{background:#faf6ec;text-align:left;font-size:12px;color:var(--ink2);line-height:1.7}
+  table.tb .why{text-align:left;font-size:12px;color:var(--ink2);line-height:1.6}
+  .ping-verdict{font-size:13.5px;line-height:1.8;color:var(--ink);background:#fbf6ee;
+    border-left:3px solid var(--cinnabar);padding:8px 10px;border-radius:0 6px 6px 0}
+  /* tab 分栏 */
+  .tie-tabs{display:flex;gap:6px;margin:12px 0 0;flex-wrap:wrap}
+  .tie-tab{flex:1;min-width:64px;padding:8px 0;font-size:13.5px;font-family:inherit;background:#faf6ec;color:var(--ink2);
+    border:1px solid var(--line);border-radius:8px 8px 0 0;cursor:pointer;letter-spacing:1px}
+  .tie-tab.on{background:var(--cinnabar);color:#fff;font-weight:bold;border-color:var(--cinnabar)}
+  .tab-pane{border:1px solid var(--line);border-top:none;border-radius:0 0 8px 8px;padding:10px 12px;background:#fffdf8}
+  .tab-pane.hidden{display:none}
+  /* 当日十二时辰完整日课（择时推演） */
+  .sc-head{font-weight:bold;color:var(--cinnabar-deep);font-size:14px;margin:2px 0 4px;letter-spacing:1px}
+  .sc-tip{font-size:11.5px;color:var(--ink2);font-weight:normal;margin-top:4px;line-height:1.5}
+  .sc-card{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:#fff;overflow:hidden}
+  .sc-sum{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;cursor:pointer;background:linear-gradient(90deg,#f7efe0,#fdfaf2);
+    border-bottom:1px solid var(--line);font-size:13px}
+  .sc-sum::-webkit-details-marker{display:none}
+  .sc-idx{font-weight:bold;color:#fff;background:var(--cinnabar);border-radius:50%;width:20px;height:20px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+  .sc-name{font-weight:bold;color:var(--cinnabar-deep);white-space:nowrap;flex:none}
+  .sc-kg{font-family:var(--mono,monospace);color:var(--ink);font-size:12.5px;letter-spacing:1px;white-space:nowrap;flex:1 1 auto;min-width:84px;overflow:hidden;text-overflow:ellipsis}
+  .sc-pill{padding:1px 8px;border-radius:10px;font-size:12px;font-weight:bold;white-space:nowrap;flex:none}
+  .sc-dj{padding:1px 8px;border-radius:10px;font-size:12px;white-space:nowrap;flex:none}
+  .sc-dd{font-size:11.5px;color:var(--ink2);white-space:nowrap;flex:none}
+  .sc-body{padding:2px 6px 10px}
+  .sc-body .tt{margin-top:6px}
+  .sc-card[open] .sc-sum{border-radius:0}
+  .sc-pill.v-ji,.sc-dj.v-ji{background:#e9f6ee;color:#1e7e34;border:1px solid #b7e0c4}
+  .sc-pill.v-xiong,.sc-dj.v-xiong{background:#fdecec;color:#c0392b;border:1px solid #f0bfbf}
+  .sc-pill.v-ping,.sc-dj.v-ping{background:#fff7e6;color:#7a5b00;border:1px solid #d4a017}
+  .pane-hint{font-size:13px;color:var(--ink2);padding:10px 4px}
+  .pane-hint.err{color:#c0392b}
+  /* 周堂九宫 */
+  .zt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:280px;margin:8px auto}
+  .zt-cell{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:18px;
+    border:1px solid var(--line);border-radius:8px;background:#faf6ec;color:var(--ink2);position:relative}
+  .zt-cell.zt-center{background:#f3ead4}
+  .zt-cell.hit{box-shadow:0 0 0 3px var(--gold);font-weight:bold}
+  .zt-cell.hit.ji{background:#e9f6ee;color:#1e7e34;border-color:#b7e0c4}
+  .zt-cell.hit.xiong{background:#fdecec;color:#c0392b;border-color:#f0bfbf}
+  .zt-legend{font-size:12px;color:var(--ink2);text-align:center;margin-top:6px}
+  @media print{
+    .tie-tabs,.bar .save{display:none!important}
+    .tab-pane{display:block!important;border:none;padding:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <img src="logo.png" alt="赛安馆吉祥堂" class="logo-img">
+  <h1>赛安馆吉祥堂 · 择日系统</h1>
+  <div class="sub">首页 · 择日</div>
+</header>
+
+<!-- ============ 首页（接单输入 + 结果） ============ -->
+<div id="homeView">
+<!-- 一、定太极点 · 填事主 -->
+<div class="card">
+  <h2>一、定太极点 · 填事主</h2>
+  <div class="h2note">择日类型决定太极点与铁律；福主四柱必填，家人四柱选填。</div>
+
+  <label>择日类型 <span class="req">*</span></label>
+  <div class="seg" id="typeSeg">
+    <button data-v="民事" class="on">民事</button>
+    <button data-v="婚娶">婚娶</button>
+    <button data-v="堪舆">堪舆</button>
+  </div>
+
+  <div class="row" style="margin-top:10px">
+    <div style="flex:2"><label>具体用事 <span class="req">*</span></label>
+      <select id="scene"></select>
+    </div>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <div style="flex:1"><label>主张区间·起 <span class="opt">年/月/日/时</span></label>
+      <div style="display:flex;gap:6px">
+        <input type="text" id="start" class="date-ro" readonly placeholder="点选日期" style="flex:1;min-width:0">
+        <select id="startHour" style="flex:0 0 46%">        <option value="00:00">子时（23–01）</option>
+        <option value="02:00">丑时（01–03）</option>
+        <option value="04:00">寅时（03–05）</option>
+        <option value="06:00">卯时（05–07）</option>
+        <option value="08:00">辰时（07–09）</option>
+        <option value="10:00">巳时（09–11）</option>
+        <option value="12:00" selected>午时（11–13）</option>
+        <option value="14:00">未时（13–15）</option>
+        <option value="16:00">申时（15–17）</option>
+        <option value="18:00">酉时（17–19）</option>
+        <option value="20:00">戌时（19–21）</option>
+        <option value="22:00">亥时（21–23）</option></select>
+      </div>
+    </div>
+    <div style="flex:1"><label>主张区间·止 <span class="opt">年/月/日/时</span></label>
+      <div style="display:flex;gap:6px">
+        <input type="text" id="end" class="date-ro" readonly placeholder="点选日期" style="flex:1;min-width:0">
+        <select id="endHour" style="flex:0 0 46%">        <option value="00:00">子时（23–01）</option>
+        <option value="02:00">丑时（01–03）</option>
+        <option value="04:00">寅时（03–05）</option>
+        <option value="06:00">卯时（05–07）</option>
+        <option value="08:00">辰时（07–09）</option>
+        <option value="10:00">巳时（09–11）</option>
+        <option value="12:00" selected>午时（11–13）</option>
+        <option value="14:00">未时（13–15）</option>
+        <option value="16:00">申时（15–17）</option>
+        <option value="18:00">酉时（17–19）</option>
+        <option value="20:00">戌时（19–21）</option>
+        <option value="22:00">亥时（21–23）</option></select>
+      </div>
+    </div>
+  </div>
+  <div id="hunjiaSubs" class="hidden" style="margin-top:10px">
+    <label>婚嫁流程子项 <span class="opt">同流程并列可选，各独立择日、各出一张日课贴</span></label>
+    <div class="chips" id="hunjiaChips"></div>
+    <div class="h2note">勾选子项 → 各子项独立日课贴；"嫁娶"为整体正日（亲迎），默认勾选。不强制合参、不打分、师断为准。</div>
+  </div>
+
+  <!-- 福主四柱：必填，标签随类型变；公历/农历生辰均自动换算，不再手填干支（B43 机主令） -->
+  <label id="zhuLabel">福主四柱（太极点）<span class="req">*</span></label>
+  <div class="seg" style="margin-bottom:8px" id="zhuMode">
+    <button data-v="solar" class="on">公历生辰 · 自动换算</button>
+    <button data-v="lunar">农历生辰 · 自动换算</button>
+  </div>
+  <div id="zhuSolar">
+    <div class="row">
+      <div><label>公历出生日期</label><input type="text" id="zhuDate" class="date-ro" readonly placeholder="点选福主公历生辰"></div>
+      <div><label>出生时辰（东八区）</label><input type="time" id="zhuTime" value="06:00"></div>
+    </div>
+  </div>
+  <div id="zhuLunar" class="hidden">
+    <div class="row">
+      <div><label>农历出生年</label><input type="number" id="zhuLY" min="1900" max="2100" placeholder="如 1996"></div>
+      <div><label>农历出生月</label><input type="number" id="zhuLM" min="1" max="12" placeholder="1~12"></div>
+      <div><label>农历出生日</label><input type="number" id="zhuLD" min="1" max="30" placeholder="1~30"></div>
+      <div><label>出生时辰（东八区）</label><input type="time" id="zhuLTime" value="06:00"></div>
+    </div>
+    <label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px"><input type="checkbox" id="zhuLRun" style="width:auto"> 该月为闰月（如闰六月）</label>
+  </div>
+  <div class="bz-show" id="zhuBz">请填福主生辰（公历或农历），四柱自动换算<span class="tag">择日须四柱齐全</span></div>
+
+  <!-- 婚娶专属：新郎四柱（用于日课贴，选填） -->
+  <div id="groomBlock" class="hidden" style="margin-top:10px">
+    <label>新郎（乾造）四柱 <span class="opt">选填 · 用于日课贴</span></label>
+    <div class="seg" style="margin-bottom:8px" id="groomMode">
+      <button data-v="solar" class="on">公历生辰 · 自动换算</button>
+      <button data-v="lunar">农历生辰 · 自动换算</button>
+    </div>
+    <div id="groomSolar">
+      <div class="row">
+        <div><label>新郎公历出生日期</label><input type="text" id="gDate" class="date-ro" readonly placeholder="点选日期"></div>
+        <div><label>新郎出生时辰（东八区）</label><input type="time" id="gTime" value="12:00"></div>
+      </div>
+    </div>
+    <div id="groomLunar" class="hidden">
+      <div class="row">
+        <div><label>农历出生年</label><input type="number" id="gLY" min="1900" max="2100" placeholder="如 1998"></div>
+        <div><label>农历出生月</label><input type="number" id="gLM" min="1" max="12" placeholder="1~12"></div>
+        <div><label>农历出生日</label><input type="number" id="gLD" min="1" max="30" placeholder="1~30"></div>
+        <div><label>出生时辰（东八区）</label><input type="time" id="gLTime" value="12:00"></div>
+      </div>
+      <label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px"><input type="checkbox" id="gLRun" style="width:auto"> 该月为闰月（如闰六月）</label>
+    </div>
+    <div class="bz-show" id="gBz">四柱：—（未填生辰） <span class="tag">自动换算</span></div>
+  </div>
+
+  <!-- 坐山：堪舆必填，其余选填；兼幅＝二百四十分金龙气档（2026-11-07 机主拍板系统内建） -->
+  <div class="row" style="margin-top:10px">
+    <div><label id="shanLabel">坐山 <span class="opt">选填（堪舆必填）</span></label>
+      <input id="shan" list="shanList" placeholder="二十四山任选，如 子、壬山兼子" style="width:100%;padding:6px 8px;border:1px solid #ccc;border-radius:6px">
+      <datalist id="shanList">
+        <option value="子"><option value="丑"><option value="艮"><option value="寅"><option value="甲">
+        <option value="卯"><option value="乙"><option value="辰"><option value="巽"><option value="巳">
+        <option value="丙"><option value="午"><option value="丁"><option value="未"><option value="坤">
+        <option value="申"><option value="庚"><option value="酉"><option value="辛"><option value="戌">
+        <option value="乾"><option value="亥"><option value="壬"><option value="癸">
+      </datalist>
+    </div>
+    <div><label>兼幅 <span class="opt">分金线位（含兼向时生效）</span></label>
+      <select id="jianfu" style="width:100%;padding:6px 8px;border:1px solid #ccc;border-radius:6px">
+        <option value="三七" selected>三七 · 偏4.5° 本7邻3（吉·常用）</option>
+        <option value="二八">二八 · 偏3° 本8邻2（吉）</option>
+        <option value="一九">一九 · 偏1.5° 本9邻1（近空亡·凶）</option>
+        <option value="四六">四六 · 偏6° 本6邻4（孤虚·凶）</option>
+        <option value="五五">五五 · 偏7.5° 本5邻5（小空亡·大凶）</option>
+      </select>
+    </div>
+  </div>
+
+  <details>
+    <summary>家人四柱（选填 · 可增删多行）· 多四柱六冲校验待后端接入</summary>
+    <div id="famList"></div>
+    <div class="addfam" id="addFam">＋ 添加一位家人四柱</div>
+  </details>
+
+  <!-- 积木配方 · ③可插拔地基（2026-11-25 机主拍板）：选填，不选=现状档位权重，选中才覆盖本次推演配比 -->
+  <details id="recipeBox" style="margin:10px 0;padding:8px 10px;border:1px dashed var(--zhong);border-radius:8px;background:#fbfdfa">
+    <summary style="cursor:pointer;font-size:13px;color:var(--zhong);font-weight:bold">积木配方（选填 · ③可插拔地基）· 不选=现状档位权重，选中才覆盖本次推演配比</summary>
+    <div style="font-size:12px;color:var(--ink2);margin:8px 0;line-height:1.6">标准配方一键套用，或手调 7 维权重。默认收起、不选不改现状；改动仅存本机（localStorage），不碰你填的四柱/坐山。</div>
+    <div id="recipePresets" style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px"></div>
+    <details id="recipeCustomBox" style="margin:6px 0;padding:8px;border:1px dashed var(--line);border-radius:6px">
+      <summary style="cursor:pointer;font-size:12.5px;color:var(--cinnabar-deep);font-weight:bold">手调 7 维权重（自定义）</summary>
+      <div id="recipeSliders" style="margin-top:8px"></div>
+      <div style="font-size:11px;color:#888;margin-top:6px">权重为相对配比，自动归一；主法维（堪舆=斗首、民事/婚娶=六壬）不得为 0。</div>
+    </details>
+    <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line)">
+      <div style="font-size:12.5px;color:var(--ink2);margin-bottom:6px">命名配方（存本机 · 可复用）</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <input type="text" id="recipeName" placeholder="配方名（如 我的动土配）" style="flex:1;min-width:150px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-size:13px">
+        <button type="button" id="recipeSave" class="btn btn-sm" style="width:auto;padding:6px 12px;font-size:12px">存为配方</button>
+        <button type="button" id="recipeLoad" class="btn btn-sm" style="width:auto;padding:6px 12px;font-size:12px">载入已存</button>
+      </div>
+      <div id="recipeSavedList" style="margin-top:8px"></div>
+    </div>
+  </details>
+
+  <button class="btn" id="startBtn">开 始 择 日</button>
+  <div class="msg" id="startMsg"></div>
+</div>
+
+<!-- 二、避凶初筛 · 神煞宜忌对照 -->
+<div class="card hidden" id="scanCard">
+  <h2>二、避凶初筛 · 宜忌对照 <span class="ex-tag">区间批扫</span></h2>
+  <div id="scanList"></div>
+  <div class="msg" id="scanMsg"></div>
+</div>
+
+<!-- 三、主法终选 -->
+<div class="card hidden" id="judgeCard">
+  <h2>三、主法终选 <span class="ex-tag" id="judgeDateTag"></span></h2>
+  <div class="h2note">民事以大六壬、堪舆以炉传斗首为主法，独断终选（吉→推荐／平→可用／凶→排除）；《协纪辨方书》、相主层及诸辅法只作参考，不参与定论。</div>
+  <div style="margin:10px 0;padding:10px;border:1px dashed var(--zhong);border-radius:8px">
+    <div style="font-weight:bold;color:var(--zhong);font-size:13px;margin-bottom:6px">积木式辅法可选（主法为体·不可剔；默认全不勾=只用主法，最多勾 2 个）</div>
+    <div style="font-size:12px;color:#888;margin-bottom:6px">主法（斗首/六壬）由场景自动定，不可剔。勾选=参与、不勾=剔除：<b>全不勾=只用主法</b>；<b>勾1个=加1辅法参与</b>；<b>勾2个=加2辅法参与</b>（最多2个）。评语与日课贴同步跟随勾选。</div>
+    <div id="auxChips" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+  </div>
+  <div id="judgeBox"></div>
+  <div class="msg" id="judgeMsg"></div>
+</div>
+</div>
+
+<!-- ============ 日课贴（独立页视图） ============ -->
+<div id="tieView" class="hidden">
+  <div class="card">
+    <h2>日课贴 <span class="ex-tag" id="tieTypeTag"></span></h2>
+    <div class="h2note">本课单由择日师排盘定夺，供主家复核留存；可一键打印或「存此课」（本机留存）。</div>
+    <div class="tie" id="tieBox"></div>
+    <div class="tie-tabs" id="tieTabs">
+      <button class="tie-tab on" data-tab="sha">神煞宜忌</button>
+      <button class="tie-tab" data-tab="zhou" id="tabZhou">周堂（婚嫁）</button>
+      <button class="tie-tab" data-tab="ping">评课 · 备注</button>
+      <button class="tie-tab" data-tab="sc">十二时辰日课</button>
+    </div>
+    <div class="tab-pane" id="paneSha"></div>
+    <div class="tab-pane hidden" id="paneZhou"></div>
+    <div class="tab-pane hidden" id="panePing"></div>
+    <div class="tab-pane hidden" id="paneSc"><div class="pane-hint">展开本页即推演当日十二时辰完整日课…</div></div>
+    <div class="bar">
+      <button onclick="backHome()">← 返回首页</button>
+      <button class="save" onclick="saveTie()">存 此 课</button>
+      <button class="print" onclick="window.print()">打 印 日 课 贴</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  课单由择日师亲手排定，学浅术疏，仅供主家参详，吉凶仍请主家斟酌定夺。
+</footer>
+
+</div>
+
+<script>
+"use strict";
+var BASE = "";  // 同源
+var TYPE = "民事";
+// 兼向候选：2026-11-07 机主拍板「按净阴净阳口诀收窄」，仅列可兼十组双向 20 项。
+// 与后端 chongding._KEJIAN 同源（戌乾壬子子癸兼，丑艮甲寅乙辰先，巳丙丁未坤申合，庚酉原来是后天）。
+(function(){var KJ="戌乾 壬子 子癸 丑艮 寅甲 乙辰 巳丙 丁未 坤申 庚酉".split(" "),d=document.getElementById("shanList");if(!d)return;
+KJ.forEach(function(p){[p[0]+"山兼"+p[1],p[1]+"山兼"+p[0]].forEach(function(v){var o=document.createElement("option");o.value=v;d.appendChild(o);});});})();
+
+var SCENES = {
+  "民事":["祭祀","祈福","求嗣","开光","斋醮","出行","会亲友","宴会","移徙","入宅","安香",
+          "上官赴任","入学","冠带","开市","立券交易","纳财","求财","挂匾","安床","解除",
+          "沐浴","剃头","求医治病","进人口","栽种","纳畜","牧养","捕捉","扫舍宇"],
+  "婚娶":["嫁娶（正日·整体）"],
+  "堪舆":["动土","破土","起基定磉","竖柱","上梁","安门","作灶","修造","拆卸","破屋坏垣",
+          "开井开池","开厕","造仓库","盖屋合脊","修坟","启攒","安葬","立碑","谢土","安香",
+          "开生坟","合寿木","成除服","移柩","入殓","出火"]
+};
+// 用事 → 后端 scene 类目（桥接；后端枚举待扩展，规划 7.3/7.8）
+var SCENE_MAP = {
+  // —— 婚嫁流程容器（2026-11-02 机主指令修正：小项与婚娶同流程并列可选，各独立择日、不强制合参）——
+  // 整体正日快捷="嫁娶"；子项由前端 chips 勾选，各独立出日课贴；《协纪》卷十一正目：纳采问名/结婚姻/嫁娶/安牀/裁制
+  "嫁娶（正日·整体）":"嫁娶","纳采问名":"纳采问名","结婚姻":"结婚姻","安牀":"安牀","裁制":"裁制",
+  "纳采":"纳采问名","问名":"纳采问名","纳吉":"结婚姻","纳征":"结婚姻",
+  "请期":"结婚姻","订盟":"结婚姻","裁衣":"裁制","合帐":"裁制","上头":"嫁娶","亲迎":"嫁娶","归宁":"嫁娶","纳婿":"嫁娶",
+  "动土":"动土","破土":"动土","起基定磉":"动土","竖柱":"动土","上梁":"动土","安门":"动土","作灶":"动土","修造":"修造","拆卸":"动土","破屋坏垣":"动土","开井开池":"动土","开厕":"动土","造仓库":"修造","盖屋合脊":"修造","修坟":"动土","启攒":"动土","安葬":"动土","立碑":"动土","谢土":"动土","安香":"动土","开生坟":"动土","合寿木":"动土","成除服":"动土","移柩":"动土","入殓":"动土","出火":"动土",
+  // —— 民事 30 项（2026-11-01 补全：《协纪》卷十一事类映射，原 28 项缺桥接恒落「开张」）——
+"祭祀":"祭祀","祈福":"祈福","求嗣":"求嗣","开光":"祈福","斋醮":"祈福","出行":"出行","会亲友":"宴会","宴会":"宴会","移徙":"般移","入宅":"般移","安香":"祭祀","上官赴任":"上官赴任","入学":"入学","冠带":"冠带","开市":"开市","立券交易":"立劵交易","纳财":"纳财","求财":"纳财","挂匾":"开市","安床":"安牀","解除":"解除","沐浴":"沐浴","剃头":"整容剃头","求医治病":"求医疗病","进人口":"进人口","栽种":"栽种","纳畜":"纳畜","牧养":"牧养","捕捉":"捕捉","扫舍宇":"扫舍宇"
+};
+// 模板映射：堪舆 → 后端"风水"模板
+var TPL_MAP = {"民事":"民事","婚娶":"婚娶","堪舆":"风水"};
+
+// 婚嫁流程子项（《协纪》卷十一正目，同流程并列可选，各独立择日、各出一张日课贴）
+var HUNJIA_SUBS = ["纳采问名","结婚姻","嫁娶","安牀","裁制"];
+function renderHunjiaChips(){
+  var box = document.getElementById("hunjiaChips");
+  if(!box) return;
+  box.innerHTML = HUNJIA_SUBS.map(function(s){
+    var _checked = (s==="嫁娶") ? "checked" : "";
+    return '<label style="display:inline-flex;align-items:center;gap:4px;margin:4px 8px 4px 0;padding:6px 10px;border:1px solid #c8161d;border-radius:16px;cursor:pointer;font-size:13px;color:#a90f14">'
+         + '<input type="checkbox" value="'+s+'" '+_checked+'> '+s+'</label>';
+  }).join("");
+}
+
+// 积木式辅法可选：5 维辅法（主法 斗首/六壬 为体·不可剔），默认全不勾（只用主法），最多勾 2 个参与。
+//   勾选=参与、未勾=剔除：全不勾=只用主法；勾1=加1辅法；勾2=加2辅法。评语/日课贴同步跟随。
+// 后端 _EXCLUDE_DIMS = [地利·玄空, 人和·奇门, 神煞·廿八宿, 人和·本命贵人, 神煞·紫白]。
+var AUX_DIMS = [
+  {"k":"地利·玄空","label":"地利·玄空","hint":"坐山运 vs 日课运"},
+  {"k":"人和·奇门","label":"人和·奇门","hint":"奇门局数"},
+  {"k":"神煞·廿八宿","label":"神煞·廿八宿","hint":"二十八宿吉凶"},
+  {"k":"人和·本命贵人","label":"人和·本命贵人","hint":"天乙贵人临命"},
+  {"k":"神煞·紫白","label":"神煞·紫白","hint":"日/年紫白飞星"}
+];
+function renderAuxChips(){
+  var box = document.getElementById("auxChips");
+  if(!box) return;
+  box.innerHTML = AUX_DIMS.map(function(d){
+    return '<label style="display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border:1px solid var(--zhong);border-radius:14px;cursor:pointer;font-size:13px;color:#444;background:#f7f3ec">'
+         + '<input type="checkbox" value="'+d.k+'" data-hint="'+d.hint+'"> <b>'+d.label+'</b><span style="font-size:11px;color:#888">'+d.hint+'</span></label>';
+  }).join("");
+}
+// 取勾选项 → 剔除维 = 未勾选的辅法维。
+// 前端不做强制：勾 0~2 个参与（剔 3~5 个）由后端 resolve_exclude 抛 422 兜底（积木式最多再加两三个辅法上限）。
+function getAuxExclude(){
+  var checked = {};
+  document.querySelectorAll("#auxChips input:checked").forEach(function(c){ checked[c.value]=true; });
+  var excl = [];
+  AUX_DIMS.forEach(function(d){ if(!checked[d.k]) excl.push(d.k); });
+  return excl;
+}
+
+// ============ 积木配方 · ③可插拔地基（2026-11-25）=============
+// 选填：不选/默认 → getRecipeWeights() 返回 null（现状档位权重，逐项零翻转）；
+// 选中标准配方 → 一键套用该档 7 维配比；手调 → 自定义 7 维滑杆。
+// 权重键名与 hecan.py _WEIGHT_KEYS 一致；配比自动归一，主法维不得为 0（后端再校验一次）。
+var RECIPE_DIMS = [
+  {"k":"天时·斗首","label":"天时·斗首","mainFor":"堪舆"},
+  {"k":"事理·六壬","label":"事理·六壬","mainFor":"民事/婚娶"},
+  {"k":"地利·玄空","label":"地利·玄空"},
+  {"k":"人和·奇门","label":"人和·奇门"},
+  {"k":"神煞·廿八宿","label":"神煞·廿八宿"},
+  {"k":"人和·本命贵人","label":"人和·本命贵人"},
+  {"k":"神煞·紫白","label":"神煞·紫白"}
+];
+// 标准配方 = 后端三模板 + 中立兼容表（hecan.py SCENE_WEIGHTS / WEIGHTS 原值）
+var RECIPE_PRESETS = [
+  {"id":"default",   "label":"默认（现状档位）", "w":null},
+  {"id":"business",  "label":"经营民用", "w":{"天时·斗首":0.15,"事理·六壬":0.30,"地利·玄空":0.10,"人和·奇门":0.25,"神煞·廿八宿":0.20,"人和·本命贵人":0.05,"神煞·紫白":0.05}},
+  {"id":"marriage",  "label":"婚嫁", "w":{"天时·斗首":0.15,"事理·六壬":0.30,"地利·玄空":0.10,"人和·奇门":0.20,"神煞·廿八宿":0.25,"人和·本命贵人":0.10,"神煞·紫白":0.05}},
+  {"id":"build",     "label":"营建丧葬", "w":{"天时·斗首":0.35,"事理·六壬":0.25,"地利·玄空":0.05,"人和·奇门":0.20,"神煞·廿八宿":0.15,"人和·本命贵人":0.10,"神煞·紫白":0.10}},
+  {"id":"neutral",   "label":"中立兼容", "w":{"天时·斗首":0.28,"事理·六壬":0.28,"地利·玄空":0.27,"人和·奇门":0.25,"神煞·廿八宿":0.20,"人和·本命贵人":0.08,"神煞·紫白":0.08}}
+];
+var RECIPE_KEY = "jxt_recipes";          // 仅此一处 localStorage 键，绝不碰四柱/坐山
+var _recipeSel = "default";               // 当前选择
+function _mainDimOfScene(){
+  // 与 hecan._main_dim 同口径：堪舆/入宅→斗首，其余→六壬
+  var t = typeof TYPE !== "undefined" ? TYPE : "民事";
+  var sc = (document.getElementById("scene")||{}).value || "";
+  return (t === "堪舆" || (t === "民事" && sc === "入宅")) ? "天时·斗首" : "事理·六壬";
+}
+function renderRecipePresets(){
+  var box = document.getElementById("recipePresets");
+  if(!box) return;
+  box.innerHTML = RECIPE_PRESETS.map(function(p){
+    var on = (p.id === _recipeSel) ? " checked" : "";
+    return '<label style="display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border:1px solid var(--zhong);border-radius:14px;cursor:pointer;font-size:12.5px;color:#444;background:#f7f3ec">'
+         + '<input type="radio" name="recipePreset" value="'+p.id+'"'+on+'> '+p.label+'</label>';
+  }).join("");
+  box.querySelectorAll("input[name=recipePreset]").forEach(function(r){
+    r.addEventListener("change", function(){
+      _recipeSel = r.value;
+      var p = RECIPE_PRESETS.filter(function(x){return x.id===_recipeSel;})[0];
+      if(p && p.w) setSliderWeights(p.w);   // 选标准配方 → 滑杆同步显示该配比（供再手调）
+      renderRecipeSavedList();
+    });
+  });
+  renderSliders();
+  renderRecipeSavedList();
+}
+function renderSliders(){
+  var box = document.getElementById("recipeSliders");
+  if(!box) return;
+  box.innerHTML = RECIPE_DIMS.map(function(d){
+    var isMain = (d.k === _mainDimOfScene());
+    return '<div style="display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12.5px">'
+         + '<span style="width:120px;flex:none;color:'+(isMain?'var(--cinnabar-deep)':'var(--ink)')+'">'+d.label+(isMain?'（主法·不可为0）':'')+'</span>'
+         + '<input type="range" min="0" max="100" step="1" value="0" data-k="'+d.k+'" style="flex:1">'
+         + '<span class="rv" data-k="'+d.k+'" style="width:34px;text-align:right;color:var(--ink2)">0</span></div>';
+  }).join("");
+  box.querySelectorAll("input[type=range]").forEach(function(s){
+    s.addEventListener("input", function(){
+      box.querySelector('.rv[data-k="'+s.dataset.k+'"]').textContent = s.value;
+      _recipeSel = "custom";               // 手调即切到自定义
+      document.querySelectorAll("input[name=recipePreset]").forEach(function(r){ r.checked=false; });
+      renderRecipeSavedList();
+    });
+  });
+}
+function setSliderWeights(w){
+  var box = document.getElementById("recipeSliders");
+  if(!box) return;
+  RECIPE_DIMS.forEach(function(d){
+    var v = Math.round((w[d.k]||0)*100);
+    var s = box.querySelector('input[type=range][data-k="'+d.k+'"]');
+    var rv = box.querySelector('.rv[data-k="'+d.k+'"]');
+    if(s){ s.value = v; if(rv) rv.textContent = v; }
+  });
+}
+// 返回 null（不选=现状零翻转）或 7 维权重对象；前端预校验主法维>0，后端再权威校验。
+function getRecipeWeights(){
+  var box = document.getElementById("recipeBox");
+  var isOpen = box && box.open;             // 收起=未启用配方=现状
+  if(!isOpen || _recipeSel === "default") return null;
+  var w = {};
+  document.querySelectorAll("#recipeSliders input[type=range]").forEach(function(s){
+    var v = parseInt(s.value, 10) || 0;
+    if(v > 0) w[s.dataset.k] = v / 100;
+  });
+  var keys = Object.keys(w);
+  if(!keys.length) return null;             // 全 0 = 不选
+  var md = _mainDimOfScene();
+  if(!(w[md] > 0)){                         // 主法维为 0 → 前端拒，提示
+    var msg = document.getElementById("startMsg");
+    if(msg) msg.textContent = "配方权重：主法维「"+md+"」不得为 0（主法为体），请调高后再择日。";
+    return null;
+  }
+  return w;
+}
+function _loadRecipes(){
+  try { return JSON.parse(localStorage.getItem(RECIPE_KEY) || "[]"); } catch(e){ return []; }
+}
+function renderRecipeSavedList(){
+  var box = document.getElementById("recipeSavedList");
+  if(!box) return;
+  var arr = _loadRecipes();
+  if(!arr.length){ box.innerHTML = '<span style="font-size:11px;color:#999">（暂无已存配方）</span>'; return; }
+  box.innerHTML = arr.map(function(r,i){
+    return '<label style="display:inline-flex;align-items:center;gap:4px;margin:3px 8px 3px 0;padding:4px 9px;border:1px solid var(--gold);border-radius:14px;font-size:12px;color:var(--gold)">'
+         + r.name
+         + ' <button type="button" data-recipe-load="'+i+'" style="border:none;background:none;color:var(--blue);cursor:pointer;font-size:11px;padding:0 2px">载</button>'
+         + ' <button type="button" data-recipe-del="'+i+'" style="border:none;background:none;color:var(--cinnabar);cursor:pointer;font-size:11px;padding:0 2px">删</button></label>';
+  }).join("");
+  box.querySelectorAll("[data-recipe-load]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var r = _loadRecipes()[parseInt(b.dataset.recipeLoad,10)];
+      if(r && r.w){ setSliderWeights(r.w); _recipeSel="custom";
+        document.querySelectorAll("input[name=recipePreset]").forEach(function(x){x.checked=false;}); }
+    });
+  });
+  box.querySelectorAll("[data-recipe-del]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var a = _loadRecipes(); a.splice(parseInt(b.dataset.recipeDel,10),1);
+      localStorage.setItem(RECIPE_KEY, JSON.stringify(a)); renderRecipeSavedList();
+    });
+  });
+}
+(function initRecipe(){
+  var save = document.getElementById("recipeSave");
+  var load = document.getElementById("recipeLoad");
+  if(save) save.addEventListener("click", function(){
+    var name = (document.getElementById("recipeName")||{}).value || "";
+    name = name.trim();
+    var w = getRecipeWeights();
+    if(!name){ alert("请先填配方名"); return; }
+    if(!w){ alert("请先选配方或手调 7 维权重（主法维须>0）"); return; }
+    var arr = _loadRecipes();
+    var hit = arr.filter(function(r){return r.name===name;})[0];
+    if(hit){ hit.w = w; } else { arr.push({name:name, w:w}); }
+    localStorage.setItem(RECIPE_KEY, JSON.stringify(arr.slice(0,30)));
+    renderRecipeSavedList();
+  });
+  if(load) load.addEventListener("click", function(){
+    var name = (document.getElementById("recipeName")||{}).value || "";
+    var hit = _loadRecipes().filter(function(r){return r.name===name.trim();})[0];
+    if(!hit){ alert("未找到同名配方"); return; }
+    setSliderWeights(hit.w); _recipeSel="custom";
+    document.querySelectorAll("input[name=recipePreset]").forEach(function(x){x.checked=false;});
+    document.getElementById("recipeBox").open = true;
+  });
+  renderRecipePresets();
+})();
+
+// 场景归一：未登记项一律返回未映射标记，禁止静默回落「开张」（否则全站恒开市）
+function mapScene(use){ return SCENE_MAP[use] || (window.__UNMAPPED__ = use, "未映射"); }
+
+// 主张区间不预填：用户须自行点选起止，避免「不知扫了哪段区间」
+
+// 类型切换
+var typeSeg = document.querySelectorAll("#typeSeg button");
+typeSeg.forEach(function(b){
+  b.addEventListener("click", function(){
+    typeSeg.forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on");
+    TYPE = b.dataset.v;
+    var zhuLabel = document.getElementById("zhuLabel");
+    var shanLabel = document.getElementById("shanLabel");
+    var groom = document.getElementById("groomBlock");
+    var scene = document.getElementById("scene");
+    scene.innerHTML = "";
+    SCENES[TYPE].forEach(function(s){ var o=document.createElement("option"); o.textContent=s; scene.appendChild(o); });
+    if(TYPE==="民事"){
+      zhuLabel.innerHTML = '福主四柱（太极点）<span class="req">*</span>';
+      shanLabel.innerHTML = '坐山 <span class="opt">选填（堪舆必填）</span>';
+      groom.classList.add("hidden");
+      document.getElementById("hunjiaSubs").classList.add("hidden");
+    } else if(TYPE==="婚娶"){
+      zhuLabel.innerHTML = '新娘（女命·太极点）四柱<span class="req">*</span>';
+      shanLabel.innerHTML = '坐山 <span class="opt">选填</span>';
+      groom.classList.remove("hidden");
+      document.getElementById("hunjiaSubs").classList.remove("hidden");
+      renderHunjiaChips();
+    } else {
+      zhuLabel.innerHTML = '福主四柱<span class="req">*</span>';
+      shanLabel.innerHTML = '坐山（太极点）<span class="req">*</span>';
+      groom.classList.add("hidden");
+      document.getElementById("hunjiaSubs").classList.add("hidden");
+    }
+    renderSliders();   // 配方主法标注随类型切换更新（堪舆=斗首/其余=六壬）
+  });
+});
+(function(){ var s=document.getElementById("scene"); SCENES["民事"].forEach(function(x){var o=document.createElement("option");o.textContent=x;s.appendChild(o);}); renderAuxChips(); renderSliders(); })();
+
+// 用事切换：民事·入宅属宅事，坐山标「建议必填」红色提示（填则按坐山为太极点走斗首；不填仍六壬，计算链不变）。
+document.getElementById("scene").addEventListener("change", function(){
+  var shanLabel = document.getElementById("shanLabel");
+  if(TYPE==="民事" && this.value==="入宅"){
+    shanLabel.innerHTML = '坐山 <span style="color:#c8161d;font-weight:bold">建议必填 · 入宅为宅事，请填坐山（填则按斗首择日）</span>';
+  } else if(TYPE==="民事"){
+    shanLabel.innerHTML = '坐山 <span class="opt">选填（堪舆必填）</span>';
+  }
+  renderSliders();   // 入宅切斗首主法时同步配方主法标注
+});
+
+// B43：四柱一律由生辰自动换算（公历/农历），不再手填干支。
+// 统一拼接换算端点 URL：__solar 占位带 date_type/run，8 处调用共用这一份，避免口径散落。
+function pillarsUrl(s){
+  var u = BASE + "/api/v1/bazi/pillars?date=" + encodeURIComponent(s.date)
+        + "&time=" + encodeURIComponent(s.time || "12:00");
+  if(s.date_type === "lunar"){ u += "&date_type=lunar&run=" + (s.run ? 1 : 0); }
+  return u;
+}
+// 读某组四柱输入（prefix="zhu" 福主 / "g" 新郎）→ __solar 占位；未填齐返回 null
+// id 对照：zhuDate/ zhuTime/ zhuLY/ zhuLM/ zhuLD/ zhuLTime/ zhuLRun；gDate/ gTime/ gLY/ gLM/ gLD/ gLTime/ gLRun
+function birthInput(p){
+  var isG = (p === "g");
+  var mode = document.querySelector("#"+(isG?"groomMode":"zhuMode")+" button.on").dataset.v;
+  if(mode === "solar"){
+    var d = document.getElementById(p+"Date").value;
+    var t = document.getElementById(p+"Time").value || "12:00";
+    if(!d) return null;
+    return {__solar:{date:d, time:t, date_type:"solar"}};
+  }
+  var y = document.getElementById(p+"LY").value.trim(),
+      m = document.getElementById(p+"LM").value.trim(),
+      dd = document.getElementById(p+"LD").value.trim(),
+      t2 = document.getElementById(p+"LTime").value || "12:00",
+      run = document.getElementById(p+"LRun").checked ? 1 : 0;
+  if(!y || !m || !dd) return null;
+  return {__solar:{date:y+"-"+m+"-"+dd, time:t2, date_type:"lunar", run:run}};
+}
+
+// 福主录入方式（公历 / 农历，均自动换算）
+var zhuMode = document.querySelectorAll("#zhuMode button");
+zhuMode.forEach(function(b){
+  b.addEventListener("click", function(){
+    zhuMode.forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on");
+    var solar = b.dataset.v==="solar";
+    document.getElementById("zhuSolar").classList.toggle("hidden", !solar);
+    document.getElementById("zhuLunar").classList.toggle("hidden", solar);
+    computeZhu();
+  });
+});
+
+// 生辰→四柱 + 农历对照（福主）
+function computeZhu(){
+  var s = birthInput("zhu"); if(!s){ return; }
+  fetch(pillarsUrl(s.__solar))
+    .then(function(r){return r.json();})
+    .then(function(j){
+      var box = document.getElementById("zhuBz");
+      if(j.四柱){
+        box.innerHTML =
+          "四柱："+j.四柱.年柱+" "+j.四柱.月柱+" "+j.四柱.日柱+" "+j.四柱.时柱+
+          " <span class=\"tag\">"+j.生肖+" · 自动换算</span>"+
+          "<span class=\"lunar-tag\">农历 "+(j.农历||"—")+" ｜ 公历 "+(j.公历||"—")+"</span>";
+      } else { box.textContent = "换算失败："+(j.detail||"未知"); }
+    })
+    .catch(function(e){ document.getElementById("zhuBz").textContent = "换算失败："+e; });
+}
+["zhuDate","zhuTime","zhuLY","zhuLM","zhuLD","zhuLTime","zhuLRun"].forEach(function(id){
+  document.getElementById(id).addEventListener("change", computeZhu);
+});
+computeZhu();
+
+// 新郎录入方式（同款：公历 / 农历，均自动换算）
+var groomMode = document.querySelectorAll("#groomMode button");
+groomMode.forEach(function(b){
+  b.addEventListener("click", function(){
+    groomMode.forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on");
+    var solar = b.dataset.v==="solar";
+    document.getElementById("groomSolar").classList.toggle("hidden", !solar);
+    document.getElementById("groomLunar").classList.toggle("hidden", solar);
+    computeGroom();
+  });
+});
+
+// 生辰→四柱 + 农历对照（新郎）
+function computeGroom(){
+  var box = document.getElementById("gBz");
+  var s = birthInput("g");
+  if(!s){ box.innerHTML = "四柱：—（未填生辰） <span class=\"tag\">自动换算</span>"; return; }
+  fetch(pillarsUrl(s.__solar))
+    .then(function(r){return r.json();})
+    .then(function(j){
+      if(j.四柱){
+        box.innerHTML =
+          "四柱："+j.四柱.年柱+" "+j.四柱.月柱+" "+j.四柱.日柱+" "+j.四柱.时柱+
+          " <span class=\"tag\">"+j.生肖+" · 自动换算</span>"+
+          "<span class=\"lunar-tag\">农历 "+(j.农历||"—")+" ｜ 公历 "+(j.公历||"—")+"</span>";
+      } else { box.textContent = "换算失败："+(j.detail||"未知"); }
+    })
+    .catch(function(e){ box.textContent = "换算失败："+e; });
+}
+["gDate","gTime","gLY","gLM","gLD","gLTime","gLRun"].forEach(function(id){
+  document.getElementById(id).addEventListener("change", computeGroom);
+});
+
+// 取新郎四柱（B43：一律返回 __solar 占位，由生辰自动换算；选填，未填齐不传）
+function getGroom(){ return birthInput("g"); }
+
+// 家人四柱（B43：与福主同律，改填公历生辰自动换算，不再手填干支）
+// 用浏览器原生 date/time 控件（手机即系统选择器），不复用日历组件，避免碰其 id 回填逻辑。
+// 换算结果缓存进 div.dataset.sizhu，getFamily() 仍同步读取，4 处上报调用点一行不改。
+function addFam(){
+  var div = document.createElement("div");
+  div.className = "fam";
+  div.innerHTML = '<div class="ft">家人（选填）</div>'+
+    '<div class="del">✕ 删除</div>'+
+    '<div class="row">'+
+      '<div><label>公历生辰</label><input type="date" class="fam-date"></div>'+
+      '<div><label>出生时辰（东八区）</label><input type="time" class="fam-time" value="12:00"></div>'+
+    '</div>'+
+    '<div class="fam-bz lunar-tag">填生辰后自动换算四柱</div>';
+  div.querySelector(".del").addEventListener("click", function(){ div.remove(); });
+  function conv(){
+    var d = div.querySelector(".fam-date").value;
+    var t = div.querySelector(".fam-time").value || "12:00";
+    var out = div.querySelector(".fam-bz");
+    if(!d){ div.dataset.sizhu=""; out.textContent="填生辰后自动换算四柱"; return; }
+    fetch(pillarsUrl({date:d, time:t, date_type:"solar"}))
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(j.四柱){
+          div.dataset.sizhu = JSON.stringify(j.四柱);
+          out.textContent = "四柱："+j.四柱.年柱+" "+j.四柱.月柱+" "+j.四柱.日柱+" "+j.四柱.时柱+" ｜ 农历 "+(j.农历||"—");
+        } else { div.dataset.sizhu=""; out.textContent="换算失败："+(j.detail||"未知"); }
+      })
+      .catch(function(e){ div.dataset.sizhu=""; out.textContent="换算失败："+e; });
+  }
+  div.querySelector(".fam-date").addEventListener("change", conv);
+  div.querySelector(".fam-time").addEventListener("change", conv);
+  document.getElementById("famList").appendChild(div);
+}
+document.getElementById("addFam").addEventListener("click", addFam);
+
+// 取福主四柱（B43：一律返回 __solar 占位，由生辰自动换算；四柱齐全硬闸由后端把守）
+function getZhu(){ return birthInput("zhu"); }
+
+// 取家人多四柱列表（仅返回已换算成功者），随 scan/judge 上报做六冲校验
+function getFamily(){
+  var list = [];
+  document.querySelectorAll("#famList .fam").forEach(function(div){
+    if(!div.dataset.sizhu) return;
+    try { list.push(JSON.parse(div.dataset.sizhu)); } catch(e){ /* 未换算成功者跳过，不臆造 */ }
+  });
+  return list.length ? list : null;
+}
+
+// 公历生辰占位 __solar → 先换算真四柱（与 genTie 同款）；全局共用
+function convSolar(x, cb){
+  if(x && x.__solar){
+    fetch(pillarsUrl(x.__solar))
+      .then(function(r){ return r.json(); }).then(function(j){ cb(j.四柱 || null); }).catch(function(){ cb(null); });
+  } else { cb(x || null); }
+}
+
+// 开始择日 → scan
+document.getElementById("startBtn").addEventListener("click", function(){
+  var msg = document.getElementById("startMsg"); msg.textContent="";
+  var sceneUse = document.getElementById("scene").value;
+  var scene = mapScene(sceneUse);
+  var start = document.getElementById("start").value;
+  var end = document.getElementById("end").value;
+  if(!start||!end){ msg.textContent="请填主张区间起止"; return; }
+
+  var zhu = getZhu();
+  if(!zhu){ msg.textContent="福主四柱必填（婚娶=新娘女命）"; return; }
+  if((TYPE==="堪舆" || (TYPE==="民事" && sceneUse==="入宅")) && !document.getElementById("shan").value){ msg.textContent=(TYPE==="堪舆"?"堪舆":"入宅")+"须填坐山（太极点，入宅按斗首择日）"; return; }
+
+  if(zhu.__solar){
+    var sd = zhu.__solar;
+    fetch(pillarsUrl(sd))
+      .then(function(r){return r.json();})
+      .then(function(j){ doScan(scene, start, end, j.四柱?j.四柱:null); })
+      .catch(function(e){ msg.textContent="福主四柱换算失败："+e; });
+  } else {
+    doScan(scene, start, end, zhu);
+  }
+});
+
+function doScan(scene, start, end, bazi){
+  var shan = document.getElementById("shan").value || null;
+  var _sh = document.getElementById("startHour"); var _hour = (_sh && _sh.value) ? _sh.value : "12:00";
+  var body = {start_date:start, end_date:end, scene:scene, shan:shan, bazi:bazi, hour:_hour, threshold:45, family:getFamily(), exclude_dims:getAuxExclude(), weights:getRecipeWeights()};
+  document.getElementById("startMsg").textContent="批扫中…（区间越大越慢，约每天0.3秒；整月约半分钟、整年约2分钟，请耐心等待）";
+  fetch(BASE + "/api/v1/hecan/scan", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify(body)
+  })
+  .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+  .then(function(_r){
+    document.getElementById("startMsg").textContent="";
+    if(!_r.ok){ document.getElementById("startMsg").textContent="批扫已中止："+((_r.j && _r.j.detail) || "未知错误"); return; }
+    renderScan(_r.j);
+  })
+  .catch(function(e){ document.getElementById("startMsg").textContent="批扫失败："+e; });
+}
+
+// 大六壬传统课式盘渲染（机主令 2026-11-21：天盘正方形排列；四课右起=最右第一，从右往左）
+// 罗盘读图：上南下北、左东右西。只用后端已算好的字段，不在前端另算。
+// 正方形十二宫：外圈每宫依次=地盘固定支(宫)/右上遁干/天盘加临支/所乘天将；中央课式盘=四课上下神+三传+底栏要件+宗门课体。
+// 月将：后端 judge 未单独透传，用「天盘[时支宫]」反推；时支取贵人.时支。
+function liuKeShiPan(L){
+  if(!L) return '';
+  // 正方形十二宫坐标（viewBox 600）：罗盘读图 上南下北、左东右西。
+  // 上边(南)=巳午未、左边(东)=辰卯寅、右边(西)=申酉戌、下边(北)=丑子亥。
+  // 每宫一格：上=地盘支(宫)，中=天盘加临支，下=天将。
+  var BOX=[
+    // [宫, x, y, w, h]
+    ["巳",108,48,84,70],["午",258,48,84,70],["未",408,48,84,70],
+    ["辰",52,138,84,70],["卯",52,266,84,70],["寅",52,394,84,70],
+    ["申",464,138,84,70],["酉",464,266,84,70],["戌",464,394,84,70],
+    ["丑",108,482,84,70],["子",258,482,84,70],["亥",408,482,84,70]
+  ];
+  var tp=(L.天地盘&&L.天地盘.天盘)||{};
+  var dg=(L.遁干&&L.遁干.天盘遁干)||{};
+  var gj=(L.贵人&&(L.贵人.贵神盘||L.贵人.tian_jiang))||{};
+  var sz=(L.贵人&&L.贵人.时支)||'';
+  var yj=sz&&tp[sz]?tp[sz]:'—';
+  var kong=((L.遁干&&L.遁干.空亡)||[]).join('、')||'—';
+  var nian=(L.行年&&L.行年.本命)||'—';
+  var guiren=(L.贵人&&(L.贵人.昼夜||''))+(L.贵人&&L.贵人.顺逆?('·'+L.贵人.顺逆):'')||'—';
+  var sk=L.四课||[];
+  var cw=(L.三传&&L.三传['三传'])||[];
+  var h='<svg class="liu-pan" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大六壬课式盘·天盘正方形">';
+  h+='<rect x="0" y="0" width="600" height="600" fill="#fffdf8"/>';
+  // 方位字（罗盘习惯：上南下北、左东右西）
+  [['南',300,32],['北',300,592],['东',28,306],['西',572,306]].forEach(function(a){
+    h+='<text x="'+a[1]+'" y="'+a[2]+'" text-anchor="middle" font-size="15" fill="#8a6d3b">'+a[0]+'</text>';
+  });
+  // 天盘正方形十二宫（每宫：宫位支/天盘加临支/所乘天将）
+  BOX.forEach(function(c,i){
+    var gong=c[0],x=c[1],y=c[2],w=c[3],hh=c[4],cx=x+w/2;
+    var tian=tp[gong]||'—', shen=gj[tian]||'—';
+    h+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" fill="'+(i%2?'#fffaf0':'#fff6e9')+'" stroke="#c9b48a" stroke-width="1"/>';
+    h+='<text x="'+cx+'" y="'+(y+18)+'" text-anchor="middle" font-size="11" fill="#8a6d3b">'+gong+'</text>';
+    h+='<text x="'+(x+w-8)+'" y="'+(y+16)+'" text-anchor="end" font-size="10" fill="#3f6b8a">'+ (dg[gong]||'—') +'</text>';
+    h+='<text x="'+cx+'" y="'+(y+44)+'" text-anchor="middle" font-size="19" fill="#5a3a22">'+tian+'</text>';
+    h+='<text x="'+cx+'" y="'+(y+61)+'" text-anchor="middle" font-size="10.5" fill="#7a2f22">'+shen+'</text>';
+  });
+  // 中央课式盘方框（不与十二宫重叠：宫区在上下左右四边，中央留 x140–460 / y140–462）
+  h+='<rect x="146" y="140" width="308" height="322" fill="#fffef9" stroke="#b99a5b" stroke-width="1.5"/>';
+  h+='<text x="300" y="160" text-anchor="middle" font-size="12" fill="#7a2f22">课 式 盘 · 四课右起</text>';
+  h+='<line x1="152" y1="167" x2="448" y2="167" stroke="#d9c9a8" stroke-width="1"/>';
+  h+='<text x="158" y="197" font-size="9.5" fill="#8a6d3b">上神</text>';
+  h+='<text x="158" y="225" font-size="9.5" fill="#8a6d3b">下神</text>';
+  // 四课右起：最右格=一课，从右往左依次二/三/四课（Wikiwand《大六壬》/运转堂权威口径）
+  var col=[214,270,326,382];
+  ['四课','三课','二课','一课'].forEach(function(t,i){
+    var k=sk[3-i]||{};
+    h+='<text x="'+col[i]+'" y="183" text-anchor="middle" font-size="10" fill="#8a6d3b">'+t+'</text>';
+    h+='<rect x="'+(col[i]-21)+'" y="188" width="42" height="58" fill="#fffdf8" stroke="#d9c9a8" stroke-width="1"/>';
+    h+='<line x1="'+(col[i]-21)+'" y1="217" x2="'+(col[i]+21)+'" y2="217" stroke="#d9c9a8" stroke-width="1"/>';
+    h+='<text x="'+col[i]+'" y="211" text-anchor="middle" font-size="16" fill="#5a3a22">'+ (k.上神||'—') +'</text>';
+    h+='<text x="'+col[i]+'" y="239" text-anchor="middle" font-size="16" fill="#3f3527">'+ (k.下神||'—') +'</text>';
+  });
+  h+='<line x1="152" y1="254" x2="448" y2="254" stroke="#d9c9a8" stroke-width="1"/>';
+  var chx=[218,300,382];
+  ['初传','中传','末传'].forEach(function(t,j){
+    h+='<text x="'+chx[j]+'" y="270" text-anchor="middle" font-size="11" fill="#8a6d3b">'+t+'</text>';
+    var z=cw[j]||'—';
+    h+='<rect x="'+(chx[j]-24)+'" y="276" width="48" height="44" fill="#fffdf8" stroke="#d9c9a8" stroke-width="1"/>';
+    h+='<text x="'+chx[j]+'" y="296" text-anchor="middle" font-size="17" fill="#5a3a22">'+z+'</text>';
+    h+='<text x="'+chx[j]+'" y="313" text-anchor="middle" font-size="10" fill="#7a2f22">'+ (gj[z]||'—') +'</text>';
+  });
+  h+='<line x1="152" y1="328" x2="448" y2="328" stroke="#d9c9a8" stroke-width="1"/>';
+  h+='<text x="158" y="342" font-size="10.5" fill="#3f3527">占时 '+(L.占时||'—')+'　月将 '+yj+'</text>';
+  h+='<text x="158" y="356" font-size="10.5" fill="#3f3527">年命 '+nian+'　空亡 '+kong+'</text>';
+  h+='<text x="158" y="370" font-size="10.5" fill="#3f3527">贵人起法 '+guiren+'</text>';
+  h+='<text x="158" y="386" font-size="10.5" fill="#7a2f22">宗门 '+(L.三传&&L.三传.宗门||'—')+' · 课体 '+(L.三传&&L.三传.课体||'—')+'</text>';
+  h+='</svg>';
+  return h;
+}
+
+// 排盘推演渲染（2026-11-21：开始择日下一步即排盘；只排本场景参与的主法盘——民事六壬、堪舆斗首）
+// 没参与的法不出盘、不出评语（机主令 2026-11-21 03:36）。
+// 数据来自后端 result.排盘（六壬 liuren.judge 完整盘 / 斗首 doushou 完整盘），此处仅展示，不另算。
+function panHtml(pan){
+  if(!pan) return '<div class="pan-box"><div class="pan-sub">本课排盘数据不可用</div></div>';
+  // 2026-11-21 机主令「入宅归斗」：入宅填坐山后主法=斗首（hecan.py L684），盘面须随主法出斗首盘；
+  // 堪舆仍出斗首、其余民事/婚娶仍出六壬。纯展示判定，零计算零评分改动。
+  var _isDsMain = (TYPE === "堪舆") || (TYPE === "民事" && document.getElementById("scene").value === "入宅");
+  var h = '<div class="pan-box"><div class="pan-cap">排盘推演 · 起课布盘（主法为体）</div>';
+  // —— 六壬盘（民事主法才排；堪舆场景六壬没参与，不显示盘与评语）——
+  if(!_isDsMain){
+  var L = pan.六壬;
+  var liuTag = '<span class="pan-main-tag">主法盘</span>';
+  h += '<details open><summary>大六壬 · 四课三传' + liuTag + '</summary><div class="pan-body">';
+  if(L){
+    h += '<div class="pan-sub">占时 '+ (L.占时||"—") +' ｜ 日柱 '+ (L.日柱||"—") +'</div>';
+    h += liuKeShiPan(L);
+    if(L.三传){
+      h += '<div class="pan-sub">三传宗门：'+ (L.三传.宗门||"—") +' · '+ (L.三传.课体||"—") +'</div>';
+      if(L.三传.裁断) h += '<div class="pan-sub">裁断：'+L.三传.裁断+'</div>';
+    }
+    // 课格
+    if(L.课格 && L.课格.length){
+      h += '<div class="pan-cap">课格</div>';
+      L.课格.forEach(function(g){ h += '<div class="pan-sub">· '+(g.格||"—")+'（'+(g.吉凶||"—")+'）</div>'; });
+    }
+    // 综合判定
+    var vd = L.verdict || {};
+    if(vd.判定){
+      h += '<div class="pan-verdict">六壬综合判定：'+vd.判定+'（评分 '+(vd.评分!=null?vd.评分:"—")+'）</div>';
+      if(vd.理由 && vd.理由.length){
+        h += '<div class="pan-cap">判定理由</div>';
+        vd.理由.forEach(function(rs){ h += '<div class="pan-sub">· '+rs+'</div>'; });
+      }
+    }
+  } else {
+    h += '<div class="pan-sub">本课无六壬盘（未给体八字/年命，六壬维度不参与）</div>';
+  }
+  h += '</div></details>';
+  }
+  // —— 斗首盘（堪舆主法才排；民事场景斗首没参与，不显示盘与评语）——
+  // 2026-11-21 机主令「斗首也一样」：把 doushou() 引擎已算出的全部字段完整上盘，
+  // 供日后拿斗首择日通书案例逐项对照。此处只展示 D 里现成的字段，不另算、不动评分。
+  if(_isDsMain){
+  var D = pan.斗首;
+  var dsTag = '<span class="pan-main-tag">主法盘</span>';
+  h += '<details open><summary>炉传斗首 · 四柱五曜' + dsTag + '</summary><div class="pan-body">';
+  if(D){
+    var _dsYear = (D.五气六爻 && D.五气六爻.流年) || (D.山运克山家 && D.山运克山家.山运 && D.山运克山家.山运.流年天干) || "—";
+    h += '<div class="pan-sub">坐山 '+ (D.坐山||"—") +' ｜ 斗首五行 '+ (D.斗首五行||"—") +' ｜ 流年 '+ _dsYear +'</div>';
+    // 一、四柱五曜总表（化气→五曜→番化→与山家生克）
+    if(D.四柱五曜 && Object.keys(D.四柱五曜).length){
+      h += '<div class="pan-cap">一、四柱五曜（化气 → 番化 → 与山家生克）</div>';
+      h += '<table class="tb"><tr><th>柱</th><th>干支</th><th>化气</th><th>五曜</th><th>番化</th><th>关系</th><th>吉凶</th></tr>';
+      Object.keys(D.四柱五曜).forEach(function(k){
+        var w = D.四柱五曜[k] || {};
+        h += '<tr><td>'+k+'</td><td>'+((w.干||"")+(w.支||""))+'</td><td>'+(w.化气||"—")+'</td><td>'+(w.五曜||"—")
+           + '</td><td>'+(w.番化||"—")+'</td><td>'+(w.关系||"—")+'</td><td>'+(w.吉凶||"—")+'</td></tr>';
+      });
+      h += '</table>';
+      // 二、逐柱旺衰 · 房份 · 出入
+      h += '<div class="pan-cap">二、逐柱旺衰 · 房份 · 出入</div>';
+      h += '<table class="tb"><tr><th>柱</th><th>番化五行</th><th>长生状态</th><th>六相六替</th><th>旺衰</th><th>房份</th><th>出入</th><th>柱位</th></tr>';
+      Object.keys(D.四柱五曜).forEach(function(k){
+        var w = D.四柱五曜[k] || {};
+        h += '<tr><td>'+k+'</td><td>'+(w.番化五行||"—")+'</td><td>'+(w.长生状态||"—")+'</td><td>'+(w.六相六替||"—")
+           + '</td><td>'+(w.旺衰||"—")+'</td><td>'+(w.房份||"—")+'</td><td>'+(w.出入||"—")+'</td><td>'+(w.柱位||"—")+'</td></tr>';
+      });
+      h += '</table>';
+    }
+    // 三、曜数统计与日柱要件
+    h += '<div class="pan-cap">三、曜数统计 · 日柱要件</div>';
+    h += '<div class="pan-sub">吉曜 '+(D.吉曜数!=null?D.吉曜数:"—")+' ｜ 凶曜 '+(D.凶曜数!=null?D.凶曜数:"—")
+       + ' ｜ 中曜 '+(D.中曜数!=null?D.中曜数:"—")+' ｜ 日柱五曜 '+(D.日柱五曜||"—")
+       + ' ｜ 日柱番化吉 '+(D.日柱番化吉!=null?(D.日柱番化吉?"是":"否"):"—")
+       + ' ｜ 日干化气月令 '+(D.日干化气月令||"—")+'</div>';
+    // 四、元辰得令
+    var _yc = D.元辰得令 || {};
+    if(Object.keys(_yc).length){
+      h += '<div class="pan-cap">四、元辰得令</div>';
+      if(_yc.小结) h += '<div class="pan-sub" style="line-height:1.7">'+_yc.小结+'</div>';
+      if(_yc.元辰化气) h += '<div class="pan-sub">元辰化气 '+_yc.元辰化气+'</div>';
+      if(_yc.四柱支){
+        h += '<table class="tb"><tr><th>柱</th><th>支</th><th>长生状态</th><th>六相六替</th></tr>';
+        Object.keys(_yc.四柱支).forEach(function(k){
+          var v=_yc.四柱支[k]||{};
+          h += '<tr><td>'+k+'</td><td>'+(v.支||"—")+'</td><td>'+(v.长生状态||"—")+'</td><td>'+(v.六相六替||"—")+'</td></tr>';
+        });
+        h += '</table>';
+      }
+      if(_yc.月令){
+        var _ym=_yc.月令;
+        h += '<div class="pan-sub">月令 '+( _ym.支||"—")+' ｜ 长生状态 '+(_ym.长生状态||"—")+' ｜ 六相六替 '+(_ym.六相六替||"—")+'</div>';
+      }
+    }
+    // 五、月令层（化气在月支）
+    if(D.月令层 && Object.keys(D.月令层).length){
+      h += '<div class="pan-cap">五、月令层（化气在月支）</div>';
+      h += '<table class="tb"><tr><th>柱</th><th>化气</th><th>在月支</th><th>六相六替</th></tr>';
+      Object.keys(D.月令层).forEach(function(k){
+        var v=D.月令层[k]||{};
+        h += '<tr><td>'+k+'</td><td>'+(v.化气||"—")+'</td><td>'+(v.在月支||"—")+'</td><td>'+(v.六相六替||"—")+'</td></tr>';
+      });
+      h += '</table>';
+    }
+    // 六、组合规则
+    h += '<div class="pan-cap">六、组合规则</div>';
+    h += '<div class="pan-sub">三吉插天 '+(D.三吉插天?"是":"否")+' ｜ 元辰透出数 '+(D.元辰透出数!=null?D.元辰透出数:"—")+'</div>';
+    if(D.规则命中 && D.规则命中.length){
+      h += '<div class="pan-sub" style="line-height:1.8">· '+D.规则命中.join('<br/>· ')+'</div>';
+    }
+    // 七、山运克山家（洪范五行）
+    var _sy = D.山运克山家 || {};
+    if(Object.keys(_sy).length){
+      h += '<div class="pan-cap">七、山运克山家（洪范五行）</div>';
+      var _syd=_sy.山运||{};
+      h += '<div class="pan-sub">山运 '+( _syd.山运干支||"—")+'（'+(_syd.洪范五行||"—")+'） ｜ 墓库 '+(_syd.墓库||"—")
+         + ' ｜ 山运纳音 '+( _syd.山运纳音||"—")+' ｜ 忌克纳音 '+(_syd.忌克纳音||"—")
+         + ' ｜ 克山家数 '+(_sy.克山家数!=null?_sy.克山家数:"—")+'</div>';
+      if(_sy.克山家 && _sy.克山家.length){
+        h += '<table class="tb"><tr><th>柱</th><th>客干支</th><th>客纳音</th><th>关系</th><th>断语</th><th>可制</th></tr>';
+        _sy.克山家.forEach(function(v){
+          h += '<tr><td>'+(v.柱||"—")+'</td><td>'+(v.客干支||"—")+'</td><td>'+(v.客纳音||"—")
+             + '</td><td>'+(v.关系||"—")+'</td><td>'+(v.断语||"—")+'</td><td>'+(v.可制?"是":"否")+'</td></tr>';
+        });
+        h += '</table>';
+      }
+    }
+    // 八、五气六爻（流年布气）
+    var _wq = D.五气六爻 || {};
+    if(Object.keys(_wq).length){
+      h += '<div class="pan-cap">八、五气六爻（流年布气）</div>';
+      h += '<div class="pan-sub" style="line-height:1.7">卦 '+(_wq.卦||"—")+'（'+(_wq.阴阳||"—")+'） ｜ 值事爻 '+(_wq.值事爻||"—")
+         + ' ｜ 五气 '+(_wq.五气||"—")+'（'+(_wq.五气五行||"—")+'） ｜ 与元辰 '+(_wq.与元辰关系||"—")
+         + ' ｜ 流年 '+(_wq.流年||"—")+'</div>';
+      if(_wq.五气吉凶) h += '<div class="pan-sub" style="color:var(--cinnabar-deep);font-weight:bold">五气吉凶：'+_wq.五气吉凶+'</div>';
+    }
+    // 综合吉凶 + 基础判定
+    if(D.基础判定 && D.基础判定 !== D.综合吉凶) h += '<div class="pan-sub">基础判定：'+D.基础判定+'</div>';
+    if(D.综合吉凶) h += '<div class="pan-verdict">斗首综合吉凶：'+D.综合吉凶+'</div>';
+    // 诚实边界（引擎自带说明，供通书对照时分清「没实现」与「算错」）
+    if(D.备注) h += '<div class="pan-sub" style="font-size:11px;color:#999;line-height:1.6;margin-top:6px">说明：'+D.备注+'</div>';
+  } else {
+    h += '<div class="pan-sub">本课无斗首盘（未定坐山，斗首维度不参与）</div>';
+  }
+  h += '</div></details>';
+  }
+  // 日课四柱（主辅共用，跟盘走，不属于任何一法的评语）
+  if(pan.日课四柱){
+    var kz = pan.日课四柱;
+    h += '<div class="pan-sub" style="margin-top:6px">日课四柱：'+((kz.年柱||"")+" "+(kz.月柱||"")+" "+(kz.日柱||"")+" "+(kz.时柱||""))+'</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function renderScan(j){
+  var card = document.getElementById("scanCard"); card.classList.remove("hidden");
+  var box = document.getElementById("scanList"); box.innerHTML="";
+  var all = j.每日结果 || [];
+  if(!all.length){
+    box.innerHTML = '<div class="msg">区间内无可用日期数据。</div>';
+    return;
+  }
+  var nVeto = j.不宜数 || 0, nErr = 0, nOk = j.可用数 || 0;
+  all.forEach(function(r){ if(r.错误) nErr++; });
+  var sum = '<div class="scan-sum">扫描 '+all.length+' 天 ｜ <b class="no">不宜 '+nVeto+'</b> ｜ 可用(参考) '+nOk+' ｜ 排盘失败 '+nErr+'<br>'
+          + '<span style="color:var(--ink2)">分档依据＝<b>终选</b>（否决／排除→不宜；其余→可用参考），与日课贴、十二时辰同一权威。'
+          + '本表仅作避凶初筛与神煞宜忌对照，<b>不评分、不排座次、不出吉日榜</b>；最终取舍由择日师据事主四柱与坐山核定。</span></div>';
+  box.innerHTML = sum;
+  all.forEach(function(r){
+    var dv = document.createElement("div"); dv.className="cand";
+    var date = r.日期, veto = r.否决项, isErr = !!r.错误;
+    // 2026-11-04 口径统一（审计 S5 同源）：分档必须用后端已算好的「终选」，
+    //   此前前端按「否决项非空」分档 —— 而否决项是全量留档（含协纪事类忌），
+    //   与后端「终选∈否决/排除→不宜」两套口径打架，
+    //   出现「扫描列不宜（事由写铁律否决）、同日课贴终选却判可用」的对撞。
+    var _zx = r.终选 || "";
+    var isNo = (_zx === "否决" || _zx === "排除");
+    // 否决项为空数组/空串时视为无否决：JS 中 [] 为真值，须显式判定，否则可用日会被误标「不宜」
+    var hasVeto = !!veto && (Array.isArray(veto) ? veto.length>0 : (typeof veto==="string" ? veto.trim().length>0 : true));
+    // 事由分两路：真铁律否决（非协纪来源）vs 协纪事类忌（此事不宜，非硬禁）
+    var _hard = [], _aff = [];
+    (Array.isArray(veto) ? veto : (veto ? [veto] : [])).forEach(function(v){
+      if (String(v).indexOf("协纪事类忌") === 0) _aff.push(v); else _hard.push(v);
+    });
+    var badge, metaLine;
+    var _zxTag = {"否决":"否决·不可用","排除":"排除·不宜","推荐":"推荐·大吉",
+                  "可用":"可用·参考","参考":"参考·平平"}[_zx] || (_zx || "—");
+    if(isErr){
+      badge = '<span class="badge st-err">排盘失败</span>';
+      metaLine = '<span style="color:var(--ji)">排盘异常：'+r.错误+'</span>';
+    } else if(isNo){
+      badge = '<span class="badge st-veto">' + _zxTag + '</span>';
+      var _parts = [];
+      if(_hard.length) _parts.push('铁律否决（此日不可用）：'+_hard.join("；"));
+      if(_aff.length)  _parts.push('协纪事类忌（此事于此日不宜，非硬禁）：'+_aff.join("；"));
+      metaLine = '<span style="color:var(--ji)">' + (_parts.length ? _parts.join("<br>") : "终选：" + _zx + "（详见「主法终选」）") + '</span>';
+    } else {
+      var _okCls = (_zx === "参考") ? '' : ' st-ok';
+      badge = '<span class="badge'+_okCls+'">' + _zxTag + '</span>';
+      var _okTxt = {"推荐":"本课大吉可用，可入候选。",
+                    "可用":"此日可用，可入候选。",
+                    "参考":"此日平平，无大吉亦无大凶，可作备选。"}[_zx] || "此日可入候选。";
+      metaLine = '<span style="color:var(--zhong)">终选「'+(_zx||"可用")+'」：'+_okTxt+'神煞宜忌详见「主法终选」</span>';
+    }
+    dv.innerHTML =
+      '<div class="top"><div class="date">'+date+' '+badge+'</div></div>'+
+      '<div class="meta">'+metaLine+'</div>'+
+      (isErr?'':'<div class="acts"><button onclick="judgeDay(\''+date+'\')">主法终选·看宜忌</button></div>')+
+      // 2026-11-21 机主令：排盘推演为择日核心——每日批扫结果直接展开该日完整盘（主法盘为主位）
+      (isErr?'':panHtml(r.排盘));
+    box.appendChild(dv);
+  });
+  card.scrollIntoView({behavior:"smooth"});
+}
+
+// 主法终选 → judge
+function judgeDay(date){
+  var sceneUse = document.getElementById("scene").value;
+  var scene = mapScene(sceneUse);
+  var shan = document.getElementById("shan").value || null;
+  var bazi = getZhu();
+  if(!bazi){ document.getElementById("judgeMsg").textContent="福主四柱必填"; return; }
+  if(bazi.__solar){
+    var sd=bazi.__solar;
+    fetch(pillarsUrl(sd))
+      .then(function(r){return r.json();})
+      .then(function(j){ doJudge(date, scene, shan, j.四柱||null); });
+  } else { doJudge(date, scene, shan, bazi); }
+}
+function doJudge(date, scene, shan, bazi){
+  document.getElementById("judgeMsg").textContent="终选分析中…";
+  var tpl = TPL_MAP[TYPE];
+  // 2026-11-06 补：坐山支持「壬山兼子」式兼向；主山送计算、全称留展示、兼向单独送后端。
+  var _shanRaw = (shan||"").trim();
+  var _jian = "";
+  var _mmJ = _shanRaw.match(/([壬子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥])\s*山?\s*兼\s*([壬子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥])/);
+  if(_mmJ){ _jian = _mmJ[2]; }
+  // 2026-11-06 机主令：民事择日填了坐山 → 按风水择日方式（坐山为太极点）。
+  // 仅切换送后端的 template，使 main.py 太极点渲染为坐山；主法由后端 shan 分支切斗首。
+  if(TYPE==="民事" && document.getElementById("shan").value){ tpl = "风水"; }
+  var _sh = document.getElementById("startHour");
+  var _hour = _sh ? _sh.value : "12:00";
+  var gb = (TYPE==="婚娶") ? getGroom() : null;
+  // 婚嫁流程子项（各独立择日、各出一张日课贴）：终选页即在 home 页勾选，
+  // 此处随 finalize 一次算入终选分析包（tie 内协纪事类含「子项日课」），生成日课贴只渲染不重算。
+  var _subs = [];
+  document.querySelectorAll("#hunjiaChips input:checked").forEach(function(c){ _subs.push(c.value); });
+  // 终选分析（单一权威）：一次 finalize 算出 judge + tie + riketie + shichen，存整包，
+  // 替代此前 judge / ritietie / riketie / shichen 四次分散请求（一次只算一遍）。
+  function fire(bz, gbb){
+    var _excl = getAuxExclude();
+    fetch(BASE + "/api/v1/hecan/finalize", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({template:tpl, date:date, scene:scene, shan:_shanRaw, jian:_jian, jianfu:(document.getElementById("jianfu")||{}).value||"三七", hour:_hour, bazi:bz, groom_bazi:gbb, family:getFamily(), note:null, hunjia_subs:_subs, exclude_dims:_excl, weights:getRecipeWeights()})
+    })
+    .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+    .then(function(_r){
+      document.getElementById("judgeMsg").textContent="";
+      if(!_r.ok){
+        var _d = _r.j && _r.j.detail;
+        var _msg = (typeof _d === "string") ? _d
+                 : (Array.isArray(_d) ? _d.map(function(x){return x.msg||"";}).join("；") : "未知错误");
+        document.getElementById("judgeMsg").textContent = "终选已中止：" + _msg;
+        document.getElementById("judgeCard").classList.add("hidden");
+        return;
+      }
+      var _p = _r.j;
+      window.__lastJudge = {date:date, judge:_p.judge, tie:_p.tie, riketie:_p.riketie, shichen:_p.shichen,
+                             scene:document.getElementById("scene").value, template:tpl};
+      renderJudge(date, _p.judge);
+    })
+    .catch(function(e){ document.getElementById("judgeMsg").textContent="终选失败："+e; });
+  }
+  convSolar(bazi, function(bz){ convSolar(gb, function(gbb){ fire(bz, gbb); }); });
+}
+function renderJudge(date, j){
+  var card = document.getElementById("judgeCard"); card.classList.remove("hidden");
+  document.getElementById("judgeDateTag").textContent = date;
+  var fv = j.final_verdict || {};
+  var aux = fv.辅法判定 || {};
+  // 2026-11-21 机主令·没参与不出评语：辅法判定行只保留勾选参与的辅法；
+  // 勾选状态唯一权威=j.剔除维度（与勾选回显同源），未勾（已剔除）的法不出评语行。
+  var _exclNow = Array.isArray(j.剔除维度) ? j.剔除维度 : [];
+  var _auxDimKey = {"奇门":"人和·奇门", "六壬":"事理·六壬", "斗首":"天时·斗首"};
+  var rows = "";
+  // 2026-11-25 机主令「除了主法有权判断，其他的只作参考用」：
+  //   主法（民事六壬/堪舆斗首）独断终选——定位「主法定夺」；
+  //   协纪/相主/辅法一律只作参考，不参与定档。标签与实权须相符。
+  var _isDoushouMain = (fv.主法 === "斗首");
+  var _mainRole = "主法定夺（独断终选）";
+  rows += '<tr><td class="k">主法 · '+ (fv.主法||"六壬") +'</td><td>'+(fv.主法判定||"—")+'</td><td style="color:var(--zhong);font-weight:bold">'+_mainRole+'</td></tr>';
+  Object.keys(aux).forEach(function(k){
+    var _d = _auxDimKey[k] || k;
+    if(_exclNow.indexOf(_d) >= 0) return;   // 未勾选参与 → 不出评语（与勾选回显同源）
+    rows += '<tr><td class="k">辅·'+k+'</td><td>'+(aux[k]||"—")+'</td><td>仅供参考</td></tr>';
+  });
+  var fvText = fv.终选 || j.裁决 || "—";
+  // 六壬综合断（毕法赋实算 + 六壬判定 + 六壬理由）；信息组织照日课贴：吉象/凶象/综合判定
+  var bf = j.毕法赋 || [];
+  var vd = j.六壬判定 || {};
+  var liuReason = (j.三系统矩阵结论 && j.三系统矩阵结论.六壬理由) || [];
+  function bfList(filter){
+    return bf.filter(function(b){return b.吉凶===filter;}).map(function(b){
+      return '<li>'+ (b.句||"") +'（第'+(b.法号!=null?b.法号:"?")+'法）</li>';
+    }).join("");
+  }
+  var jiH = bfList("吉"), xiongH = bfList("凶"), pingH = bfList("中性");
+  var verdictTxt = (vd.判定||"—");
+  var reasonH = (Array.isArray(liuReason)?liuReason:[]).map(function(r){return '<li>'+r+'</li>';}).join("");
+  var liurenSec =
+    '<div class="liuren-sec"><h3>六壬综合断（'+(_isDoushouMain?"辅法参考":"主法·毕法赋实算")+'）</h3>'+
+    (jiH?'<div class="lv-row"><span class="tag tag-ji">吉象</span><ul>'+jiH+'</ul></div>':'')+
+    (xiongH?'<div class="lv-row"><span class="tag tag-xiong">凶象</span><ul>'+xiongH+'</ul></div>':'')+
+    (pingH?'<div class="lv-row"><span class="tag tag-ping">参考</span><ul>'+pingH+'</ul></div>':'')+
+    '<div class="lv-verdict">综合判定：'+verdictTxt+'</div>'+
+    (reasonH?'<div class="lv-sub">六壬理由</div><div class="lv-reasons"><ul>'+reasonH+'</ul></div>':'')+
+    '</div>';
+  // 2026-11-21 机主令·第3处：主法主评归位——堪舆主评用斗首综合断，民事主评用六壬综合断。
+  // 斗首评语素材全部取自第1处已透传的 排盘.斗首（综合吉凶/元辰得令小结/规则命中/五气吉凶），不另算、不动评分。
+  var _dsPan = (j.排盘 && j.排盘.斗首) || null;
+  var dsSec = "";
+  if(_dsPan){
+    var _dsRules = (_dsPan.规则命中||[]).map(function(s){return '<li>'+s+'</li>';}).join("");
+    var _dsYuan = (_dsPan.元辰得令||{}).小结 || "";
+    var _dsWuqi = (_dsPan.五气六爻||{}).五气吉凶 || "";
+    dsSec = '<div class="liuren-sec"><h3>斗首综合断（'+(_isDoushouMain?"主法":"辅法参考")+'）</h3>'+
+      (_dsPan.综合吉凶?'<div class="lv-verdict">斗首综合吉凶：'+_dsPan.综合吉凶+'</div>':'')+
+      (_dsYuan?'<div class="lv-sub">元辰得令</div><div class="lv-reasons"><ul><li>'+_dsYuan+'</li></ul></div>':'')+
+      (_dsRules?'<div class="lv-sub">规则命中</div><div class="lv-reasons"><ul>'+_dsRules+'</ul></div>':'')+
+      (_dsWuqi?'<div class="lv-sub">五气六爻</div><div class="lv-reasons"><ul><li>'+_dsWuqi+'</li></ul></div>':'')+
+      '</div>';
+  }
+  var box = document.getElementById("judgeBox");
+  // 空数组真值陷阱＋口径统一（宪法第二条同源）：fv.铁律否决 为 [] 亦是「真值」须判空；
+  // 否决清单全量留档，「协纪事类忌」≠铁律否决（非硬禁），扫描列表(696)／日课贴(990)已按前缀拆分，
+  // 终选卡此前漏拆→直译「铁律否决=是」与同卡「终选结论：可用」打架，此处补同一套拆分。
+  var _vetoList = (Array.isArray(fv.铁律否决) ? fv.铁律否决
+                : (fv.铁律否决 ? [fv.铁律否决] : [])).filter(function(v){ return String(v).indexOf("协纪事类忌") !== 0; });
+  var _hasVeto = _vetoList.length > 0;
+  var _vetoTxt = _hasVeto ? _vetoList.join("；") : "无";
+  // 终选权威口径（2026-11-25 机主令）：主法独断，协纪/相主/辅法只作参考。
+  var _xjzp = j.协纪总评 || {};
+  // 2026-11-21 机主令·勾选语义回显：由后端已生效的「剔除维度」反推参与辅法（5辅法−剔除=参与），
+  // 让用户在终选卡一眼看清本次勾选是否生效——全不勾=只用主法；勾1/2=加了哪几个辅法。纯展示，不改评分。
+  // _exclNow 已在函数开头取得，与辅法判定行同源，避免两处口径分叉。
+  var _joinedAux = AUX_DIMS.filter(function(d){ return _exclNow.indexOf(d.k) < 0; }).map(function(d){ return d.label; });
+  var _auxLine = _joinedAux.length ? ('<br>辅法勾选：已加 '+_joinedAux.length+' 个辅法参与：'+_joinedAux.join("、")) : '';
+  // 2026-11-25 机主令：主法独断终选（吉→推荐/平→可用/凶→排除），其余只作参考。
+  var _mainRoleTxt = _isDoushouMain
+    ? ('；主法=斗首（炉传斗首）独断终选，判定「'+(fv.主法判定||"—")+'」（吉→推荐／平→可用／凶→排除）')
+    : ('；主法='+(fv.主法||"六壬")+'（大六壬）独断终选，判定「'+(fv.主法判定||"—")+'」（吉→推荐／平→可用／凶→排除）');
+  box.innerHTML =
+    '<div class="fv"><div class="verdict">终选结论：'+fvText+'</div>'+
+    '<div class="flow">定论主体＝'+(fv.定论主体||(fv.主法||"六壬"))
+      +(_xjzp.等第名 ? ('；协纪六档等第「'+_xjzp.等第名+'」（仅供参考·不参与定档）') : '')
+      +_mainRoleTxt
+      +'；铁律否决='+(_hasVeto?"是":"否")
+      +_auxLine+'</div>'+
+    '<table class="tb"><tr><th>维度</th><th>结论</th><th>定位</th></tr>'+rows+'</table>'+
+    '<div style="margin-top:8px;font-size:12.5px;color:var(--ink2)">铁律否决项：'+_vetoTxt+'</div>'
+    +(fv.主法钳档&&fv.主法钳档.length ? '<div style="font-size:12.5px;color:var(--zhong)">主法定档事由：'+fv.主法钳档.join("；")+'</div>' : '')
+    +(fv.参考意见&&fv.参考意见.length ? '<div style="font-size:12.5px;color:var(--ink2)">参考意见（不参与定档）：'+fv.参考意见.join("；")+'</div>' : '')
+    +(fv.事类忌&&fv.事类忌.length ? '<div style="font-size:12.5px;color:var(--ink2)">协纪事类忌（仅供参考·非硬禁）：'+fv.事类忌.join("；")+'</div>' : '')
+    +'</div>'+
+    // 十二时辰已并入终选分析（包内 shichen），在「生成日课贴」的时辰 tab 内查看，终选页不再单独拉取
+    // 底座区块（2026-11-02 全盘重构·第一期：正五行为底座，民事风水都先过它；十二时辰=择时补时柱。
+    // 由"按钮孤岛"提为终选页常驻骨架，自动渲染，不再点击）
+    // 2026-11-21 机主令·第3处：主评归位——堪舆斗首段在前、民事六壬段在前（辅法段仍留作参考）。
+    (_isDoushouMain ? (dsSec + liurenSec) : (liurenSec + dsSec)) +
+    // 底座只有一个：正五行。四柱为骨完整亮出（年月日+时柱跟定时辰），十二时辰对照表已删（2026-11-02 机主令）
+    '<div id="zwxWrap" style="margin:12px 0"><div class="lv-sub">底座 · 正五行择日（四柱为骨：补龙·扶山·相主）</div><div id="sizhuCard"></div><div id="zwxBox"></div></div>'+
+    '<button class="btn" id="genTieBtn" onclick="genTie(\''+date+'\')">生 成 日 课 贴</button>';
+    card.scrollIntoView({behavior:"smooth"});
+  // 终选分析完整结果已在 doJudge 内一次性存入 window.__lastJudge（含 judge/tie/riketie/shichen），此处不再重复设置
+  // 骨架层自动渲染（异步不阻塞终选展示）；传入用事时辰，使正五行卡与评课口径一致
+  showZhengwuxing(date, document.getElementById("startHour").value);
+}
+
+// 正五行择日：四柱为骨（年月日+时柱跟定时辰）+ 补龙·扶山·相主（不打分、不排序、不替代师断）
+// shi 形如 "12:00"；用事时辰（四柱之一），由表单传入，四柱必带
+async function showZhengwuxing(date, shi){
+  var box = document.getElementById("zwxBox");
+  if(!box) return;
+  var card = document.getElementById("sizhuCard");
+  box.innerHTML = '<div class="msg">分析中…</div>';
+  var bz = getZhu();
+  if(!bz){ box.innerHTML = '<div class="msg">请先填福主四柱（事主四柱）</div>'; return; }
+  var shan = document.getElementById("shan").value || null;
+  var body = {date:date, shan:shan};
+  if(shi) body.shi = shi;
+  try{
+    if(bz.__solar){
+      var sd = bz.__solar;
+      var r = await fetch(pillarsUrl(sd));
+      var j = await r.json();
+      body.bazi = j.四柱 || null;
+    } else { body.bazi = bz; }
+    var res = await fetch(BASE + "/api/v1/hecan/zhengwuxing", {
+      method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)
+    });
+    if(!res.ok){ box.innerHTML = '<div class="msg">分析失败</div>'; return; }
+    var d = await res.json();
+    var bl = d.补龙||{}, fs = d.扶山||{}, xz = d.相主||{}, sz = d.日课四柱||{};
+    // ---- 日课四柱卡：年·月·日·时四柱常驻（时辰为四柱之一，必带）----
+    var szHtml =
+      '<div style="border:1px solid var(--line,#ddd);border-radius:8px;padding:8px;margin:6px 0">'+
+      '<div style="font-size:13px;font-weight:600;margin-bottom:4px">日课四柱（年·月·日·时 · 四柱齐全）</div>'+
+      '<div style="font-size:14px;letter-spacing:1px"><b>年柱</b> '+sz.年柱+' · <b>月柱</b> '+sz.月柱+' · <b>日柱</b> '+sz.日柱+' · <b>时柱</b> '+(sz.时柱||"—")+'</div>'+
+      '</div>';
+    if(card) card.innerHTML = szHtml;
+    var blHtml = '';
+    if(bl.成局 && bl.成局.length) blHtml += '<div style="margin:3px 0;font-size:12.5px">成局：'+bl.成局.join("；")+'</div>';
+    if(bl.生助 && bl.生助.length) blHtml += '<div style="margin:3px 0;font-size:12.5px">生助：'+bl.生助.join("；")+'</div>';
+    if(!blHtml) blHtml = '<div style="margin:3px 0;font-size:12.5px">无与坐山成局/生扶之象</div>';
+    var fsHtml = '';
+    if(fs["坐山与日课生克"]) fsHtml += '<div style="margin:3px 0;font-size:12.5px">坐山与日课生克：'+fs["坐山与日课生克"].join("；")+'</div>';
+    if(fs["犯煞"]){
+      fsHtml += fs["犯煞"].map(function(s){
+        var bad = /犯三煞|岁破/.test(s);
+        return '<div style="margin:3px 0;font-size:12.5px'+(bad?';color:var(--red)':'')+'">'+s+'</div>';
+      }).join("");
+    }
+    var xzHtml = '';
+    if(xz.格局 && xz.格局.length) xzHtml += '<div style="margin:3px 0;font-size:12.5px;color:var(--ok,#1e7e34)">格局：'+xz.格局.join("；")+'</div>';
+    if(xz.格局凶忌 && xz.格局凶忌.length) xzHtml += '<div style="margin:3px 0;font-size:12.5px;color:var(--red)">格局凶忌：'+xz.格局凶忌.join("；")+'</div>';
+    if(xz.合局) xzHtml += '<div style="margin:3px 0;font-size:12.5px">合局：'+xz.合局.join("；")+'</div>';
+    if(xz.贵人禄) xzHtml += '<div style="margin:3px 0;font-size:12.5px">贵人禄：'+xz.贵人禄.join("；")+'</div>';
+    if(xz.冲克) xzHtml += '<div style="margin:3px 0;font-size:12.5px;color:var(--red)">冲克：'+xz.冲克.join("；")+'</div>';
+    if(!xzHtml) xzHtml = '<div style="margin:3px 0;font-size:12.5px">日课与年命无明显生合/贵人</div>';
+    box.innerHTML =
+      '<div class="shichen-tip">正五行（补龙·扶山·相主）结构化对照，<b>不打分、不排序，最终以择日师核定为准</b>'+
+      (d.龙山同气近似?'。<span style="color:var(--red)">城市楼宅以坐山代来龙·龙山同气近似</span>':'')+'。</div>'+
+      '<div style="margin:6px 0;font-size:13px"><b>补龙</b>（坐山'+d.坐山+'·'+d.坐山正五行+'）：'+blHtml+'</div>'+
+      '<div style="margin:6px 0;font-size:13px"><b>扶山</b>：'+fsHtml+'</div>'+
+      '<div style="margin:6px 0;font-size:13px"><b>相主</b>（年命'+(xz.年命||"未给")+'）：'+xzHtml+'</div>';
+  }catch(e){ box.innerHTML = '<div class="msg">分析异常：'+e+'</div>'; }
+}
+
+// 生成日课贴 → 纯渲染「终选分析包」（用户令：选中某天后只算一遍终选分析，生成日课贴只渲染不重算）
+// 终选分析（doJudge 调 /api/v1/hecan/finalize 一次）已算清主日四柱推演 + 主法判定 + 协纪 + 神煞 + 正五行/相主 + 12 时辰择时 + 评课总结，
+// 此处仅渲染，不再发 ritietie / riketie / shichen 二次请求。
+function genTie(date){
+  var _pkg = window.__lastJudge;
+  if(!_pkg || !_pkg.tie){
+    alert("请先在候选日点「终选分析」生成终选分析包，再生成日课贴。");
+    return;
+  }
+  // 福主四柱（太极点）必填硬拦截：终选分析包存在即说明四柱已通过硬闸（缺柱者 finalize 已 422 拒，不会留下包），
+  // 此处仅做二次确认，避免用户改了四柱未重跑终选就出课。
+  var _zhu = getZhu();
+  if(!_zhu){
+    alert("福主四柱必填（婚娶=新娘女命四柱）！\n请先填写福主/新娘四柱，再生成日课贴。");
+    return;
+  }
+  renderTie(_pkg.tie, _pkg.riketie);
+}
+
+// fetchRikeTie 已移除：评课总结（verdictText）由终选分析包内 riketie 字段提供，日课贴不再单独 fetch /api/v1/riketie
+
+// 另择建议：否决课时批扫次日起30天，取前3个初选吉日（粗筛口径，复用现有 scan 端点，零后端改动）
+async function fetchAlternatives(date, scene){
+  try{
+    if(!date) return null;
+    var d0 = new Date(date+"T00:00:00");
+    var d1 = new Date(d0.getTime() + 86400000);
+    var d2 = new Date(d1.getTime() + 29*86400000);
+    var f = function(x){ return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); };
+    var _sh2 = document.getElementById("startHour");
+    var _hour2 = (_sh2 && _sh2.value) ? _sh2.value : "12:00";
+    var r = await fetch(BASE + "/api/v1/hecan/scan", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({start_date:f(d1), end_date:f(d2), scene:scene||"未指定", hour:_hour2, exclude_dims:getAuxExclude(), weights:getRecipeWeights()})
+    });
+    if(!r.ok) return null;
+    var j = await r.json();
+    var cs = (j && j["可用日(仅供参考·不排座次·师断为准)"]) || [];
+    if(!cs.length) return "近30天（"+f(d1)+"起）无可用日（铁律否决），请扩大区间另择";
+    return cs.slice(0,3).map(function(c){ return c["日期"]; }).join("、");
+  }catch(e){ return null; }
+}
+
+function L(k,v){ return '<div class="line"><b>'+k+'</b><span>'+(v==null?"—":v)+'</span></div>'; }
+
+function tieSectionsHtml(j, rk){
+  var bz = j["福主四柱(女命=太极点)"];
+  var bzStr = bz ? (bz.年柱+" "+bz.月柱+" "+bz.日柱+" "+bz.时柱) : "—";
+  var gb = j["新郎四柱(乾造)"];
+  var gbStr = gb ? (gb.年柱+" "+gb.月柱+" "+gb.日柱+" "+gb.时柱) : "—";
+  var kg = j["课格_日课四柱"];
+  var kgStr = kg ? (kg.年柱+" "+kg.月柱+" "+kg.日柱+" "+kg.时柱) : "—";
+  // 用事时辰：由课格时柱地支推算（子时23–01，顺推）
+  var _ZH = "子丑寅卯辰巳午未申酉戌亥";
+  var _sc = kg ? _ZH.indexOf((kg.时柱||"").slice(-1)) : -1;
+  var shichenStr = "—";
+  if(_sc >= 0){
+    var _s0 = (_sc*2+23)%24, _s1 = (_s0+2)%24;
+    var _p2 = function(n){ return String(n).padStart(2,"0"); };
+    shichenStr = _ZH[_sc]+"时（"+_p2(_s0)+":00–"+_p2(_s1)+":00）";
+  }
+  var hj = j["婚嫁专项"];
+  var hjStr = hj ? ("行嫁月："+(hj.行嫁月||"—")+" ｜ 不将日："+(hj.不将日||"—")+" ｜ 结论："+(hj.结论||"—")) : "—";
+  var cx = j["诚信线透出(位)"] || {};
+  var sx = j["署名免责"] || "";
+  var jx = j["吉凶标注"]||{};
+  // 2026-11-04：否决项统一规范化 —— 后端无可决时给空数组 []，而 JS 中 [] 是真值，
+  // 直接用 `jx.否决项 || "无"` 会拼出「铁律否决：。」这类半截话（与扫描列表同源 BUG）。
+  var _vt = (jx.否决项 && jx.否决项.length)
+    ? (Array.isArray(jx.否决项) ? jx.否决项.join("；") : String(jx.否决项)) : "";
+  // 2026-11-04 口径统一（审计 S5 同源）：否决项全量留档，其中「协纪事类忌」≠铁律否决
+  //   （裁定 2026-11-01-L1：铁律否决只保留「不可能用之日」；事类忌＝此事于此日不宜）。
+  //   此前一律冠以「铁律否决：」→ 同一段里两种性质的事混作一谈，读者无从轻重。
+  var _vtHard = [], _vtAff = [];
+  (Array.isArray(jx.否决项) ? (jx.否决项||[]) : (jx.否决项 ? [jx.否决项] : [])).forEach(function(v){
+    if (String(v).indexOf("协纪事类忌") === 0) _vtAff.push(String(v)); else _vtHard.push(String(v));
+  });
+  var _vtHardTxt = _vtHard.length ? _vtHard.join("；") : "";
+  var _vtAffTxt  = _vtAff.length  ? _vtAff.join("；")  : "";
+  var ss = j.神煞 || {};
+
+  // —— 区一：总览（始终可见的帖核心） ——
+  var ov = "";
+  if(j.模板==="婚娶"){
+    ov += '<div class="tt">结 婚 吉 课</div><div class="hp">囍 · 天作之合</div>';
+    ov += '<div class="gz"><div class="g"><div class="lab">乾造（新郎）</div><div class="val">'+gbStr+'</div></div>'+
+            '<div class="g"><div class="lab">坤造（新娘·太极点）</div><div class="val">'+bzStr+'</div></div></div>';
+  } else if(j.模板==="风水"){
+    // 2026-11-06 批1：类目随形 —— 民事+坐山（入宅/安香/移徙…）与堪舆同走风水方式，
+    // 标题按用事正名而非一律「堪舆」，坐山置副标题；福主四柱非太极点故去误标。
+    var _useF = (j.场景||"风水");
+    var _useF_s = _useF.split("").join(" ");
+    ov += '<div class="tt">'+_useF_s+' 吉 课</div><div class="hp">坐山 · '+ (j.坐山||"—") +'</div>';
+    ov += L("福主四柱", bzStr);
+  } else {
+    var _useOrig = (document.getElementById("scene")||{}).value || "";
+    var _use = _useOrig || j.场景 || "—";
+    var _useS = _use.split("").join(" ");
+    var _zhengming = (j.场景 && j.场景 !== _use) ? '<span style="font-size:12px;color:var(--ink2)">（《协纪》事类正名：'+j.场景+'）</span>' : "";
+    ov += '<div class="tt">'+_useS+' 吉 课</div>'+_zhengming+'<div class="hp">择 日 吉 课 · 民 事</div>';
+    ov += L("事主（太极点）", bzStr);
+  }
+  // ===== 2026-11-06 用户视角重构：顶部白话结论卡 + 阴府制化说明（纯展示层；数据全来自现有字段，不臆造、不改后端）=====
+  // 注意：诚信线透出(位).八类避忌煞 为两层嵌套（外层含 犯煞 数组，内层含 正傍阴府 字段）
+  var _yfObj = (j["诚信线透出(位)"]||{});
+  var _yfBmOuter = (_yfObj["八类避忌煞"]||{});
+  var _yfBm = (_yfBmOuter["八类避忌煞"])||{};
+  var _zhengBang = _yfBm["正傍阴府"] || "";
+  var _isYinFu = /阴府/.test(_zhengBang) || ((_yfBmOuter["犯煞"]||[]).indexOf("正傍阴府")>=0);
+  var _isHuoYinFu = /活阴府/.test(_zhengBang);  // 2026-11-07末 阴府收窄配套：仅活阴府可制化、可照常搬；正阴府(化气全)不可制
+  // 2026-11-07 机主裁定：死阴府有化解则解除否决。已化解文本由后端 yinfu_koujue 单一权威产出，
+  // 前端据此区分「已化解」与「仍犯」，避免贴面写「犯活阴府」而数据已判化解的精神分裂。
+  var _isResolved = /已化解/.test(_zhengBang);
+  // 坐山→坐向（固定风水常识映射，仅用于白话卡口语化；_dir 已含「坐…向…」，勿再前缀「坐」）
+  var _SHAN_DIR = {壬:"坐北向南",子:"坐北向南",癸:"坐北向南",丑:"坐东北向西南",艮:"坐东北向西南",寅:"坐东北向西南",甲:"坐东向西",卯:"坐东向西",乙:"坐东向西",辰:"坐东南向西北",巽:"坐东南向西北",巳:"坐东南向西北",丙:"坐南向北",午:"坐南向北",丁:"坐南向北",未:"坐西南向东北",坤:"坐西南向东北",申:"坐西南向东北",庚:"坐西向东",酉:"坐西向东",辛:"坐西向东",戌:"坐西北向东南",乾:"坐西北向东南",亥:"坐西北向东南"};
+  var _smM = (j.坐山||"").match(/[壬子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥]/); var _sm = _smM ? _smM[0] : "";
+  var _dir = _SHAN_DIR[_sm] || (j.坐山 ? (j.坐山+"山") : "");
+  // 斗首吉局描述（从斗首神煞规则命中提取）
+  var _dsRule = ((j["斗首神煞"]||{}).规则命中) || [];
+  var _jiJu = "吉局";
+  for(var _di=0;_di<_dsRule.length;_di++){ if(/上上吉局/.test(_dsRule[_di])){ _jiJu="上上吉局"; break; } else if(/吉局/.test(_dsRule[_di])){ _jiJu="吉局"; } }
+  var _hasYueDe = ((ss.吉神)||[]).indexOf("月德")>=0;
+  var _dzDj = ss.当日定级 || "吉日";
+  // 相主对照断语：提前独立取，避免依赖下方 _xz 的 var 提升时序（此处 _xz 尚为 undefined）
+  var _xzB = j["上下对照(事主×日课)"] || null;
+  var _xf0 = (_xzB && _xzB.断语) ? _xzB.断语 : "";
+  var _xfShort = /无妨/.test(_xf0) ? "无冲无克、无妨" : (_xf0 || "（本课无相主对照数据）");
+  var _bzDun = (bzStr||"").replace(/ /g, "、");
+  var _useName = j.场景 || "用事";
+  // B2.1（2026-11-07）：首屏定论派生——凶档日（否决/排除）首屏卡变警示色，且不再写"主进财添丁"吉利断言
+  var _zxB2 = j.终选结论;
+  var _isBad = (_zxB2==="否决"||_zxB2==="排除");
+  var _isRef = (_zxB2==="参考");
+  var _zhuTail = _isBad ? "本课已判不可用，不宜用事（详见下方裁决与另择建议）" : (_isRef ? "本课无大吉亦无大凶，可权宜用事，宜谨慎" : "主进财添丁");
+  var _zhuLine = j.坐山
+    ? "贵吉宅："+_dir+"（"+j.坐山+"）今日课相合，斗首推算为「"+_jiJu+"」，"+_zhuTail+"。"
+    : "本课与福主八字相合，"+(j.主法||"主法")+"推算为「"+_jiJu+"」，"+_zhuTail+"。";
+  ov += '<div style="'+(_isBad?'background:#fff5f5;border:1px solid #e8b4b4':'background:linear-gradient(135deg,#fff8e1,#fff3cd);border:1px solid #e0c068')+';border-radius:8px;padding:12px 14px;margin:8px 0">'
+      + '<div style="font-size:16px;font-weight:bold;color:'+(_isBad?'#a23':'#7a5b00')+';margin-bottom:6px">'+ (j.用事日期||"—") +'（农历'+(j.农历||"—")+'）宜'+_useName+' · '+(_isBad?"不可用·宜另择":(j.终选结论==="参考"?"可谨慎权用":"吉日可用"))+'</div>'
+      + '<div style="font-size:13px;line-height:1.85;color:#5a4500">'
+      + _zhuLine + '<br>'
+      + '贵人照临：'+(_hasYueDe?'遇「月德」贵人化解小凶':'贵人照临')+'，为「'+_dzDj+'」，吉神多、避凶煞。<br>'
+      + '今日课四柱与福主八字（'+_bzDun+'）'+_xfShort+'。'
+      + (_isResolved ? '<br>本课原犯阴府，日课四柱自带制化天干，已依「化气制化」化解，阴府一项否决解除（本课整体结论以总评为准）。'
+         : (_isHuoYinFu ? '<br>注意：当天犯「活阴府」，择日师会用药制化，您照常搬即可。' : ''))
+      + '</div></div>';
+  if(_isYinFu){
+    // 阴府制化说明：数据驱动——解析所犯天干组 → 查化气制化表（用户授权知识，硬编码）
+    var _yfTable = {甲:["庚金","壬木"],乙:["辛水","癸火"],丙:["壬木","甲土"],丁:["癸火","乙金"],戊:["甲土","丙水"],己:["乙金","丁木"],庚:["丙水","戊火"],辛:["丁木","己土"],壬:["戊火","庚金"],癸:["己土","辛水"]};
+    var _grp = (_zhengBang.match(/([甲乙丙丁戊己庚辛壬癸]{2})组阴府/)||[,""])[1];
+    var _grpList = _grp ? _grp.split("") : [];
+    var _yfDetail = _grpList.length ? _grpList.map(function(g){ var t=_yfTable[g]||["—","—"]; return "犯"+g+"→泄用"+t[0]+"、克用"+t[1]; }).join("；") : "（择日师依化气制化原则布局药制）";
+    var _yfType = (_zhengBang.match(/活阴府|正阴府/)||["阴府"])[0];
+    var _resBg = _isResolved ? 'background:#eef8ee;border:1px solid #9ccc9c;color:#2a5e33' : 'background:#fff5f5;border:1px solid #e8b4b4;color:#7a3b3b';
+    var _resTc = _isResolved ? '#2a6b38' : '#a23';
+    ov += '<div style="'+_resBg+';border-radius:8px;padding:12px 14px;margin:8px 0;font-size:12px;line-height:1.9">'
+        + '<div style="font-weight:bold;color:'+_resTc+';margin-bottom:4px">'+(_isResolved?'✅ 阴府已化解 · 阴府一项否决解除（原'+_yfType+'）':'📌 所犯煞气与制化说明（'+_yfType+'）')+'</div>'
+        + '<b>所犯：</b>'+(_zhengBang.replace(/^犯·/,'').replace(/（.*$/,'')||_yfType)+'（'+(_grp?(_zhengBang.match(/[丙辛年月癸戊]{0,12}组阴府/)||[_zhengBang])[0]:_zhengBang)+'）。<br>'
+        + '<b>制化原则：</b>依据「化气制化」——不同天干引发的阴府有对应化解天干，核心用偏印（枭神）化泄、或用七杀制克。<br>'
+        + '<b>对本课：</b>'+_yfDetail+(_isResolved?'（本课日课四柱已自带制化天干，据上表判定「已化解」，无需另请择日师加药）。':'（择日师将据此用药制化）。')+'<br>'
+        + '<b>进阶：</b>若犯煞一柱纳音与坐山运纳音比和，即构成「活阴府」吉利格局，不凶反吉、可催财催福；亦可借天德、月德、太阳等吉星到山到向压制煞气。<br>'
+        + '<b>⚠️ 禁忌：</b>阴府大煞只忌坐山、不忌修方（旁侧施工无妨），但安葬须避，正阴府尤忌修造阳宅；制化切忌「生扶」——如制甲木阴府忌用癸水（水生木反助煞）；动土前先净场（五色镇山土、朱砂符、桃木牌安镇后再制化）。'
+        + '</div>';
+  }
+  // 坐山·兼向·分金（单一权威，取后端 j["冲丁煞"] 新结构）：2026-11-07 系统内建 24 山左右兼幅，
+  // 分四态呈现——可兼已判 / 正山旺相二线 / 不可兼 / 无效。杜绝「须择日师核分金」外包措辞（机主定调：择日在系统内完成）。
+  if(j.坐山){
+    var _cd = j["冲丁煞"] || {}, _st = _cd.状态||"", _fu = _cd.兼幅||{}, _kj = _cd.可兼;
+    var _cdLine = "";
+    if(_st==="已判"){
+      _cdLine = '分金 <b>'+(_cd.分金||"")+'</b>（旺相线）→ 冲丁煞忌 <b>'+(_cd.冲丁煞||"")+'</b> 日/时';
+    } else if(_st==="正山·旺相二线"){
+      _cdLine = '正山不立正中（戊己龟甲空亡），宜落本山旺相分金 <b>'+(_cd.旺相二线||[]).join(" / ")
+              + '</b>；冲丁煞忌 <b>'+(_cd.冲丁煞候选||[]).join(" / ")+'</b> 日/时（两线命中任一即犯）';
+    } else if(_st==="不可兼"){
+      _cdLine = '<b>古法不兼 · 阴阳驳杂</b>（净阴净阳十四不可兼之一），分金与冲丁煞不判；建议改立可兼之向';
+    } else {
+      _cdLine = (_cd.说明||"该坐山/兼向无效") + '，冲丁煞不判';
+    }
+    var _fuLine = (_fu.状态==="已判")
+      ? ('兼幅 <b>'+_fu.档位+'</b>（'+_fu.偏角+' · '+_fu.龙气+' · 吉度<b>'+_fu.吉凶+'</b>）：'+_fu.分金影响
+         + (_fu.吉凶!=="吉" ? '　⚠️ 此档非吉度，属<b>立向线位之忌</b>（与下方「日课吉凶」分属两层）：须先改立二八或三七吉度，方可论择日取用' : ''))
+      : (_fu.说明||"正山不论兼幅");
+    var _kjLine = (_kj===true) ? '可兼（净阴净阳十可兼组）'
+                : (_kj===false ? '不可兼（阴阳驳杂）' : '正山，无兼向');
+    ov += '<div style="background:#f3f0ff;border:1px dashed #9a86d6;border-radius:8px;padding:10px 12px;margin:8px 0;font-size:12px;line-height:1.9;color:#4a3b78">'
+        + '<div style="font-weight:bold;color:#5b3fa0;margin-bottom:4px">📎 坐山兼向与分金（'+j.坐山+'）</div>'
+        + '依「正山为体、兼山为用」：<b>'+_kjLine+'</b>。'+_cdLine+'<br>'+_fuLine
+        + '</div>';
+    // 冲丁煞（分金硬煞）：状态不是不可兼/无效才单列；已判与正山二线均给具体干支
+    if(_st==="已判" || _st==="正山·旺相二线"){
+      var _cdTxt = (_cd.冲丁煞||(_cd.冲丁煞候选||[]).join(" / ")) + ' 日/时';
+      ov += '<div style="background:#fff0f5;border:1px solid #e0a0b8;border-radius:8px;padding:9px 12px;margin:8px 0;font-size:12px;line-height:1.8;color:#7a2b4b">'
+          + '<b>⚔️ 冲丁煞（分金硬煞）：</b>忌 ' + _cdTxt + '（天比地冲分金，主伤丁；已作铁律否决）</div>';
+    }
+  }
+  if(j.太极点) ov += '<div style="background:#fff7e6;border:1px solid #d4a017;color:#7a5b00;padding:8px 12px;border-radius:6px;margin:8px 0;font-weight:bold">太极点（论吉凶中心）：'+fmtTaiji(j.太极点)+'</div>';
+  // 2026-11-06 批1：课格（日课四柱）横排表 —— 不看颜色也可横排，与太极点并列置顶。
+  // 有「课命上下对照」时日课四柱已在对表下行呈现，此处不重复；仅无对照时补此独立横排表。
+  // 判定依据用入参 j 上的原始键（此时 _xz 尚未赋值，避免 var 提升导致误判重复渲染课格表）
+  if(kg && !(j["上下对照(事主×日课)"] && j["上下对照(事主×日课)"].上行 && j["上下对照(事主×日课)"].下行)){
+    ov += '<div style="margin:8px 0">'
+        + '<div style="font-size:13px;font-weight:600;margin-bottom:4px">课格（日课四柱 · 当日四柱）</div>'
+        + '<table class="tb kz" style="text-align:center;width:100%">'
+        + '<tr><th>年</th><th>月</th><th>日</th><th>时</th></tr>'
+        + '<tr><td style="font-weight:bold">'+(kg.年柱||"—")+'</td><td style="font-weight:bold">'+(kg.月柱||"—")+'</td><td style="font-weight:bold">'+(kg.日柱||"—")+'</td><td style="font-weight:bold">'+(kg.时柱||"—")+'</td></tr>'
+        + '</table></div>';
+  }
+  // 总评（断语）—— 2026-11-03 机主令「归总评」，并 critic 东拼西凑、双结论像精神分裂症。
+  // 照《协纪辨方书》馆贴断语体例：单声一句定论 + 一句取舍依据 + 各法依据（合参参考·非定论），杜绝双结论打架。
+  // 2026-11-04 机主令「事主四柱与日课四柱必须上下行对齐论吉凶」：
+  //   相主层断语并入总评依据（同一段话内说清），不再另立一块结论区。
+  var _xjzp = j["协纪总评"] || {};
+  var _xz = j["上下对照(事主×日课)"] || null;
+  if(j.终选结论 || (_xjzp && _xjzp.等第名)){
+    var _zxRaw = j.终选结论;
+    // 2026-11-04：五值口径补齐（否决/排除/推荐/可用/参考），不再让「排除」落成孤词（审计 S4）
+    var _zxMap = {
+      "否决": ["本课不可用（否决）", "v-xiong"],
+      "排除": ["本课于此事不宜，宜另择他日", "v-xiong"],
+      "推荐": ["本课大吉，可用", "v-ji"],
+      "可用": ["本课可用", "v-ji"],
+      "参考": ["本课平平，无大吉亦无大凶，可谨慎权用", "v-ping"]
+    };
+    var _m = _zxMap[_zxRaw] || [(_zxRaw||"—"), "v-ping"];
+    var _zxTxt = _m[0], _zxCls = _m[1];
+    // 2026-11-25 机主令「除了主法有权判断，其他的只作参考用」：
+    //   协纪六档等第/事类忌只作参考展示，不参与定档（数据照常留档）。
+    var _quju = "";
+    if(_xjzp && _xjzp.等第名){
+      var _dd = _xjzp.等第名, _yd = (_xjzp.遇德===true)?("遇德（"+(_xjzp.德神解凶||"德神制化，化煞为权")+"）"):"未遇德";
+      _quju = "协纪六档等第「"+_dd+"」· "+_yd+"（仅供参考·不参与定档）。";
+    }
+    // 2026-11-25 机主令：主法独断终选（吉→推荐/平→可用/凶→排除），铁律硬禁最上。
+    var _dsMain = (j.主法 === "斗首");
+    var _why = "定论主体：" + ((j.定论主体) || (j.主法||"六壬"))
+      + "（判定「"+(j.主法判定||"—")+"」独断终选：吉→推荐／平→可用／凶→排除）；铁律否决：" + (_vtHardTxt || "无") + "；"
+      + "协纪事类忌（仅供参考·非硬禁）：" + (_vtAffTxt || "无") + "。";
+    // 相主层（上下对照）断语：并入总评依据段，与终选同段说清，不另立结论区
+    if(_xz && _xz.断语){
+      _why += "课命对照："+_xz.断语+"。";
+    }
+    // 2026-11-25 机主令：主法（民事=大六壬／堪舆=炉传斗首）独断定论，辅法与协纪只作参考。
+    var _pd = ["主法·"+(j.主法||"六壬")+" "+(jx.主法判定||"—")];
+    var _ff2 = jx.辅法判定 || {};
+    Object.keys(_ff2).filter(function(k){ return !(k==="斗首" && j.模板!=="风水"); })
+      .forEach(function(k){ var v=_ff2[k]; _pd.push("辅·"+k+" "+((v==null||v==="")?"—（未跑）":v)); });
+    // 2026-11-06 批2：角色声明收页脚1条 —— 此处不再重复"主法为体/协纪为顾问"定位，
+    // 统一收至日课贴页脚单行（见下方 _roleLine），避免与 _why 里"定论主体"重复啰嗦。
+    var _pdTitle = "各法判定（主法独断定论，辅法与协纪仅供参考）：<br>";
+    ov += '<div class="fv" style="margin:10px 0;padding:0;overflow:hidden">'
+        + '<div style="font-size:15px;font-weight:bold;letter-spacing:3px;color:#fff;background:linear-gradient(135deg,#a90f14,#c8161d);padding:9px 12px">总 评（断 语）</div>'
+        + '<div style="padding:12px">'
+        +   '<div class="'+_zxCls+'" style="font-size:17px;font-weight:bold;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid #eee">'+_zxTxt+'</div>'
+        +   '<div style="font-size:13px;line-height:1.9;color:var(--ink);margin-bottom:10px">'+_why+_quju+'</div>'
+        +   '<div style="font-size:12px;color:var(--ink2);background:#faf7f2;border:1px solid #eee;border-radius:6px;padding:8px 10px;line-height:1.85">'
+        +     _pdTitle
+        +     '判定 — '+_pd.join("　·　")
+        +   '</div>'
+        + '</div></div>';
+  }
+  // 农历/岁次：优先用日课自带（十二时辰日课端点已补「岁次/农历」），其次单页日课贴的 riketie 聚合
+  var _gzY = j.岁次 || (rk && rk.gzy) || "";
+  var _nl = j.农历 || (rk && rk.nl) || "";
+  ov += L("用事历法", (j.用事日期||"—")+" ｜ "+_gzY+"年 "+_nl + (_gzY||_nl ? "" : "（农历待补）"));
+  ov += L("用事时辰", shichenStr);
+  // 2026-11-04 机主令（审计 S5 收尾）：时辰层宜忌 —— 「用哪个时辰」的定论，与日课层终选分层并列。
+  //   时辰卡此前只有日课层终选 + 参诊判定，出现「主法凶 与 终选可用 并排」而读者无所适从。
+  //   现明确两层：日课层=这一天能不能用；时辰层=这个时辰能不能用。
+  var _scl = j["时辰层宜忌"];
+  if(_scl){
+    var _sd = _scl.判定 || "—";
+    var _sdCls = (_sd === "忌") ? "v-xiong" : ((_sd === "宜") ? "v-ji" : "v-ping");
+    var _sdW = {"忌":"此时辰忌用","宜":"此时辰宜用","弱":"此时辰力弱（不宜大事）","平":"此时辰平常"}[_sd] || _sd;
+    var _sdl = (_scl.宜忌||[]).join("；");
+    ov += '<div class="line verdict-line"><b>时辰层宜忌</b><span class="'+_sdCls+'">'+_sdW+'</span></div>';
+    if(_sdl) ov += L("时辰层依据", _sdl);
+  }
+  // 2026-11-04 机主令「事主四柱与日课四柱必须上下行对齐论吉凶」——
+  //   此处排出上下两行四柱（上行事主、下行日课），逐位列干支关系，并列命中项与出处。
+  //   这是「课格（日课四柱）」一行的升级替代：不再只列日课，须上下对看。
+  if(_xz && _xz.上行 && _xz.下行){
+    var _up = _xz.上行.四柱 || {}, _dn = _xz.下行.四柱 || {};
+    var _pos = ["年柱","月柱","日柱","时柱"];
+    var _head = '<tr><th style="width:64px">位</th>' + _pos.map(function(k){
+        return '<th>'+k.replace("柱","")+'</th>'; }).join("") + '</tr>';
+    var _rUp = '<tr><td class="k" style="background:#faf3f0">'+( _xz.上行.名||"事主四柱")+'</td>'
+      + _pos.map(function(k){ return '<td style="font-weight:bold">'+( _up[k]||"—") +'</td>'; }).join("") + '</tr>';
+    var _rDn = '<tr><td class="k" style="background:#faf3f0">'+( _xz.下行.名||"日课四柱")+'</td>'
+      + _pos.map(function(k){ return '<td style="font-weight:bold">'+( _dn[k]||"—") +'</td>'; }).join("") + '</tr>';
+    var _rRel = '<tr><td class="k" style="background:#faf3f0">支关系</td>'
+      + (_xz.逐位||[]).map(function(r){
+          var _z = r.支关系 || "—";
+          var _c = (_z.indexOf("冲")>=0) ? "color:#c0392b;font-weight:bold"
+                 : ((_z.indexOf("合")>=0||_z.indexOf("三合")>=0) ? "color:#1e7e34" : "");
+          return '<td style="'+_c+'">'+(r.支关系||"—")+'</td>'; }).join("") + '</tr>';
+    var _rGan = '<tr><td class="k" style="background:#faf3f0">干关系</td>'
+      + (_xz.逐位||[]).map(function(r){ return '<td>'+(r.干关系||"—")+'</td>'; }).join("") + '</tr>';
+    var _xzHtml = '<div style="margin:8px 0"><div style="font-size:13px;font-weight:600;margin-bottom:4px">'
+      + '课命上下对照（事主四柱 × 日课四柱 · 逐位论吉凶）</div>'
+      + '<table class="tb kz" style="text-align:center">'+_head+_rUp+_rDn+_rRel+_rGan+'</table>';
+    var _hits = _xz.命中 || [];
+    if(_hits.length){
+      // 2026-11-06 批2：依据明细默认折叠（<details> 收起，不喧宾夺主）；
+      // h.据 为内部推演注、含《协纪》卷三十三 5939/5942 等条文号，宪法第九条（术语不外泄）规定不进福主贴面，故不再渲染。
+      _xzHtml += '<details style="margin-top:6px"><summary style="font-size:12px;color:var(--ink2);cursor:pointer">命中项依据（'+_hits.length+' 项 · 点开查看）</summary>'
+        + '<div style="font-size:12px;color:var(--ink2);margin-top:4px;line-height:1.9">'
+        + _hits.map(function(h){
+            var _d = h.断 || "";
+            var _c = (_d.indexOf("凶")>=0) ? "color:#c0392b" : ((_d.indexOf("吉")>=0) ? "color:#1e7e34" : "");
+            return '<div>· <b style="color:'+_c+'">'+h.项+'</b> —— '+_d+'</div>';
+          }).join("")
+        + '</div></details>';
+    }
+    if(_xz.十神 && Object.keys(_xz.十神).length){
+      var _ss = [];
+      for(var _k4 in _xz.十神){ _ss.push(_k4+"·"+_xz.十神[_k4]); }
+      _xzHtml += '<div style="font-size:12px;color:var(--ink2);margin-top:4px">日课十神（以日干为我）：'+_ss.join("　·　")+'</div>';
+    }
+    // 2026-11-06 宪法第九条（术语不外泄）：原「口径：」行是内部推演注（《协纪》卷三十三 5926／5939／5942…条文号），技术明细归推演报告，不进福主贴面；判读依据已由上方课命对照表＋命中项断语完整呈现。
+    _xzHtml += '</div>';
+    ov += _xzHtml;
+  } else {
+    // 课格（日课四柱）已上移至区一横排表，此处不再重复书写
+  }
+  if(j.模板==="婚娶") ov += L("婚嫁专项", hjStr);
+
+  // —— 区二：神煞宜忌（tab） ——
+  var sha = "";
+  var _jix = (ss.吉神||[]);
+  var _common = ["天乙贵人","六合","三合","天喜"];
+  var _dayJi = _jix.filter(function(g){ return _common.every(function(c){ return g.indexOf(c)<0; }); });
+  var _perJi = _jix.filter(function(g){ return _common.some(function(c){ return g.indexOf(c)>=0; }); });
+  sha += L("吉神（日辰专属）", _dayJi.length ? chips(_dayJi,"ji") : "—");
+  if(_perJi.length){
+    var _ty = _perJi.filter(function(g){ return g.indexOf("天乙贵人")>=0; });
+    var _oth = _perJi.filter(function(g){ return g.indexOf("天乙贵人")<0; });
+    var _pp = [];
+    if(_oth.length) _pp.push(_oth.join("、") + "（日辰常驻，须命主生肖相应方为真得）");
+    if(_ty.length){
+      var _zd = ss["天乙贵人真得"];
+      var _note = (_zd===true) ? "真得于命主（生肖恰为贵人支，本课贵人真助力）"
+                : (_zd===false) ? "未得（命主生肖非贵人支，所列贵人于命主无效）"
+                : "日辰常驻，须命主生肖相应方为真得（未填命主故未判）";
+      _pp.push(_ty.join("、") + "〔" + _note + "〕");
+    }
+    sha += L("吉神（对人）", _pp.join("；"));
+  }
+  // 2026-11-04 机主令·口径统一（审计 R3/D5）：原「凶煞」栏只列 ss.凶煞（岁破·月破），
+  //   常为空数组却渲染成「凶煞：无」，与下方「协纪凶煞」数项并排矛盾（空数组为真值的老坑）。
+  //   现本栏合并两源，标签写明来源；协纪层单列一栏保留其义例出处。
+  var _ssXiong = (ss.凶煞||[]).slice();
+  var _xjXiong = ((j.协纪神煞||{}).凶煞||[]).slice();
+  _xjXiong.forEach(function(x){ if(_ssXiong.indexOf(x)<0) _ssXiong.push(x); });
+  sha += L("凶煞（岁破·月破·协纪凶煞合列）", _ssXiong.length ? chips(_ssXiong,"xiong") : "无");
+  var _dj = ss.当日定级||"—";
+  var _djCls = /凶/.test(_dj) ? "v-xiong" : (/吉/.test(_dj) ? "v-ji" : "v-ping");
+  sha += '<div class="line verdict-line"><b>神煞·当日定级</b><span class="'+_djCls+'">'+_dj+'</span></div>';
+  if(j.协纪神煞){
+    var _xj = j.协纪神煞;
+    sha += L("协纪吉神", (_xj.吉神||[]).length ? chips(_xj.吉神,"ji") : "—");
+    sha += L("协纪凶煞（义例所载）", (_xj.凶煞||[]).length ? chips(_xj.凶煞,"xiong") : "无");
+  }
+  if(j.主法==="斗首" && j.斗首神煞 && j.斗首神煞.四柱五曜){
+    var _ke = j.斗首神煞.四柱五曜;
+    var _order = ["年干","月干","日干","时干"];
+    var _wyKind = {"元辰":"ji","武财":"ji","廉子":"ping","贪官":"xiong","破军":"xiong","破鬼":"xiong"};
+    var _jy = _order.filter(function(k){return _ke[k];}).map(function(k){
+      var o=_ke[k], wy=o.五曜||"—", zd=o.支||"", st=o.长生状态||"", cr=o.出入||"";
+      var _col=(_wyKind[wy]==="ji")?"#1e7e34":((_wyKind[wy]==="xiong")?"#c0392b":"#b8860b");
+      return '<span style="color:'+_col+';font-weight:600">'+o.干+zd+'·'+wy+(cr?("·"+cr):"")+(st?("·"+st):"")+'</span>';
+    });
+    sha += L("斗首六亲（坐山+日课四柱推）", _jy.length ? _jy.join("　") : "—");
+    var _rules = (j.斗首神煞.规则命中||[]);
+    if(_rules.length) sha += L("斗首规则命中", _rules.join("；"));
+  }
+  if(j["人和·本命贵人"]){
+    var _bm = j["人和·本命贵人"];
+    if(_bm.可用){ var _ren = (_bm.人堆贵&&_bm.人堆贵.length) ? ("人堆贵："+_bm.人堆贵.join("、")) : "贵人未临日课四柱"; sha += L("本命贵人(人和)", _ren + "；"+(_bm.力量||"贵人有力")); }
+    else sha += L("本命贵人(人和)", (_bm.标注 || (_bm.理由 && _bm.理由.join("；")) || "未参与"));
+  }
+  if(j["神煞·紫白"]){
+    var _zb = j["神煞·紫白"];
+    sha += L("紫白飞星(神煞)", (_zb.日紫白星名||"—")+"（日） / "+(_zb.年紫白星名||"—")+"（年）");
+  }
+  if(j.协纪事类 && j.协纪事类.判定){
+    var _ac = j.协纪事类;
+    if(_ac.子项日课 && _ac.子项日课.length){
+      var _hzRows = _ac.子项日课.map(function(_it){
+        var _c = (_it.判定==="不可用") ? "var(--danger,#c0392b)"
+               : (_it.判定==="可用") ? "var(--ok,#1e7e34)" : "inherit";
+        return '<div style="display:flex;justify-content:space-between;gap:8px;padding:2px 0">'
+             + '<span>'+_it.事类+'</span>'
+             + '<span style="color:'+_c+';text-align:right">'+_it.判定
+             + (_it.理由 ? '<br><span style="font-size:12px;color:var(--ink2)">'+_it.理由+'</span>' : '')
+             + '</span></div>';
+      }).join("");
+      sha += L("婚嫁流程·各子项独立日课（《协纪》卷十一·不打分、师断为准）", _hzRows
+             + (_ac.口径 ? '<div style="font-size:12px;color:var(--ink2);margin-top:4px">'+_ac.口径+'</div>' : ''));
+    } else {
+      sha += L("协纪·本日宜忌", _vt ? ("因铁律否决，不参与定论" + (_ac.理由? "（" + _ac.理由 + "）" : "")) : (_ac.判定 + (_ac.理由? "（" + _ac.理由 + "）" : "")));
+    }
+  }
+
+  // —— 区三：周堂（婚嫁 tab） ——
+  var zhou = "";
+  if(j.模板==="婚娶"){
+    if(j.周堂){ zhou += buildZhou(j.周堂); }
+    if(j["对冲属相回避"]){
+      var ct = j["对冲属相回避"];
+      zhou += L("对冲属相回避", "日支六冲："+(ct.日支六冲属相||"—")+" ｜ 新娘妨三相："+(ct.新娘妨三相||[]).join("/")+" ｜ 进门回避："+(ct.回避属相||[]).join("、"));
+    }
+  }
+
+  // —— 区四：评课 · 综合评析（对标别家「日课评断」：条理清晰·有理有据·该有的都有；
+  //     定论唯一在首页「总评（断语）」，本区只陈列证据与评析，不另下终选定论） ——
+  var ping = "";
+  ping += '<div class="sec-title">评课 · 综合评析</div>';
+  if(j.终选结论){
+    // 2026-11-04 机主令·去重：四柱表已在首页「课命上下对照」排出（上行事主、下行日课），
+    //   此处不再复刻一张日课四柱表（原「一、课格八字」改为引用），避免「东一块西一块」。
+    // 2026-11-06 机主令·净减法：整节删除「一、各法分工与依据」三列表。
+    //   该表在手机上竖排撑破、把整页拉长十余屏；各法判定值已在首页「主法终选」判定表与总评区呈现，
+    //   本表按原注释仅为「列出处与定位、不重复结论」，删除不丢任何结论与四柱。
+    //   用事/坐山/太极点/用事时辰的附注一并删除：用事历法、用事时辰、太极点已在总评区另有呈现。
+    // 三、神煞宜忌
+    var _bj = cx["八类避忌煞"], _bjStr = "—";
+    if(_bj){ var _ba=_bj["八类避忌煞"]||{}; var _fn=[]; for(var _k3 in _ba){if(_k3==="冲丁")continue;var _v3=_ba[_k3];if(_v3.indexOf("犯")===0)_fn.push(_k3+"："+_v3);} _bjStr="山"+(_bj["山"]||"—")+"｜"+(_fn.length?("犯"+_fn.length+"项："+_fn.join("；")):"未犯（八类避忌煞均无犯）"); }
+    // 2026-11-04 机主令·口径统一（审计 R3/D5）：本区凶煞此前只取 ss.凶煞（岁破·月破），
+    //   与神煞 tab 的「协纪凶煞」两套清单并排打架，且 ss.凶煞 为空时渲染成「凶煞：无」，
+    //   实则协纪凶煞另有数项 —— 空数组不可当"无"（JS [] 为真值的老坑）。
+    //   现两源合并为一条清单，两处同源同文。
+    var _xjss = j.协纪神煞 || {};
+    var _allXiong = [];
+    (ss.凶煞||[]).forEach(function(x){ if(_allXiong.indexOf(x)<0) _allXiong.push(x); });
+    (_xjss.凶煞||[]).forEach(function(x){ if(_allXiong.indexOf(x)<0) _allXiong.push(x); });
+    var _allJi = [];
+    (ss.吉神||[]).forEach(function(x){ if(_allJi.indexOf(x)<0) _allJi.push(x); });
+    (_xjss.吉神||[]).forEach(function(x){ if(_allJi.indexOf(x)<0) _allJi.push(x); });
+    var _jix = _allJi.join("、")||"无";
+    var _xio = _allXiong.join("、")||"无";
+    // 2026-11-06 批2：神煞去重 —— 吉神/凶煞已统一在「神煞宜忌」tab，评课区不再重复罗列；
+    // 仅保留风水专用「八类避忌煞」（他处无，保留）。
+    ping += '<div class="ping-sec"><div class="ping-h">三、八类避忌煞（风水·斗首专用）</div>'
+      + L("八类避忌煞", _bjStr)+'</div>';
+    // 四、关键避忌 · 受冲提示
+    var _ct2 = j["对冲属相回避"]||{};
+    var _av = '';
+    if(_vt) _av += L("铁律否决项", _vt);
+    if(_ct2.日支六冲属相||(_ct2.新娘妨三相&&_ct2.新娘妨三相.length)||(_ct2.回避属相&&_ct2.回避属相.length))
+      _av += L("对冲属相回避", "日支六冲："+(_ct2.日支六冲属相||"—")+"　新娘妨三相："+(_ct2.新娘妨三相||[]).join("/")+"　进门回避："+(_ct2.回避属相||[]).join("、"));
+    if(_av) ping += '<div class="ping-sec"><div class="ping-h">四、关键避忌 · 受冲提示</div>'+_av+'</div>';
+    // 五、评课断课 → 唯一落点归并至「日课贴」（机主令：评课断课只留在日课贴，本栏不重复）
+    ping += '<div class="ping-sec"><div class="ping-h">五、评课断课</div>'
+      + '<div class="ping-note">完整评课断课（课体论断 · 吉凶定论 · 趋避建议）见「日课贴」——'
+      + '点上方「生成日课贴」查看。本栏仅陈列事实证据，不作终选定论；定论以首页「总评（断语）」为准。</div></div>';
+  } else {
+    ping += '<div class="ping-note">（后端未联机核验：本贴结论以联网裁决为准）</div>';
+  }
+  // 评课断课之趋避建议已归并至「日课贴」（机主令 2026-11-04：评课断课只留在日课贴），本栏不复述。
+  var _remark = j["择日师备注"];
+  if(!_remark && j.终选结论==="否决"){
+    _remark = "本课因「"+(_vt||"铁律否决")+"」不可用，请另择吉日，并避开冲主事人生肖之日。";
+  }
+  ping += L("择日师备注", _remark||"—");
+  if(cx["化曜五行表"]) ping += L("诚信线·化曜五行表", cx["化曜五行表"]);
+  if(cx["番化诀"]) ping += L("诚信线·番化诀", cx["番化诀"]);
+  var bless = (j.模板==="婚娶") ? "百 年 好 合 · 早 生 贵 子"
+            : (j.模板==="风水" ? "山 向 安 宁 · 丁 财 两 旺" : "顺 遂 安 康 · 诸 事 吉 祥");
+  // 2026-11-25 机主令：角色声明收页脚1条——主法独断，协纪/相主/辅法只作参考。
+  ping += '<div style="font-size:11px;color:var(--ink2);border-top:1px dashed #ccc;margin-top:8px;padding-top:6px">定论主体：'
+    + (j.模板==="婚娶" ? "大六壬（婚娶为体）"
+        : (j.主法==="斗首" ? "炉传斗首（风水为体）" : "大六壬（民事为体）"))
+    + " 独断终选（吉→推荐／平→可用／凶→排除）；《协纪辨方书》、相主层及诸辅法只作参考，不参与定论。</div>";
+  ping += '<div class="bless">'+bless+'</div>';
+  ping += '<div class="sign">'+sx+'</div>';
+  return { ov: ov, sha: sha, zhou: zhou, ping: ping, isHun: (j.模板==="婚娶") };
+}
+
+async function renderTie(j, rk){
+  _scLoaded = false;
+  var scp = document.getElementById("paneSc");
+  if(scp) scp.innerHTML = '<div class="pane-hint">展开本页即推演当日十二时辰完整日课…</div>';
+  // rk（评课总结）由终选分析包提供，不再单独 fetch /api/v1/riketie
+  if(!rk){ rk = {verdictText:"（评课总结暂不可用）", verdict:null}; }
+  document.getElementById("tieTypeTag").textContent = j.模板 || TYPE;
+  var S = tieSectionsHtml(j, rk);
+  document.getElementById("tieBox").innerHTML = S.ov;
+  document.getElementById("paneSha").innerHTML = S.sha;
+  document.getElementById("paneZhou").innerHTML = S.zhou;
+  document.getElementById("panePing").innerHTML = S.ping;
+  if(S.isHun && j.周堂){
+    var _hit = j.周堂.落位, _ji = (j.周堂.吉凶==="吉");
+    document.querySelectorAll("#paneZhou .zt-cell").forEach(function(c){
+      if(c.textContent.trim() === _hit){ c.classList.add("hit"); c.classList.add(_ji?"ji":"xiong"); }
+    });
+  }
+  document.getElementById("tabZhou").style.display = S.isHun ? "" : "none";
+  switchTieTab("sha");
+  CUR.date = j.用事日期; CUR.scene = j.场景; CUR.template = j.模板;
+  document.getElementById("homeView").classList.add("hidden");
+  document.getElementById("tieView").classList.remove("hidden");
+  window.scrollTo(0,0);
+  if(j.终选结论 === "否决"){
+    fetchAlternatives(j.用事日期, j.场景).then(function(alt){
+      var p = document.getElementById("panePing");
+      if(p) p.innerHTML += L("另择建议（近30日粗筛）", alt || "（后端未联机，无法批扫替代日）");
+    });
+  }
+}
+
+function backHome(){
+  document.getElementById("tieView").classList.add("hidden");
+  document.getElementById("homeView").classList.remove("hidden");
+}
+
+// ===== 日课贴 overhaul 辅助（2026-11-03 对标别家） =====
+var CUR = {date:null, scene:null, template:null};   // 当前日课贴状态，供换课步进条/存课使用
+var _scLoaded = false;                               // 十二时辰四柱是否已加载（换日课重置）
+
+// 吉凶彩色小标签（对标别家「绿=吉/红=凶」扫读）
+function chips(list, kind){
+  if(!list || !list.length) return "—";
+  return list.map(function(n){ return '<span class="chip chip-'+kind+'">'+n+'</span>'; }).join(" ");
+}
+// 太极点字段后端偶发返回 Python dict 原文（如 福主四柱（太极点）：{'年柱':'丙子',...}），
+// 前端只取字典体并格式化为「年柱 丙子 / 月柱 丙申」，前缀由标签"太极点（论吉凶中心）"提供，避免重复
+function fmtTaiji(s){
+  if(typeof s !== "string") return s;
+  var m = s.match(/\{(.+)\}/s);
+  if(!m) return s;
+  try{
+    var parts = m[1].split(",").map(function(p){
+      var kv = p.split(":"); if(kv.length < 2) return null;
+      var k = kv[0].trim().replace(/^'|'$/g,""), v = kv[1].trim().replace(/^'|'$/g,"");
+      return k + " " + v;
+    }).filter(Boolean);
+    return parts.join(" / ");
+  }catch(e){ return s; }
+}
+// 嫁娶周堂九宫图（计算落位高亮，比别家静态图更强）
+function buildZhou(zt){
+  if(!zt) return "";
+  var labels = ["夫","姑","堂","翁","厨","灶","妇","弟","路"];
+  var hit = zt.落位 || "", ji = (zt.吉凶==="吉");
+  var cells = labels.map(function(l){
+    var c = "zt-cell" + (l==="厨" ? " zt-center" : "");
+    if(l === hit) c += " hit " + (ji ? "ji" : "xiong");
+    return '<div class="'+c+'">'+l+'</div>';
+  }).join("");
+  var txt = "农历"+zt.农历+"（"+(zt.大小月||"")+"）· 落位「"+hit+"」· "+(zt.吉凶||"—") + (zt.周堂煞七日 ? " · 周堂煞七日必忌" : "");
+  return '<div class="zt-grid">'+cells+'</div><div class="zt-legend">'+txt+'</div>';
+}
+// tab 分栏切换
+function switchTieTab(tab){
+  document.querySelectorAll("#tieTabs .tie-tab").forEach(function(x){ x.classList.remove("on"); });
+  var btn = document.querySelector('#tieTabs .tie-tab[data-tab="'+tab+'"]');
+  if(btn) btn.classList.add("on");
+  ["sha","zhou","ping","sc"].forEach(function(t){
+    var pane = document.getElementById("pane"+t.charAt(0).toUpperCase()+t.slice(1));
+    if(pane) pane.classList.toggle("hidden", t !== tab);
+  });
+  if(tab === "sc") loadShichenRiketie();
+}
+document.getElementById("tieTabs").addEventListener("click", function(e){
+  var b = e.target.closest && e.target.closest(".tie-tab"); if(!b) return;
+  switchTieTab(b.dataset.tab);
+});
+// 当日十二时辰完整日课（择时推演）：从「终选分析包」读 12 条（finalize 已算清，不再发 /api/v1/shichen/riketie）
+async function loadShichenRiketie(){
+  if(_scLoaded) return;
+  // 终选分析（doJudge 调 finalize 一次）已含四柱齐全的十二时辰择时，包存在即说明四柱已通过硬闸，
+  // 此处只从包内渲染，不重算、不发请求。
+  var _pkg = window.__lastJudge;
+  if(!_pkg || !_pkg.shichen || !_pkg.shichen.length){
+    var _bx0 = document.getElementById("paneSc");
+    if(_bx0) _bx0.innerHTML = '<div class="pane-hint err">十二时辰推演已中止：请先在候选日点「终选分析」生成终选分析包（含四柱齐全的十二时辰择时）。</div>';
+    return;
+  }
+  _scLoaded = true;
+  var box = document.getElementById("paneSc");
+  box.innerHTML = '<div class="pane-hint">当日十二时辰完整日课（已从终选分析包载入）…</div>';
+  renderShichenTie(_pkg.shichen);
+}
+
+// 终选页直出的十二时辰卡已并入终选分析包（loadShichenRiketie 从包读），loadShichenRiketieJudge 已删除（净减）。
+
+// 渲染 12 张完整日课卡：顶部总览 + 各时辰可展开看完整日课贴
+// boxId 可指定容器（默认 paneSc，即日课贴 tab）
+function renderShichenTie(ties, boxId){
+  var box = document.getElementById(boxId || "paneSc");
+  if(!ties || !ties.length){ box.innerHTML = '<div class="pane-hint">无日课数据</div>'; return; }
+  var _rows = ties.map(function(t, i){
+    var kg = t["课格_日课四柱"] || {};
+    var kgStr = (kg.年柱 && kg.日柱) ? (kg.年柱 + " " + kg.月柱 + " " + kg.日柱 + " " + kg.时柱) : "—";
+    var zx = t.终选结论 || "—";
+    var dj = (t.神煞 && t.神煞.当日定级) || "—";
+    var dd = (t["协纪总评"] && t["协纪总评"].等第名) || "—";
+    var scl = t["时辰层宜忌"] || null;
+    var sd = scl ? (scl.判定 || "—") : "—";
+    var zxCls = (zx === "否决" || zx === "排除") ? "v-xiong" : ((zx === "可用" || zx === "推荐") ? "v-ji" : "v-ping");
+    var djCls = /凶/.test(dj) ? "v-xiong" : (/吉/.test(dj) ? "v-ji" : "v-ping");
+    var sdCls = (sd === "忌") ? "v-xiong" : ((sd === "宜") ? "v-ji" : "v-ping");
+    var S = tieSectionsHtml(t, null);
+    var _body = S.ov + S.sha + (t.模板 === "婚娶" ? S.zhou : "") + S.ping;
+    return '<details class="sc-card"' + (i === 0 ? " open" : "") + '>'
+      + '<summary class="sc-sum"><span class="sc-idx">' + String(i + 1).padStart(2, "0") + '</span>'
+      + '<span class="sc-name">' + t.时辰名 + '</span>'
+      + '<span class="sc-kg">' + kgStr + '</span>'
+      + '<span class="sc-pill ' + zxCls + '" title="日课层终选：这一天能不能用">' + zx + '</span>'
+      + '<span class="sc-pill ' + sdCls + '" title="时辰层宜忌：这个时辰能不能用">时辰' + sd + '</span>'
+      + '<span class="sc-dd">协纪等第：' + dd + '</span></summary>'
+      + '<div class="sc-body">' + _body + '</div></details>';
+  }).join("");
+  var head = '<div class="sc-head">当日十二时辰完整日课（' + ties.length + ' 条）· 岁次 ' + (ties[0].岁次 || "—") + ' 年 · 农历 ' + (ties[0].农历 || "—")
+    + '<div class="sc-tip">两层口径：<b>日课层</b>「终选」＝这一天能不能用；<b>时辰层</b>「时辰宜/忌/弱/平」＝这个时辰能不能用。二者分层并列，不互相顶替。'
+    + '各时辰均按本系统口径生成完整日课贴（四柱 · 课命上下对照 · 协纪总评 · 神煞宜忌 · 评课），点开任一时辰看完整内容。</div></div>';
+  box.innerHTML = head + _rows;
+}
+// 换课步进条已移除（2026-11-03 机主令）：换课/换时辰回首页重扫，或看「十二时辰日课」逐时查看。
+// 存此课（本机 localStorage 留存，对标别家「笔记/记录」）
+function saveTie(){
+  try{
+    var key = "jx_tie_notes";
+    var arr = JSON.parse(localStorage.getItem(key) || "[]");
+    arr.unshift({ date: CUR.date, type: (document.getElementById("tieTypeTag").textContent||""), ts: Date.now(),
+      core: document.getElementById("tieBox").innerHTML });
+    localStorage.setItem(key, JSON.stringify(arr.slice(0,30)));
+    alert("已存此课（本机留存，共 "+arr.length+" 张）。可在浏览器开发者工具 Application→Local Storage 查看。");
+  }catch(e){ alert("存课失败："+e); }
+}
+
+// ===== 古风日历弹层（替换原生 date 控件，底部滑出） =====
+var calEl = null, calInput = null, calYM = null;
+function fmtDate(dt){
+  return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");
+}
+function ensureCal(){
+  if(calEl) return;
+  calEl = document.createElement("div");
+  calEl.id = "calPanel";
+  document.body.appendChild(calEl);
+}
+var calMode = "solar";          // solar | lunar
+var calStep = "date";           // date | hour
+var calLunarCache = {};         // "y-m"(0基月) -> {日: 农历月日}
+function showCal(input){
+  ensureCal();
+  calInput = input;
+  calStep = "date";
+  var v = input.value ? input.value.split("-") : null;
+  var now = new Date();
+  calYM = (v && v.length===3 && !isNaN(+v[0])) ? {y:+v[0], m:+v[1]-1} : {y:now.getFullYear(), m:now.getMonth()};
+  renderCal();
+  calEl.classList.add("open");
+}
+function hideCal(){ if(calEl) calEl.classList.remove("open"); calInput = null; }
+function paintLunar(y, m){
+  var key = y+"-"+m, cache = calLunarCache[key]||{};
+  calEl.querySelectorAll(".cal-d").forEach(function(c){
+    var ds = c.getAttribute("data-d"); if(!ds) return;
+    var dd = +ds.split("-")[2];
+    var lb = cache[dd];
+    if(lb) c.innerHTML = '<span class="cal-lun">'+lb+'</span><span class="cal-sol">'+dd+'</span>';
+  });
+}
+function markLunarTag(input){
+  var id = input.id+"Lunar";
+  var tag = document.getElementById(id);
+  if(!tag){
+    tag = document.createElement("span");
+    tag.id = id; tag.className = "lunar-tag";
+    if(input.parentNode && input.parentNode.parentNode) input.parentNode.parentNode.appendChild(tag);
+    else return;
+  }
+  if(calMode!=="lunar" || !input.value){ tag.textContent=""; return; }
+  var p = input.value.split("-"), key = p[0]+"-"+(+p[1]-1), d=+p[2];
+  var lb = (calLunarCache[key]||{})[d];
+  tag.textContent = lb ? ("农历"+lb) : "";
+}
+function renderCal(){
+  var y = calYM.y, m = calYM.m;
+  var startWd = (new Date(y,m,1).getDay()+6)%7;   // 周一=0
+  var days = new Date(y,m+1,0).getDate();
+  var todayStr = fmtDate(new Date());
+  var sel = calInput ? calInput.value : "";
+  var modeBtn = '<button type="button" data-a="mode" class="cal-mode">'+(calMode==="solar"?"公历":"农历")+'</button>';
+  var html = '<div class="cal-head">'+
+    '<button type="button" data-a="py">«</button><button type="button" data-a="pm">‹</button>'+
+    '<span class="cal-title">'+y+'年'+(m+1)+'月</span>'+
+    '<button type="button" data-a="nm">›</button><button type="button" data-a="ny">»</button>'+
+    modeBtn+'</div>';
+  if(calStep==="hour"){
+    var _h = [["子时","23–01","00:00"],["丑时","01–03","02:00"],["寅时","03–05","04:00"],["卯时","05–07","06:00"],
+              ["辰时","07–09","08:00"],["巳时","09–11","10:00"],["午时","11–13","12:00"],["未时","13–15","14:00"],
+              ["申时","15–17","16:00"],["酉时","17–19","18:00"],["戌时","19–21","20:00"],["亥时","21–23","22:00"]];
+    html += '<div class="cal-hint">选「'+(calInput&&calInput.value?calInput.value:"已选日期")+'」的用事时辰（四柱之“时”，必选）</div>'+
+            '<div class="cal-hour">';
+    _h.forEach(function(x){ html += '<button type="button" data-h="'+x[2]+'">'+x[0]+'<small>'+x[1]+'</small></button>'; });
+    html += '</div><div class="cal-back"><button type="button" data-a="back">‹ 重选日期</button></div>';
+    calEl.innerHTML = html; return;
+  }
+  html += '<div class="cal-grid">';
+  ["一","二","三","四","五","六","日"].forEach(function(w){ html += '<span class="cal-wd">'+w+'</span>'; });
+  for(var i=0;i<startWd;i++) html += '<span></span>';
+  for(var d=1;d<=days;d++){
+    var ds = y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+    var cls = "cal-d" + (ds===todayStr?" today":"") + (ds===sel?" sel":"");
+    html += '<button type="button" class="'+cls+'" data-d="'+ds+'"><span class="cal-sol">'+d+'</span></button>';
+  }
+  html += '</div>';
+  calEl.innerHTML = html;
+  // 农历模式：异步拉取本公历月农历标签覆盖显示（拉取失败不影响公历选择）
+  if(calMode==="lunar"){
+    var key = y+"-"+m;
+    if(!calLunarCache[key]){
+      fetch(BASE + "/api/v1/bazi/month_lunar?year="+y+"&month="+(m+1))
+        .then(function(r){return r.json();}).then(function(j){
+          calLunarCache[key]={}; (j.labels||[]).forEach(function(x){ calLunarCache[key][x.d]=x.lunar; }); paintLunar(y,m);
+        }).catch(function(){});
+    } else { paintLunar(y,m); }
+  }
+}
+// 单一委托处理器：先判定点击类型再决定是否关闭，避免 renderCal 摘掉旧按钮后误判"点击外部"而收起
+document.addEventListener("click", function(e){
+  if(!calEl || !calEl.classList.contains("open")) return;
+  var t = e.target;
+  if(t && t.closest){
+    var inPanel = t.closest("#calPanel");
+    if(!inPanel){
+      if(calStep==="hour") return;                // 选时辰步：强制选时辰，点面板外不关闭
+      hideCal(); return;                          // 点面板外 → 关闭
+    }
+    var aBtn = t.closest("[data-a]");
+    if(aBtn){
+      var a = aBtn.getAttribute("data-a");
+      if(a==="mode"){ calMode = (calMode==="solar")?"lunar":"solar"; calStep="date"; renderCal(); return; }
+      if(a==="back"){ calStep="date"; renderCal(); return; }
+      if(calStep==="hour") return;                // 选时辰步不响应月份导航
+      if(a==="pm"){ calYM.m--; if(calYM.m<0){calYM.m=11;calYM.y--;} }
+      else if(a==="nm"){ calYM.m++; if(calYM.m>11){calYM.m=0;calYM.y++;} }
+      else if(a==="py"){ calYM.y--; }
+      else if(a==="ny"){ calYM.y++; }
+      renderCal(); return;                          // 点导航按钮 → 不关闭
+    }
+    var dBtn = t.closest("[data-d]");
+    if(dBtn){
+      if(calInput){ calInput.value = dBtn.getAttribute("data-d"); calInput.dispatchEvent(new Event("change")); markLunarTag(calInput); }
+      calStep = "hour"; renderCal(); return;        // 选完日期 → 进入选时辰步（不关闭）
+    }
+    var hBtn = t.closest("[data-h]");
+    if(hBtn){
+      var hh = hBtn.getAttribute("data-h");
+      if(calInput){
+        var hid = (calInput.id==="start")?"startHour":(calInput.id==="end")?"endHour":(calInput.id==="zhuDate")?"zhuTime":(calInput.id==="gDate")?"gTime":null;
+        if(hid){ var _s=document.getElementById(hid); if(_s){ _s.value=hh; _s.dispatchEvent(new Event("change")); } }
+      }
+      hideCal(); return;                            // 选完时辰 → 关闭
+    }
+  } else { hideCal(); return; }
+});
+// 三个日期框统一挂接：区间起 / 区间止 / 福主生日（stopPropagation 避免触发上面的外部关闭）
+["start","end","zhuDate","gDate"].forEach(function(id){
+  var inp = document.getElementById(id);
+  ensureCal();
+  inp.addEventListener("click", function(e){ e.stopPropagation(); showCal(inp); });
+});
+</script>
+</body>
+</html>

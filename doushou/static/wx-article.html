@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公众号文章 · 排版版（一键复制）</title>
+<style>
+  body{margin:0;background:#f0eee9;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .bar{position:sticky;top:0;background:#7e2424;color:#fff;text-align:center;
+    padding:12px;font-size:14px;letter-spacing:1px;z-index:9}
+  .bar button{margin-left:12px;background:#fff;color:#7e2424;border:none;border-radius:6px;
+    padding:7px 16px;font-size:14px;font-weight:bold;cursor:pointer}
+  .bar button:active{transform:scale(.96)}
+  .stage{max-width:430px;margin:0 auto;background:#fff}
+  #article{padding:34px 22px 30px}
+  .tip{max-width:430px;margin:0 auto;padding:14px 22px 30px;font-size:12px;color:#999;line-height:1.8}
+</style>
+</head>
+<body>
+
+<div class="bar">📋 点右侧按钮复制全文（带格式），去公众号编辑器粘贴
+  <button id="copyBtn" onclick="copyRich()">一键复制</button>
+</div>
+
+<div class="stage">
+<article id="article">
+
+  <p style="margin:0 0 6px;text-align:center;font-size:19px;font-weight:bold;color:#7e2424;letter-spacing:5px">赛安馆吉祥堂</p>
+  <p style="margin:0 0 8px;text-align:center;font-size:12px;color:#a09a90;letter-spacing:1px">天时 · 斗首择日 ｜ 地利 · 玄空大卦 ｜ 人和 · 风后奇门</p>
+  <p style="margin:0 0 26px;text-align:center;color:#e3dccb;letter-spacing:3px;font-size:13px">——— ✦ ———</p>
+
+  <p style="margin:0 0 22px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify">早上起来，很多朋友头一件事是看看今天宜不宜出行、宜不宜动土。老黄历翻起来麻烦，网上的通胜又杂又乱，还尽是广告。</p>
+  <p style="margin:0 0 22px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify">赛安馆吉祥堂把这个事做成了<strong style="color:#a43232">每天一张卡</strong>——手机打开，当天的通胜清清楚楚。</p>
+
+  <p style="margin:30px 0 16px;font-size:16px;font-weight:bold;color:#a43232;letter-spacing:1px">▍每日通胜，一张卡看全</p>
+
+  <p style="margin:0 0 12px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify">当天该看的，一张卡上全有：</p>
+  <p style="margin:0 0 11px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify"><strong style="color:#a43232">生肖冲合</strong>——今天冲什么属相，一眼看到；</p>
+  <p style="margin:0 0 11px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify"><strong style="color:#a43232">日纳音五行</strong>——当日的五行气场；</p>
+  <p style="margin:0 0 11px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify"><strong style="color:#a43232">建除十二神定宜忌</strong>——宜什么、忌什么，按建除十二神推；</p>
+  <p style="margin:0 0 11px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify"><strong style="color:#a43232">黄道吉时与十二时辰吉凶</strong>——哪个时辰能用，逐时列明；</p>
+  <p style="margin:0 0 11px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify"><strong style="color:#a43232">喜神、财神、福神方位</strong>——三神各在哪个方向；</p>
+  <p style="margin:0 0 11px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify"><strong style="color:#a43232">玄空紫白诀当日飞布</strong>——九宫紫白，当日分布；</p>
+  <p style="margin:0 0 22px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify"><strong style="color:#a43232">坐山可选</strong>——选坐山的，再叠加斗首择日的克山家判定，择日更深一层。</p>
+
+  <p style="margin:0 0 26px;text-align:center;font-size:15px;font-weight:bold;color:#a43232;line-height:1.9">当天打开，当天看。<br>明日再开，又是新的一张。</p>
+
+  <p style="margin:30px 0 16px;font-size:16px;font-weight:bold;color:#a43232;letter-spacing:1px">▍不止通胜，六大工具各就各位</p>
+
+  <p style="margin:0 0 22px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify">通胜之外，工作台上还备着这些：</p>
+  <p style="margin:0 0 11px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify"><strong style="color:#a43232">斗首择日</strong>——二十四山洪范五行、山运推算、克山家判定，炉传斗首一脉的推法；</p>
+  <p style="margin:0 0 11px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify"><strong style="color:#a43232">奇门排盘</strong>——转盘奇门排宫法，定局自动推算，地盘天盘、九星八门八神、旬首值符值使、空亡马星、格局提示，一次排全；</p>
+  <p style="margin:0 0 11px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify"><strong style="color:#a43232">玄空大卦</strong>——挨星排龙，择吉有据；</p>
+  <p style="margin:0 0 11px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify"><strong style="color:#a43232">民事择吉 · 三才合参</strong>——婚娶、开张、兴工，先过硬煞关，再看五维评分；</p>
+  <p style="margin:0 0 11px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify"><strong style="color:#a43232">问事</strong>——奇门问事占断，事到临头的一个参考；</p>
+  <p style="margin:0 0 22px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify"><strong style="color:#a43232">术数基础</strong>——阴阳、廿八宿、正五行、双山五行、五虎遁、五子遁、五运六气、先后天八卦、河图洛书、十二长生，十个主题，查根源用。</p>
+
+  <p style="margin:30px 0 16px;font-size:16px;font-weight:bold;color:#a43232;letter-spacing:1px">▍用法只有三步</p>
+
+  <p style="margin:0 0 11px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify">一，点右下角「阅读原文」；</p>
+  <p style="margin:0 0 11px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify">二，进门面，七大功能摆在眼前；</p>
+  <p style="margin:0 0 22px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify">三，选一个，立即开始。</p>
+
+  <p style="margin:0 0 26px;font-size:15px;line-height:1.9;color:#3f3f3f;text-align:justify">不用装东西，不用注册，手机直开。往后每天，通胜照出。择日、排盘、问事，随用随取。</p>
+
+  <p style="margin:26px 0 10px;text-align:center;color:#e3dccb;letter-spacing:3px;font-size:13px">——— ✦ ———</p>
+  <p style="margin:0 0 8px;text-align:center;font-size:16px;font-weight:bold;color:#a43232">👉 点右下角「阅读原文」</p>
+  <p style="margin:0 0 26px;text-align:center;font-size:15px;color:#3f3f3f;line-height:1.9">进门面，选功能，立即开始。</p>
+  <p style="margin:0;text-align:center;font-size:13px;color:#a09a90;letter-spacing:2px">—— 赛安馆吉祥堂 ——</p>
+
+</article>
+</div>
+
+<p class="tip">使用说明：点页面顶部「一键复制」→ 打开 mp.weixin.qq.com 草稿箱正文 → Ctrl+V（Mac 用 ⌘+V）粘贴，字号/颜色/加粗/居中会保留。粘贴后如需微调，用编辑器自带的字号行距工具过一遍即可。若按钮无效（个别浏览器限制），手动全选正文区复制也行。</p>
+
+<script>
+function copyRich(){
+  var btn = document.getElementById("copyBtn");
+  var art = document.getElementById("article");
+  var done = function(){ btn.textContent = "✅ 已复制，去公众号编辑器粘贴"; setTimeout(function(){ btn.textContent = "一键复制"; }, 4000); };
+  if(navigator.clipboard && window.ClipboardItem){
+    try{
+      var item = new ClipboardItem({
+        "text/html": new Blob([art.innerHTML], {type: "text/html"}),
+        "text/plain": new Blob([art.innerText], {type: "text/plain"})
+      });
+      navigator.clipboard.write([item]).then(done, function(){ fallback(); });
+      return;
+    }catch(e){}
+  }
+  fallback();
+  function fallback(){
+    var r = document.createRange();
+    r.selectNodeContents(art);
+    var s = window.getSelection();
+    s.removeAllRanges(); s.addRange(r);
+    var ok = document.execCommand("copy");
+    s.removeAllRanges();
+    if(ok) done(); else btn.textContent = "复制失败，请手动全选复制";
+  }
+}
+</script>
+
+</body>
+</html>

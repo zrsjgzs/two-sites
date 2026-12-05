@@ -1,0 +1,393 @@
+{
+  "meta": {
+    "name": "oracle 回归基线 38 例（双引擎共享期望表）",
+    "locked_at": "C.79-27",
+    "revised_at": "C.79-29",
+    "corrected_at": "C.79-32",
+    "source_doc": "docs/B6_oracle_回归38例_C79-27.md",
+    "engine_version": "0.2.5",
+    "judge_clause": "B6 §一（岁破日／三煞方／岁破方 已实装·后端权威版）＋ §二（年五黄到坐山L1／日五黄L2·正典已核 C.79-31）",
+    "shared_rule": "JS/Python 同源一份期望表：凡权威版判据变更，执行版须同步移植且过 JS 版 38 例对账，方可发布 PWA。期望值取自附表「引擎实出」列（真值），禁改期望凑 PASS。",
+    "note": "本表为 40 例核心锁（含 2 例立春界负向；C.79-31 追加五黄2例，C.79-32 年五黄顺逆钉正：case39 重建酉山/兑、新增 case41 丑山负例/case42 1977丁巳五黄入中边界）。负向 sanity（子年坐子山无三煞／坐丑山无岁破方）为结构化不变量，保留在 test_oracle38_regression.py 代码层。年五黄依据 B6 §二（协纪卷八年五黄·逆推 base−t，C.79-32 钉正）；日五黄依据选择纪要日白诀·节气甲子锚。判据版本 0.2.5（0.2.4 顺行误版即废，未出沙箱）。"
+  },
+  "cases": [
+    {
+      "id": 1,
+      "category": "岁破日",
+      "date": "2020-02-21",
+      "hour": "12:00",
+      "shan": null,
+      "expected": "岁破（日支午冲太岁子）",
+      "negative": false
+    },
+    {
+      "id": 2,
+      "category": "岁破日",
+      "date": "2021-02-16",
+      "hour": "12:00",
+      "shan": null,
+      "expected": "岁破（日支未冲太岁丑）",
+      "negative": false
+    },
+    {
+      "id": 3,
+      "category": "岁破日",
+      "date": "2022-02-12",
+      "hour": "12:00",
+      "shan": null,
+      "expected": "岁破（日支申冲太岁寅）",
+      "negative": false
+    },
+    {
+      "id": 4,
+      "category": "岁破日",
+      "date": "2023-02-20",
+      "hour": "12:00",
+      "shan": null,
+      "expected": "岁破（日支酉冲太岁卯）",
+      "negative": false
+    },
+    {
+      "id": 5,
+      "category": "岁破日",
+      "date": "2024-02-16",
+      "hour": "12:00",
+      "shan": null,
+      "expected": "岁破（日支戌冲太岁辰）",
+      "negative": false
+    },
+    {
+      "id": 6,
+      "category": "岁破日",
+      "date": "2025-02-11",
+      "hour": "12:00",
+      "shan": null,
+      "expected": "岁破（日支亥冲太岁巳）",
+      "negative": false
+    },
+    {
+      "id": 7,
+      "category": "岁破日",
+      "date": "2026-02-19",
+      "hour": "12:00",
+      "shan": null,
+      "expected": "岁破（日支子冲太岁午）",
+      "negative": false
+    },
+    {
+      "id": 8,
+      "category": "岁破日",
+      "date": "2027-02-15",
+      "hour": "12:00",
+      "shan": null,
+      "expected": "岁破（日支丑冲太岁未）",
+      "negative": false
+    },
+    {
+      "id": 9,
+      "category": "岁破日",
+      "date": "2028-02-11",
+      "hour": "12:00",
+      "shan": null,
+      "expected": "岁破（日支寅冲太岁申）",
+      "negative": false
+    },
+    {
+      "id": 10,
+      "category": "岁破日",
+      "date": "2029-02-18",
+      "hour": "12:00",
+      "shan": null,
+      "expected": "岁破（日支卯冲太岁酉）",
+      "negative": false
+    },
+    {
+      "id": 11,
+      "category": "岁破日",
+      "date": "2030-02-14",
+      "hour": "12:00",
+      "shan": null,
+      "expected": "岁破（日支辰冲太岁戌）",
+      "negative": false
+    },
+    {
+      "id": 12,
+      "category": "岁破日",
+      "date": "2031-02-10",
+      "hour": "12:00",
+      "shan": null,
+      "expected": "岁破（日支巳冲太岁亥）",
+      "negative": false
+    },
+    {
+      "id": 13,
+      "category": "岁破日·负向",
+      "date": "2026-02-04",
+      "hour": "03:00",
+      "shan": null,
+      "expected": "岁破（",
+      "negative": true
+    },
+    {
+      "id": 14,
+      "category": "岁破日·负向",
+      "date": "2026-02-04",
+      "hour": "05:00",
+      "shan": null,
+      "expected": "岁破（",
+      "negative": true
+    },
+    {
+      "id": 15,
+      "category": "三煞",
+      "date": "2020-06-15",
+      "hour": "12:00",
+      "shan": "巳山",
+      "expected": "三煞（坐山巳犯子年三煞方巳·午·未）",
+      "negative": false
+    },
+    {
+      "id": 16,
+      "category": "三煞",
+      "date": "2021-06-15",
+      "hour": "12:00",
+      "shan": "寅山",
+      "expected": "三煞（坐山寅犯丑年三煞方寅·卯·辰）",
+      "negative": false
+    },
+    {
+      "id": 17,
+      "category": "三煞",
+      "date": "2022-06-15",
+      "hour": "12:00",
+      "shan": "亥山",
+      "expected": "三煞（坐山亥犯寅年三煞方亥·子·丑）",
+      "negative": false
+    },
+    {
+      "id": 18,
+      "category": "三煞",
+      "date": "2023-06-15",
+      "hour": "12:00",
+      "shan": "申山",
+      "expected": "三煞（坐山申犯卯年三煞方申·酉·戌）",
+      "negative": false
+    },
+    {
+      "id": 19,
+      "category": "三煞",
+      "date": "2024-06-15",
+      "hour": "12:00",
+      "shan": "巳山",
+      "expected": "三煞（坐山巳犯辰年三煞方巳·午·未）",
+      "negative": false
+    },
+    {
+      "id": 20,
+      "category": "三煞",
+      "date": "2025-06-15",
+      "hour": "12:00",
+      "shan": "寅山",
+      "expected": "三煞（坐山寅犯巳年三煞方寅·卯·辰）",
+      "negative": false
+    },
+    {
+      "id": 21,
+      "category": "三煞",
+      "date": "2026-06-15",
+      "hour": "12:00",
+      "shan": "亥山",
+      "expected": "三煞（坐山亥犯午年三煞方亥·子·丑）",
+      "negative": false
+    },
+    {
+      "id": 22,
+      "category": "三煞",
+      "date": "2027-06-15",
+      "hour": "12:00",
+      "shan": "申山",
+      "expected": "三煞（坐山申犯未年三煞方申·酉·戌）",
+      "negative": false
+    },
+    {
+      "id": 23,
+      "category": "三煞",
+      "date": "2028-06-15",
+      "hour": "12:00",
+      "shan": "巳山",
+      "expected": "三煞（坐山巳犯申年三煞方巳·午·未）",
+      "negative": false
+    },
+    {
+      "id": 24,
+      "category": "三煞",
+      "date": "2029-06-15",
+      "hour": "12:00",
+      "shan": "寅山",
+      "expected": "三煞（坐山寅犯酉年三煞方寅·卯·辰）",
+      "negative": false
+    },
+    {
+      "id": 25,
+      "category": "三煞",
+      "date": "2030-06-15",
+      "hour": "12:00",
+      "shan": "亥山",
+      "expected": "三煞（坐山亥犯戌年三煞方亥·子·丑）",
+      "negative": false
+    },
+    {
+      "id": 26,
+      "category": "三煞",
+      "date": "2031-06-15",
+      "hour": "12:00",
+      "shan": "申山",
+      "expected": "三煞（坐山申犯亥年三煞方申·酉·戌）",
+      "negative": false
+    },
+    {
+      "id": 27,
+      "category": "岁破方",
+      "date": "2020-06-15",
+      "hour": "12:00",
+      "shan": "午山",
+      "expected": "岁破方（坐山午犯子年岁破方午）",
+      "negative": false
+    },
+    {
+      "id": 28,
+      "category": "岁破方",
+      "date": "2021-06-15",
+      "hour": "12:00",
+      "shan": "未山",
+      "expected": "岁破方（坐山未犯丑年岁破方未）",
+      "negative": false
+    },
+    {
+      "id": 29,
+      "category": "岁破方",
+      "date": "2022-06-15",
+      "hour": "12:00",
+      "shan": "申山",
+      "expected": "岁破方（坐山申犯寅年岁破方申）",
+      "negative": false
+    },
+    {
+      "id": 30,
+      "category": "岁破方",
+      "date": "2023-06-15",
+      "hour": "12:00",
+      "shan": "酉山",
+      "expected": "岁破方（坐山酉犯卯年岁破方酉）",
+      "negative": false
+    },
+    {
+      "id": 31,
+      "category": "岁破方",
+      "date": "2024-06-15",
+      "hour": "12:00",
+      "shan": "戌山",
+      "expected": "岁破方（坐山戌犯辰年岁破方戌）",
+      "negative": false
+    },
+    {
+      "id": 32,
+      "category": "岁破方",
+      "date": "2025-06-15",
+      "hour": "12:00",
+      "shan": "亥山",
+      "expected": "岁破方（坐山亥犯巳年岁破方亥）",
+      "negative": false
+    },
+    {
+      "id": 33,
+      "category": "岁破方",
+      "date": "2026-06-15",
+      "hour": "12:00",
+      "shan": "子山",
+      "expected": "岁破方（坐山子犯午年岁破方子）",
+      "negative": false
+    },
+    {
+      "id": 34,
+      "category": "岁破方",
+      "date": "2027-06-15",
+      "hour": "12:00",
+      "shan": "丑山",
+      "expected": "岁破方（坐山丑犯未年岁破方丑）",
+      "negative": false
+    },
+    {
+      "id": 35,
+      "category": "岁破方",
+      "date": "2028-06-15",
+      "hour": "12:00",
+      "shan": "寅山",
+      "expected": "岁破方（坐山寅犯申年岁破方寅）",
+      "negative": false
+    },
+    {
+      "id": 36,
+      "category": "岁破方",
+      "date": "2029-06-15",
+      "hour": "12:00",
+      "shan": "卯山",
+      "expected": "岁破方（坐山卯犯酉年岁破方卯）",
+      "negative": false
+    },
+    {
+      "id": 37,
+      "category": "岁破方",
+      "date": "2030-06-15",
+      "hour": "12:00",
+      "shan": "辰山",
+      "expected": "岁破方（坐山辰犯戌年岁破方辰）",
+      "negative": false
+    },
+    {
+      "id": 38,
+      "category": "岁破方",
+      "date": "2031-06-15",
+      "hour": "12:00",
+      "shan": "巳山",
+      "expected": "岁破方（坐山巳犯亥年岁破方巳）",
+      "negative": false
+    },
+    {
+      "id": 39,
+      "category": "年五黄",
+      "date": "2024-05-15",
+      "hour": "12:00",
+      "shan": "酉山",
+      "expected": "五黄（坐山酉犯辰年五黄方兑（西））",
+      "negative": false
+    },
+    {
+      "id": 40,
+      "category": "日五黄",
+      "date": "2024-01-05",
+      "hour": "12:00",
+      "shan": null,
+      "expected": "日五黄（值日星五黄·日紫白入中宫＝五黄·凶轻不否决）",
+      "negative": false
+    },
+    {
+      "id": 41,
+      "category": "年五黄·负向",
+      "date": "2024-05-15",
+      "hour": "12:00",
+      "shan": "丑山",
+      "expected": "五黄（",
+      "negative": true
+    },
+    {
+      "id": 42,
+      "category": "年五黄·边界（五黄入中）",
+      "date": "1977-05-15",
+      "hour": "12:00",
+      "shan": "子山",
+      "expected": "五黄（",
+      "negative": true
+    }
+  ]
+}

@@ -1,0 +1,1620 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shushu.local/schema/shikongju-1.0.json",
+  "title": "时空局（术数知识体系 · 三层架构统一对象）",
+  "description": "一个「时空局」= 三把钥匙（时间键/空间键/事由键）+ 三层产物（L0 日课单 / L1 玄空大卦盘 / L2 奇门局与行动策略单）+ 冲突仲裁记录。与《术数知识体系-分层架构.md》第三节「统一对象模型」一一对应。每层产物带 status 标注来源（api_computed=API 计算 / api_table=API 数据表 / manual=人工据文献推演 / pending=待补），不留无来源字段。v1.1 起新增 learning 段：案例编号、判据预登记（看到结果前固定，防事后归因）、分层应期反馈、客观参照（地理/天气真值快照，取自 knowledge/ 参照数据层）、校准引用。$defs 键名为 ASCII（$ref 须为合法 URI 引用），属性名保持中文。内容属传统民俗/术数文化，仅供研究参考，无科学依据。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "keys",
+    "L0",
+    "L1",
+    "L2",
+    "disclaimer"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.1",
+      "description": "模板版本号。v1.1 = v1.0 + learning 学习段。字段增删须升版本号，禁止静默扩展。"
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "description": "ISO 8601 时间戳"
+        },
+        "title": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string",
+          "description": "构造说明、数据来源与人工判断部分的声明"
+        }
+      }
+    },
+    "keys": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "时间键",
+        "空间键",
+        "事由键"
+      ],
+      "properties": {
+        "时间键": {
+          "$ref": "#/$defs/time_key"
+        },
+        "空间键": {
+          "$ref": "#/$defs/space_key"
+        },
+        "事由键": {
+          "$ref": "#/$defs/matter_key"
+        }
+      }
+    },
+    "L0": {
+      "$ref": "#/$defs/L0_product"
+    },
+    "L1": {
+      "$ref": "#/$defs/L1_product"
+    },
+    "L2": {
+      "$ref": "#/$defs/L2_product"
+    },
+    "learning": {
+      "$ref": "#/$defs/learning_case"
+    },
+    "conflict": {
+      "$ref": "#/$defs/conflict_arbitration"
+    },
+    "disclaimer": {
+      "const": "传统民俗/术数文化，仅供研究参考，无科学依据",
+      "description": "免责声明，固定文案，不允许改写或删除"
+    }
+  },
+  "$defs": {
+    "gan": {
+      "type": "string",
+      "enum": [
+        "甲",
+        "乙",
+        "丙",
+        "丁",
+        "戊",
+        "己",
+        "庚",
+        "辛",
+        "壬",
+        "癸"
+      ]
+    },
+    "zhi": {
+      "type": "string",
+      "enum": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ]
+    },
+    "ganzhi": {
+      "type": "string",
+      "enum": [
+        "甲子",
+        "乙丑",
+        "丙寅",
+        "丁卯",
+        "戊辰",
+        "己巳",
+        "庚午",
+        "辛未",
+        "壬申",
+        "癸酉",
+        "甲戌",
+        "乙亥",
+        "丙子",
+        "丁丑",
+        "戊寅",
+        "己卯",
+        "庚辰",
+        "辛巳",
+        "壬午",
+        "癸未",
+        "甲申",
+        "乙酉",
+        "丙戌",
+        "丁亥",
+        "戊子",
+        "己丑",
+        "庚寅",
+        "辛卯",
+        "壬辰",
+        "癸巳",
+        "甲午",
+        "乙未",
+        "丙申",
+        "丁酉",
+        "戊戌",
+        "己亥",
+        "庚子",
+        "辛丑",
+        "壬寅",
+        "癸卯",
+        "甲辰",
+        "乙巳",
+        "丙午",
+        "丁未",
+        "戊申",
+        "己酉",
+        "庚戌",
+        "辛亥",
+        "壬子",
+        "癸丑",
+        "甲寅",
+        "乙卯",
+        "丙辰",
+        "丁巳",
+        "戊午",
+        "己未",
+        "庚申",
+        "辛酉",
+        "壬戌",
+        "癸亥"
+      ],
+      "description": "六十甲子（全枚举，挡「甲丑」类阳干配阴支的非法组合；与排盘接口的时柱校验一致）"
+    },
+    "wuxing": {
+      "enum": [
+        "金",
+        "木",
+        "水",
+        "火",
+        "土"
+      ]
+    },
+    "mountains24": {
+      "type": "string",
+      "enum": [
+        "壬",
+        "子",
+        "癸",
+        "丑",
+        "艮",
+        "寅",
+        "甲",
+        "卯",
+        "乙",
+        "辰",
+        "巽",
+        "巳",
+        "丙",
+        "午",
+        "丁",
+        "未",
+        "坤",
+        "申",
+        "庚",
+        "酉",
+        "辛",
+        "戌",
+        "乾",
+        "亥"
+      ]
+    },
+    "stars9": {
+      "type": "string",
+      "enum": [
+        "天蓬",
+        "天芮",
+        "天冲",
+        "天辅",
+        "天禽",
+        "天心",
+        "天柱",
+        "天任",
+        "天英"
+      ]
+    },
+    "doors8": {
+      "type": "string",
+      "enum": [
+        "休门",
+        "生门",
+        "伤门",
+        "杜门",
+        "景门",
+        "死门",
+        "惊门",
+        "开门"
+      ]
+    },
+    "gods8": {
+      "type": "string",
+      "enum": [
+        "值符",
+        "腾蛇",
+        "太阴",
+        "六合",
+        "白虎",
+        "玄武",
+        "九地",
+        "九天"
+      ]
+    },
+    "yun_stars": {
+      "enum": [
+        "贪狼",
+        "巨门",
+        "禄存",
+        "文曲",
+        "武曲",
+        "破军",
+        "左辅",
+        "右弼"
+      ]
+    },
+    "yun_num": {
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "不取 5（五黄为界/寄宫）"
+    },
+    "layer_status": {
+      "enum": [
+        "api_computed",
+        "api_table",
+        "manual",
+        "pending"
+      ],
+      "description": "api_computed=本 API 计算产出；api_table=取自本 API 数据表；manual=据资料文献人工推演（API 未覆盖，须在 source 注明出处）；pending=待补（data 须为 null）"
+    },
+    "time_key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "四柱"
+      ],
+      "properties": {
+        "四柱": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "年",
+            "月",
+            "日",
+            "时"
+          ],
+          "properties": {
+            "年": {
+              "$ref": "#/$defs/ganzhi"
+            },
+            "月": {
+              "$ref": "#/$defs/ganzhi"
+            },
+            "日": {
+              "$ref": "#/$defs/ganzhi"
+            },
+            "时": {
+              "$ref": "#/$defs/ganzhi"
+            }
+          }
+        },
+        "节气": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "如「立春」；阳盘奇门定局依据"
+        },
+        "月相": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "如「望」；阴盘奇门（王凤麟体系）定局依据"
+        },
+        "起局方式": {
+          "enum": [
+            "时间",
+            "山向",
+            "数字",
+            null
+          ],
+          "description": "L2 起局方式"
+        }
+      }
+    },
+    "space_key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "坐山"
+      ],
+      "properties": {
+        "坐山": {
+          "$ref": "#/$defs/mountains24"
+        },
+        "朝向": {
+          "$ref": "#/$defs/mountains24"
+        },
+        "分金": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "如「壬山丙向兼子午」"
+        },
+        "元运": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/yun_num"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "二元八运（先天卦运·地运），玄空大卦用；不取 5；null=未定"
+        },
+        "罗经度数": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "matter_key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "事由"
+      ],
+      "properties": {
+        "事由": {
+          "enum": [
+            "造葬",
+            "入宅",
+            "动土",
+            "开张",
+            "婚嫁",
+            "出行",
+            "谋划",
+            "化解",
+            "其他"
+          ]
+        },
+        "年命": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ganzhi"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "主事人年命（出生年干支），择日与取用神之用；null=未填"
+        },
+        "用神": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "奇门取用之神，如「日干为用神」"
+        },
+        "报数": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "阴盘奇门数字起局所用报数"
+        }
+      }
+    },
+    "L0_product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "source",
+        "data"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/layer_status"
+        },
+        "source": {
+          "type": "string",
+          "description": "来源端点/文件/文献"
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/day_lesson"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "pending"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/day_lesson"
+          }
+        }
+      }
+    },
+    "day_lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "四柱",
+        "坐山",
+        "斗首五行",
+        "日干",
+        "化气五行",
+        "番化五行",
+        "五曜",
+        "番化后五曜",
+        "吉凶"
+      ],
+      "properties": {
+        "四柱": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "年",
+            "月",
+            "日",
+            "时"
+          ],
+          "properties": {
+            "年": {
+              "$ref": "#/$defs/ganzhi"
+            },
+            "月": {
+              "$ref": "#/$defs/ganzhi"
+            },
+            "日": {
+              "$ref": "#/$defs/ganzhi"
+            },
+            "时": {
+              "$ref": "#/$defs/ganzhi"
+            }
+          },
+          "description": "与 keys.时间键.四柱 一致的副本；日课单须自成一体，故内嵌"
+        },
+        "坐山": {
+          "$ref": "#/$defs/mountains24"
+        },
+        "斗首五行": {
+          "$ref": "#/$defs/wuxing"
+        },
+        "日干": {
+          "$ref": "#/$defs/gan"
+        },
+        "化气五行": {
+          "$ref": "#/$defs/wuxing",
+          "description": "日干化气：甲己土/乙庚金/丙辛水/丁壬木/戊癸火"
+        },
+        "番化五行": {
+          "$ref": "#/$defs/wuxing",
+          "description": "化气五行按番化诀（元元武化贪，官鬼子孙财）所化之五行"
+        },
+        "五曜": {
+          "enum": [
+            "元辰",
+            "武财",
+            "廉子",
+            "贪官",
+            "破鬼"
+          ],
+          "description": "规范名。别称：廉贞=廉子、破鬼=破军、武曲=武财、贪狼=贪官"
+        },
+        "番化后五曜": {
+          "enum": [
+            "元辰",
+            "武财",
+            "廉子",
+            "贪官",
+            "破鬼"
+          ],
+          "description": "以番化五行与坐山斗首五行再论生克所得"
+        },
+        "吉凶": {
+          "enum": [
+            "吉",
+            "中",
+            "凶"
+          ]
+        },
+        "吉格": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "如「三元辰格」「三武格」；无则 null"
+        },
+        "宜": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "忌": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "备注": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "日干": {
+                "enum": [
+                  "甲",
+                  "己"
+                ]
+              }
+            },
+            "required": [
+              "日干"
+            ]
+          },
+          "then": {
+            "properties": {
+              "化气五行": {
+                "const": "土"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "日干": {
+                "enum": [
+                  "乙",
+                  "庚"
+                ]
+              }
+            },
+            "required": [
+              "日干"
+            ]
+          },
+          "then": {
+            "properties": {
+              "化气五行": {
+                "const": "金"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "日干": {
+                "enum": [
+                  "丙",
+                  "辛"
+                ]
+              }
+            },
+            "required": [
+              "日干"
+            ]
+          },
+          "then": {
+            "properties": {
+              "化气五行": {
+                "const": "水"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "日干": {
+                "enum": [
+                  "丁",
+                  "壬"
+                ]
+              }
+            },
+            "required": [
+              "日干"
+            ]
+          },
+          "then": {
+            "properties": {
+              "化气五行": {
+                "const": "木"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "日干": {
+                "enum": [
+                  "戊",
+                  "癸"
+                ]
+              }
+            },
+            "required": [
+              "日干"
+            ]
+          },
+          "then": {
+            "properties": {
+              "化气五行": {
+                "const": "火"
+              }
+            }
+          }
+        }
+      ],
+      "description": "一致性检查边界：Schema 查结构、枚举与「日干↔化气五行」配对；「五曜↔坐山↔日干」「斗首五行↔坐山」的完整六亲真值表由 gen_data.py 断言保证，Schema 不内嵌（避免双份真值源）。"
+    },
+    "L1_product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "source",
+        "data"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/layer_status"
+        },
+        "source": {
+          "type": "string"
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/xuankong_board"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "pending"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/xuankong_board"
+          }
+        }
+      }
+    },
+    "xuankong_board": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "坐山",
+        "朝向",
+        "元运"
+      ],
+      "properties": {
+        "坐山": {
+          "$ref": "#/$defs/mountains24"
+        },
+        "朝向": {
+          "$ref": "#/$defs/mountains24"
+        },
+        "元运": {
+          "$ref": "#/$defs/yun_num"
+        },
+        "坐山卦": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/hex_entry"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "坐山于该元运所属之卦（据山向卦运对照表人工查定，API 未收录该映射）"
+        },
+        "向首卦": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/hex_entry"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "向首于该元运所属之卦"
+        },
+        "零神位": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "零神方位，宜见水；null=未判定"
+        },
+        "正神位": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "正神方位，宜见山；null=未判定"
+        },
+        "格局判定": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "一卦纯清": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "合十": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "河图生成": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "五合十五": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "description": "null=未判定"
+        },
+        "城门立向": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "收山出煞": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "备注": {
+          "type": "string"
+        }
+      }
+    },
+    "hex_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "卦名",
+        "全名",
+        "卦运",
+        "九星",
+        "三般卦"
+      ],
+      "properties": {
+        "卦名": {
+          "type": "string",
+          "description": "如「泰」"
+        },
+        "全名": {
+          "type": "string",
+          "description": "如「地天泰」"
+        },
+        "卦运": {
+          "$ref": "#/$defs/yun_num"
+        },
+        "九星": {
+          "$ref": "#/$defs/yun_stars"
+        },
+        "三般卦": {
+          "type": "string",
+          "description": "父母(父)/父母(母)/江东/江西"
+        },
+        "元": {
+          "type": "string",
+          "description": "父元/母元/天元/人元/地元"
+        },
+        "南北": {
+          "type": "string",
+          "description": "北卦/南卦"
+        }
+      }
+    },
+    "L2_product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "source",
+        "data"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/layer_status"
+        },
+        "source": {
+          "type": "string"
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/qimen_and_strategy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "pending"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/qimen_and_strategy"
+          }
+        }
+      }
+    },
+    "qimen_and_strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "奇门局"
+      ],
+      "properties": {
+        "奇门局": {
+          "$ref": "#/$defs/qimen_board"
+        },
+        "行动策略单": {
+          "$ref": "#/$defs/strategy_sheet"
+        }
+      }
+    },
+    "qimen_board": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input",
+        "旬首",
+        "值符",
+        "值使",
+        "空亡",
+        "马星",
+        "伏吟",
+        "盘面"
+      ],
+      "properties": {
+        "input": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "局数",
+            "阴阳遁",
+            "时柱"
+          ],
+          "properties": {
+            "局数": {
+              "$ref": "#/$defs/yun_num"
+            },
+            "阴阳遁": {
+              "enum": [
+                "阳",
+                "阴"
+              ]
+            },
+            "时柱": {
+              "$ref": "#/$defs/ganzhi"
+            },
+            "日干": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/gan"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "旬首": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "名",
+            "六仪",
+            "落宫"
+          ],
+          "properties": {
+            "名": {
+              "$ref": "#/$defs/ganzhi"
+            },
+            "六仪": {
+              "$ref": "#/$defs/gan"
+            },
+            "落宫": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9
+            },
+            "宫名": {
+              "type": "string"
+            }
+          }
+        },
+        "值符": {
+          "$ref": "#/$defs/stars9"
+        },
+        "值使": {
+          "$ref": "#/$defs/doors8"
+        },
+        "时干落宫": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "宫"
+          ],
+          "properties": {
+            "宫": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9
+            },
+            "宫名": {
+              "type": "string"
+            }
+          }
+        },
+        "空亡": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "支",
+            "落宫"
+          ],
+          "properties": {
+            "支": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/zhi"
+              }
+            },
+            "落宫": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "马星": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "支",
+            "落宫"
+          ],
+          "properties": {
+            "支": {
+              "$ref": "#/$defs/zhi"
+            },
+            "落宫": {
+              "type": "string"
+            }
+          }
+        },
+        "伏吟": {
+          "type": "boolean"
+        },
+        "五不遇时": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "格局",
+                "吉凶",
+                "说明"
+              ],
+              "properties": {
+                "格局": {
+                  "type": "string"
+                },
+                "吉凶": {
+                  "type": "string"
+                },
+                "说明": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "格局提示": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "宫",
+              "格局",
+              "吉凶"
+            ],
+            "properties": {
+              "宫": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9
+              },
+              "格局": {
+                "type": "string"
+              },
+              "吉凶": {
+                "enum": [
+                  "吉",
+                  "凶",
+                  "中"
+                ]
+              },
+              "断": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "盘面": {
+          "type": "array",
+          "minItems": 9,
+          "maxItems": 9,
+          "items": {
+            "$ref": "#/$defs/palace_face"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "disclaimer": {
+          "type": "string"
+        }
+      },
+      "description": "字段与 POST /api/v1/qimen/paipan 的返回一致，API 返回可直接整体嵌入"
+    },
+    "palace_face": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "宫",
+        "宫名",
+        "方位"
+      ],
+      "properties": {
+        "宫": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "宫名": {
+          "type": "string"
+        },
+        "方位": {
+          "type": "string"
+        },
+        "地盘干": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "天盘干": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "天盘星": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/stars9"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "八门": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/doors8"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "中五宫无门"
+        },
+        "八神": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/gods8"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "中五宫无神"
+        }
+      }
+    },
+    "strategy_sheet": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "宜向": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "宜时": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "忌向": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "忌时": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "化解": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "断语": {
+          "type": "string"
+        },
+        "备注": {
+          "type": "string",
+          "description": "注明哪些是人工判断、依据哪份资料"
+        }
+      }
+    },
+    "conflict_arbitration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "冲突项",
+        "处置"
+      ],
+      "properties": {
+        "仲裁规则": {
+          "const": "L1 空间不可让 > L0 时间可另择 > L2 策略做化解",
+          "description": "固定仲裁规则（见分层架构文档「回环校验」）"
+        },
+        "冲突项": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "空数组=无冲突"
+        },
+        "处置": {
+          "type": "string"
+        }
+      }
+    },
+    "learning_case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "pattern": "^CJ-\\d{4}-\\d{4}$",
+          "description": "案例编号，学习闭环存档键，如 CJ-2026-0001"
+        },
+        "推演时间": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISO 8601，本局推演完成时间"
+        },
+        "时间基准": {
+          "enum": [
+            "北京时间",
+            "真太阳时",
+            null
+          ],
+          "description": "本案例推演所用的时间基准；术数界对真太阳时有争议，故做成可记录字段而非写死"
+        },
+        "判据预登记": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "L0判据": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "推演时写下的 L0 判断依据"
+            },
+            "L1判据": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "L2判据": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "预期": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "可检验的明确预期，如「三日内有雨则 L0 天气忌应验」"
+            }
+          },
+          "description": "必须在看到结果之前登记；事后只填结果，不许改判据——防事后归因偏差"
+        },
+        "执行状态": {
+          "enum": [
+            "未执行",
+            "已执行",
+            "执行中"
+          ],
+          "description": "未执行的推演也入库，作对照基线（防选择性登记）"
+        },
+        "应期反馈": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "反馈时间": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "L0": {
+                  "enum": [
+                    "准",
+                    "偏",
+                    "不准",
+                    null
+                  ],
+                  "description": "分层判定——只记整局准不准学不出东西，必须分层"
+                },
+                "L1": {
+                  "enum": [
+                    "准",
+                    "偏",
+                    "不准",
+                    null
+                  ]
+                },
+                "L2": {
+                  "enum": [
+                    "准",
+                    "偏",
+                    "不准",
+                    null
+                  ]
+                },
+                "实况摘要": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "实际发生了什么"
+                },
+                "归因复核": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "与预登记判据对照后的归因：哪层哪条规则起了作用"
+                },
+                "备注": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "应期反馈段；null=尚未反馈（未执行或应期未到），此时作对照基线"
+        },
+        "客观参照": {
+          "$ref": "#/$defs/objective_reference"
+        },
+        "校准引用": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "被引用于": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "引用本案例的校准报告编号"
+            },
+            "校准版本": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "依据本案例生效的校准参数版本"
+            }
+          }
+        }
+      },
+      "description": "学习闭环数据段。案例是带应期反馈的时空局实例；应期未到时分层判定留空，不许预填。"
+    },
+    "objective_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "地理": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "坐标": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?,-?\\d+(\\.\\d+)?$",
+              "description": "经度,纬度；GCJ-02 国测局坐标系（天地图口径），中国境内范围"
+            },
+            "精度等级": {
+              "enum": [
+                "精确",
+                "村/镇级",
+                "县市级",
+                "模糊",
+                null
+              ],
+              "description": "位置信息来源精度——阴宅在山上常只有模糊级，精度影响参照结论强度"
+            },
+            "地名": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "地形摘要": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "实际山脉走向/高程/水系出口摘要，与 L1 理气结论对照用"
+            },
+            "数据源": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "如 G1 天地图·逆地理编码"
+            },
+            "取数日期": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "天气": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "台站号": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "最近的国家气象台站站号；网格数据记网格点标识"
+            },
+            "台站名": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "要素值": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "如「降水 12.4mm，气温 18-26℃，风向 东南」"
+            },
+            "同期统计": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "多年同期气候背景（均值/极值）"
+            },
+            "数据源": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "如 W1 中国气象数据网"
+            },
+            "取数日期": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "覆盖度": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "数据覆盖缺口必须标注，如「该站 1980 年前有缺测」——样本统计会偏"
+            }
+          }
+        },
+        "时间换算": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "公历": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "农历": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "术数用农历/节气，气象数据用公历，换算桥"
+            },
+            "节气": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "含节气时刻，注明北京时间/真太阳时"
+            },
+            "真太阳时换算": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "换算过程记录，可复核"
+            }
+          }
+        }
+      },
+      "description": "客观真值快照，取自 knowledge/ 参照数据层（尺子）。只做对照校准，禁止表述为「科学验证术数」。"
+    }
+  }
+}

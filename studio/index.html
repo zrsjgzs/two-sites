@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html data-page-node-id="8ROZqnKEM4PS4lB0xYChkX" data-theme="dark" lang="zh-CN">
+<head data-page-node-id="HGEtGFCdNnA014AMA4KwIn">
+<script data-page-node-id="eYiaehjd8vFYEvUUs6K9Zu" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="K6e20BzUSxxkrC5DVJudjW" charset="UTF-8">
+<meta data-page-node-id="KC1YiDq7FbbnDaAo0t83Qr" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="y1uq6eRGuECYLn4lFgfAVZ" data-pnid-children="OVBxCH1Ft7QznjtowwV55j">全流程 AI 创作平台</title>
+<link data-page-node-id="hOYZQPqgUf17047YOQuJ2v" href="workbuddy-icon-192.png" rel="icon">
+<link data-page-node-id="ln3Cl9XVFk3JCGaP4C9lqI" href="workbuddy-icon-192.png" rel="apple-touch-icon">
+<link data-page-node-id="P04niPY9Rkf7TelpSPIbH4" href="manifest.webmanifest" rel="manifest">
+<script data-page-node-id="EL71lCozNslMafe1aEQsBc" data-pnid-children="IIy2vyt3Jpz0IMamnpQGCI">
+  /* 迭代更新机制：注册 SW + 新版本检测 + 一键刷新 */
+  (function () {
+    if (!('serviceWorker' in navigator)) return;
+    var refreshing = false;
+    function showBanner() { var b = document.getElementById('updateBanner'); if (b) b.classList.add('show'); }
+    window.applyUpdate = function () {
+      var wb = navigator.serviceWorker;
+      if (wb && wb.waiting) { refreshing = true; wb.waiting.postMessage({ type: 'SKIP_WAITING' }); }
+      else window.location.reload();
+    };
+    window.__wbCheckUpdate = function () {
+      navigator.serviceWorker.getRegistration().then(function (reg) { if (reg) reg.update(); });
+    };
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').then(function (reg) {
+        if (!reg) return;
+        if (reg.waiting) showBanner();
+        reg.addEventListener('updatefound', function () {
+          var nw = reg.installing; if (!nw) return;
+          nw.addEventListener('statechange', function () {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) showBanner();
+          });
+        });
+      }).catch(function () {});
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (refreshing) return; refreshing = true; window.location.reload();
+      });
+    });
+  })();
+</script>
+<link data-page-node-id="mQgo6dqUpjX1ZXAoAWvY9g" href="style.css" rel="stylesheet">
+</head>
+<body data-page-node-id="RIVUphudpZ2sBccOAujDXy">
+
+<!--pnid:3B6B3salV4jvm0FzqRLreZ--><!-- ============ 侧边栏 ============ -->
+<aside data-page-node-id="CALVu3nPkskeg1vKBMjKwL" class="sidebar" id="sidebar">
+  <div data-page-node-id="P3Refl30qfaLjzXxQJGXDj" class="sb-top">
+    <div data-page-node-id="jARjZRHdenXFhOQu83IvDZ" class="brand" onclick="go('dashboard')"><img src="workbuddy-icon-192.png" class="brand-logo" alt=""><!--pnid:uvaaP5at4d4czJP4TrjPTc-->全流程AI平台</div>
+  </div>
+  <nav data-page-node-id="sA7Og6sf8PIX3kdeF744MT" class="sb-nav" id="navLinks">
+    <a data-page-node-id="DmqdKhjJ54DTBuFJkBoHRZ" class="active" data-page="dashboard"><span data-page-node-id="abfniP1TwhA39pBMWQ6CYX"><!--pnid:LIN0dZzGG19tlwJLECfXmM-->工作台</span></a>
+    <div class="sb-group">② 搭骨架 · 定规则</div>
+    <a data-page-node-id="QOdjfJ2FrMOmEvzCAYDjQy" data-page="constitution"><span data-page-node-id="d3PDqw0aPfmH8s8794tCZQ"><!--pnid:bFH2fLWT1bLxk04zxVOXhB-->宪法</span></a>
+    <a data-page-node-id="EoTktPMObavb79kjgCe6q7" data-page="lore"><span data-page-node-id="PECTNIHI3cI0GDTKmp62vB"><!--pnid:PxvAMB0Su1p2g3fiVClHpT-->设定</span></a>
+    <a data-page-node-id="laY85PhTlSTbRjXtJgaKuv" data-page="souls"><span data-page-node-id="fU7xpMWyaC7Y7p4njDGzXs"><!--pnid:xyyXhMFMDqPPcR1J4OFLbQ-->角色</span></a>
+    <div class="sb-group">③ 写初稿 · 逐章生成</div>
+    <a data-page-node-id="QIZBa2H2xKEwwNkYI5U6ze" data-page="novel"><span data-page-node-id="s8UoCEBSEi02azxfznvc8o"><!--pnid:l4j00D9ABGC8eolSxX0sJK-->小说</span></a>
+    <a data-page-node-id="8nZaxM5roDCaZATefrO88P" data-page="script"><span data-page-node-id="yoNMvq8od0U5bgVKFEiUsr"><!--pnid:u3TYWyS8ZfOVYlrgLdkm9G-->剧本</span></a>
+    <a data-page-node-id="5aAPU2tVeM5elkSPPTxdBO" data-page="comic"><span data-page-node-id="QxYMkM4qjM9N66zmL3hWGL"><!--pnid:pf7FWvwsgM6KAXjVL9cYWb-->漫剧</span></a>
+    <div data-page-node-id="N8FS8n0cFLuaIaSO4cKLqN" class="sb-group"><!--pnid:aUh3RFdw3qGPuKfj4bHxB5-->④ 修订 · 去 AI 味</div>
+    <a data-page-node-id="k7KRUdIW5DxuWW98h6FR6A" data-page="diagnose"><span data-page-node-id="E9De81jYzB7HIIgqBdleHu"><!--pnid:vy6JjGlQgbDaoUubjAdmJP-->诊断</span></a>
+    <a data-page-node-id="M0BuFvuArF9f0Cvi4omU5s" data-page="polish"><span data-page-node-id="xtoldOVR44K2lD4rTROvgT"><!--pnid:rEiTVl7VIbsAi8aBuzFUfo-->消痕</span></a>
+    <a data-page="style"><span>文风</span></a>
+    <div class="sb-group">⑤ 定稿 · 交付</div>
+    <a data-page-node-id="lwzqqjpoCYDJryBXiNJ5u7" data-page="submission"><span data-page-node-id="ad1HYKHHiSgnTc8Jj2xEyR"><!--pnid:uhaigVm1HOaePp0FcgL0IB-->投稿</span></a>
+    <div data-page-node-id="341KNu8ixG44dN9yLE9DH4" class="sb-group"><!--pnid:jfujh1Qln1VKzk5C1qEj8z-->生产配套</div>
+    <a data-page-node-id="6myQ2pUaC1khSF325DbN5R" data-page="cover"><span data-page-node-id="paNMP4ViSLmJ48DDGqSaie"><!--pnid:skuRy3cawsCjDfpaT7wr8v-->配图</span></a>
+    <a data-page-node-id="UJSvw7AUWE15fmXTY78e74" data-page="voice"><span data-page-node-id="LjuKNeeMMRVolcjYhi8BEP"><!--pnid:mu54jkbLcGBhX2NXtMRC0h-->配音</span></a>
+    <a data-page-node-id="tKa9OabapXA1ZaEY3SJTYe" data-page="bian"><span data-page-node-id="SNNGWH2iMf4yEEIcHkhZI9"><!--pnid:TswuB059dbPFRteThZBFC0-->编导</span></a>
+    <a data-page-node-id="0Bf8psQ2224hPbRIwWRskP" data-page="cut"><span data-page-node-id="imKUza2TnTMj7wlnyTfbSf"><!--pnid:JmoixgRcCvxx2nk5kpr6ub-->成片</span></a>
+    <a data-page-node-id="xJ7zdCHcoiN8iOG9sC9Yz2" data-page="pull"><span data-page-node-id="q6vq7BaL4jKdnQZNktWAQV"><!--pnid:0FRhCDoxo8EkGuxwoTV6cu-->短剧拉片</span></a>
+    <a data-page-node-id="IDABcPvwQVlPpoQI0A5n0u" data-page="tools"><span data-page-node-id="2ovkZmtkPMKkGxYeyBY2lM"><!--pnid:RYUmLf2v0Y3SnT3WBSIlMb-->工具箱</span></a>
+    <div data-page-node-id="XdCWqtwVikVAZlsCWYVsOk" class="sb-group"><!--pnid:9qXxgZ3e3y3K4gJQ6oze3k-->中枢 · 配置</div>
+    <a data-page-node-id="BNLku86Ov1btOMtaJj0o9D" data-page="models"><span data-page-node-id="OMYQ0zMwW8yt0T4qeEtTc5"><!--pnid:TGTLV9EXxz1JBDEtw9z6SW-->模型</span></a>
+    <a data-page-node-id="HQ31FQkTxT2HsTkyXf54JA" data-page="hub"><span data-page-node-id="r1CE7mM5sTLVEzOzMGyA9p"><!--pnid:RrS4BOWNAXS4ByVHN2fzUW-->知识中枢</span></a>
+    <div data-page-node-id="p8Kl3JiLb3s9nd1gcHtSVY" class="sb-group"><!--pnid:Nghd0WnoMItVrwWh0lt0qP-->备用</div>
+    <a data-page-node-id="Dg03bk4QEHLY6lmTGLqzGH" data-page="wheel"><span data-page-node-id="IEJxfl7m7bCsV1O5bVcuGn"><!--pnid:n00l4iWyXuEMCyFtIsxHwX-->灵感转盘</span></a>
+    <a data-page-node-id="wu7EGcKlQy2TxmVEfrBEIO" data-page="ranking"><span data-page-node-id="pLbSETWht4TniXVwGiwut9"><!--pnid:pxZAFu5PkJq2g5p0zEezgW-->扫榜</span></a>
+    <a data-page-node-id="ApKMskXpxMgt28OhsWvof6" data-page="dissect"><span data-page-node-id="3rKIqZvp6gf2dznljY1zmk"><!--pnid:u7gwhJxYDMnnJX50jY6u2e-->拆文</span></a>
+    <a data-page-node-id="wwHC6mrvxq4MBafSEsrEdK" data-page="bench"><span data-page-node-id="r8AjXZKJ3JNnmbuGR77BQ7"><!--pnid:bOcR6c2qf7S1P3GqDbrxH8-->对标</span></a>
+    <a data-page-node-id="BqKIkaWNmdx8vKxUKDTzmH" data-page="prompts"><span data-page-node-id="JuMcsxeMKZ4KeKZjgtf6DP"><!--pnid:k9rAv0J8LVw0Gq04xecpHz-->提示词</span></a>
+  </nav>
+  <div data-page-node-id="5Tfd9ap8UmGpGylBAbwmiT" class="sb-bottom">
+    <button data-page-node-id="Gt6aLRdDHlMbe4LGYoNkIy" class="icon-btn" id="themeToggle" title="切换主题"><!--pnid:sf0mhMgxYxwteIqiiLdQyk-->◐</button>
+    <button data-page-node-id="IViuypRSiDxEU9rmKXrMA9" class="btn-primary-sm" id="btnNewWork" style="flex:1"><!--pnid:3Kc9QZGMMtLyc0mOcjt4O3-->+ 新建作品</button>
+    <button data-page-node-id="YTGZNB1PQNf1wdVkjG5vVq" class="ver-chip" id="verChip" title="版本 · 点击检查更新"><!--pnid:KfqugwUlMi2vLC94PmF456-->v?</button>
+  </div>
+</aside>
+<div data-page-node-id="oxGH01lssUdKCT9mp5fe0x" class="sb-overlay" id="sbOverlay"></div>
+
+<!--pnid:Akhk8blwSQm2nPPQlVnKlf--><!-- ============ 移动端顶栏 ============ -->
+<header data-page-node-id="B2fCHBinIOSDxZHLNSd6Gm" class="topbar">
+  <button data-page-node-id="T7u0f5DqZG6qXYu2YHftjn" class="icon-btn" id="sbToggle" title="菜单"><!--pnid:j5b2Ce3jxikfV3JZBkpcVV-->☰</button>
+  <div data-page-node-id="MA7LdKt4OYF2Z2t1VXjmHy" class="tb-title" id="tbTitle"><!--pnid:sZevGEUMZHSpstml1jY8dI-->工作台</div>
+  <button data-page-node-id="e57aU9ED1wBj4mr43iBpLu" class="icon-btn" id="tbTheme" title="切换主题"><!--pnid:dpQzjJe7Ui55ixAUv42L3S-->◐</button>
+</header>
+
+<!--pnid:QgnwwZTSiwNtob5y6ANArG--><!-- ============ 主内容区 ============ -->
+<main data-page-node-id="t1K5xuBquenjk7ZH6pqV2F" class="main">
+
+  <div data-page-node-id="3QUndbx2havNf6BxgIduD0" class="update-banner" id="updateBanner">
+    <span data-page-node-id="uvOcbbYc8kHEol1RQjlQxc"><!--pnid:7JMw2NTWK2JcuDaADpchuT-->🎉 发现新版本，点击刷新以应用更新</span>
+    <button data-page-node-id="9XMRqEo3IaBeHWZf2aemTF" class="btn-primary-sm" onclick="applyUpdate()"><!--pnid:4UdDZOL3WLGBQnJ3aSnpUL-->立即刷新</button>
+    <button data-page-node-id="qlDk2MLcrEvv5T3JRhKlBM" class="btn-ghost" onclick="document.getElementById('updateBanner').classList.remove('show')"><!--pnid:knTxGNHJqYUmHqqnLSvp47-->稍后</button>
+  </div>
+
+
+  <!--pnid:HtW4ksJXyRkQBEwJvPhiu9--><!-- ---------- 工作台首页 ---------- -->
+  <section data-page-node-id="DxTVl99ZErE7eg77QXQnEG" class="page active" id="page-dashboard">
+    <div data-page-node-id="yMkz4yW5FymA8LU8e0Jal6" class="dash-hero">
+      <div data-page-node-id="4g3rVcNCL9c6iStJ7X8aCJ" class="dh-glow"></div>
+      <h1 data-page-node-id="76oz8zcYy3TMf7r5pHrFpf"><!--pnid:MFyWuGSmT5723xyCzQDTRo-->全流程 AI 创作平台</h1>
+      <p data-page-node-id="IqktTr2Ur0U1rRzRf0gBNQ"><!--pnid:YStEerIZS2mBhb5wybrL3g-->对标量子探险能力矩阵 · 长篇记忆机制 · 灵魂风格库 · 全流程覆盖</p>
+      <div data-page-node-id="HIu2rYatMdDhNaUw0cMF11" class="dash-actions">
+        <button data-page-node-id="FOn6fBCMmFAtlNEvOW0B2j" class="btn-primary-sm" onclick="document.getElementById('btnNewWork').click()"><!--pnid:dgPPxB79XVaI4vyqM0IzgF-->+ 新建作品</button>
+        <button data-page-node-id="oLnND7IeCh4AsTZkxwhFxF" class="btn-ghost" onclick="go('dissect')"><!--pnid:8a2H9uyozRqxvIUB8B4K74-->拆文仿写</button>
+        <button data-page-node-id="3D0ukYMpgODRJGyoOtlvCg" class="btn-ghost" onclick="go('pull')"><!--pnid:GbcWsf0UDJRxTuZUShVTLj-->短剧拉片</button>
+        <button data-page-node-id="zSHWRTqEUKfCeT1pvAIirt" class="btn-ghost" onclick="go('wheel')"><!--pnid:OWlUJlDgLehHhsUevVZjJ0-->灵感转盘</button>
+      </div>
+    </div>
+
+    <div data-page-node-id="1NZQF4kBAyfIypPWZyBL9e" class="pipe-strip" id="pipeStrip"></div>
+
+    <div data-page-node-id="ykMbzR2ewglYLJFecOxdHt" class="env-bar" id="envBar">
+      <span data-page-node-id="pvWpQj1HbcVFnWrsR6UvEe" class="env-title"><!--pnid:3VdeAYuxw1OfZiLAuMrMm8-->运行环境自检</span>
+      <span data-page-node-id="VpbPuveLvyZorGB3hrEBRw" class="env-items" id="envItems"><!--pnid:mIsP2mZ5uphe9TmUnI8Inv-->检测中…</span>
+    </div>
+
+    <div data-page-node-id="tBpsRoYsV4sPqUUxkyizfX" class="stat-drawer" id="statDrawer">
+      <div data-page-node-id="IzuXiaAqGVsAysBb2TupbL" class="stat-toggle" onclick="toggleStatDrawer()">
+        <span data-page-node-id="91f0uzd1UEyzpUrzpGtb0w" class="st-label"><!--pnid:mT8btT4hWYAL5baA9ZArdR-->项目概览</span>
+        <span data-page-node-id="kGRlsKgLUkB2QVcUNnXEgi" class="st-summary" id="statSummary"></span>
+        <span data-page-node-id="3e5fCbkjOfp54KGpB1eilt" class="st-arrow" id="statArrow"><!--pnid:zbfJ7QpxiHQZBqsxKs2dwQ-->▾</span>
+      </div>
+      <div data-page-node-id="e4p5Btr2SetQcouQDISMey" class="stat-body" id="statBody">
+        <div data-page-node-id="0talIEXQkJ5GCReB99HLHD" class="stat-row" id="statRow"></div>
+      </div>
+    </div>
+
+    <div data-page-node-id="BJ0OZpZTLwZ1DnnGTtafWS" class="dash-cols">
+      <div data-page-node-id="FyQvxPz8XcD0o51eElLavi" class="dash-main">
+        <h2 data-page-node-id="z00aR3EKCshzdzRakzWUqd" class="sec-title"><!--pnid:ysUeaDLDJupfVuRrINA5hN-->能力矩阵</h2>
+        <div data-page-node-id="lRgqZM5OPyYvDSd4coUwVd" class="orb-grid" id="orbGrid"></div>
+      </div>
+      <div data-page-node-id="sYTHKeIhMd0XPi2vW40otI" class="dash-side">
+        <h2 data-page-node-id="BAm2dA0fSZMz9QHlnJsqLG" class="sec-title"><!--pnid:5b1e9c4KLnJk6THC3ALUFz-->当前作品</h2>
+        <div data-page-node-id="vcrjPd2HsUkyEjZsxo5AiO" class="work-list" id="workList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!--pnid:KFJPFWWds5rsPnqXrIxdCy--><!-- ---------- 小说创作 ---------- -->
+  <section data-page-node-id="PHcHWyG5svKuUuPNsjowhO" class="page" id="page-novel">
+    <div data-page-node-id="ckWoUyZ8gFoirY8UisaLCG" class="novel-layout">
+      <!--pnid:OW5kAMIY4PMv8zxt6Th9wJ--><!-- 左：作品树 -->
+      <aside data-page-node-id="xXc8dATDNqkCKREunaghXh" class="novel-side">
+        <div data-page-node-id="jVtwgUa1lLtyMDqjQtVysX" class="side-head">
+          <span data-page-node-id="hTlICqpj9qDoHE7lukQENG"><!--pnid:WdwrkkEJEvNCr3SNRVmGCA-->作品结构</span>
+          <span style="display:flex;gap:5px">
+            <button data-page-node-id="FuG36n5JrsJqNq9YI06k5b" class="mini-btn" id="btnAddChapter"><!--pnid:sB7T6f6xDBzzCkfwUoPuiY-->+ 章</button>
+            <button class="mini-btn" id="btnAddVolume" title="从当前章开始分卷">+ 卷</button>
+          </span>
+        </div>
+        <div data-page-node-id="nvHG4WHftMQMrPOC8w99D5" class="chapter-tree" id="chapterTree"></div>
+      </aside>
+
+      <!--pnid:hHkIlyxoklO1EYFaBFlYXk--><!-- 中：编辑器 -->
+      <div data-page-node-id="QkyhQJ7iTPzY6sNVYFlsdD" class="novel-main">
+        <div data-page-node-id="a5nJI8w1WZBaLI31BKhUFx" class="tabs" id="novelTabs">
+          <button data-page-node-id="eyUrI1LOhUrch53Tyo9lZU" class="tab active" data-tab="idea"><!--pnid:vZwfmwgDeN5ZZhUpepaBD8-->灵感</button>
+          <button data-page-node-id="WIefGmnt2yIUrQ0R3MQXEM" class="tab" data-tab="outline"><!--pnid:mHvzPdHFMjTNw4yemI4t5H-->大纲</button>
+          <button data-page-node-id="QDizVSeYDVVpkOCshL5Lb4" class="tab" data-tab="beat"><!--pnid:pG99MVex0BigXY4r4bsiwl-->细纲</button>
+          <button data-page-node-id="nFdQzaKsPHG1kzyFe7zmHr" class="tab" data-tab="draft"><!--pnid:HufvwZPwTvVT7JgWI7mpeN-->正文</button>
+        </div>
+        <textarea data-page-node-id="r93AdNaFybKl4wBw1DfcEy" class="editor" id="novelEditor" placeholder="在此撰写…"></textarea>
+        <div class="editor-help" data-tab="draft" id="editorHelp">
+          <span><b>🚀 一键跑完</b>：只写当前这一章，灵感→大纲→细纲→正文，四步做完直接存进本章</span>
+          <span><b>📖 按顺序连写</b>：从第 1 章往下，把所有还没写正文的章节挨个写完，已有的跳过</span>
+        </div>
+        <div data-page-node-id="zPMM4c7Iguv5LShtHBiIvb" class="editor-bar" id="editorBar">
+          <span data-page-node-id="hk4SiysYuPD9hyCBMvlRa6" id="wordCount"><!--pnid:byH6pB9onssipBrDF0bvjN-->0 字</span>
+          <div data-page-node-id="Xw7McENEmGcUoDqUql7gPN" class="spacer"></div>
+          <button class="btn-submit" id="btnRunAll" title="灵感→大纲→细纲→正文，自动串行跑完">🚀 一键跑完</button>
+          <button class="btn-ghost" id="btnBatchWrite" data-tab="draft" title="从第一章往下，把空章节依次连写，每章接上一章，已有正文的跳过">📖 按顺序连写</button>
+          <button class="btn-ghost" id="btnGenName" data-tab="draft" title="根据本章正文，让 AI 起几个章名建议，你确认后才写入">✨ 起章名</button>
+          <button class="btn-ghost" id="btnAudit" data-tab="draft" title="正文质量审计：连续性/大纲偏离/AI味，串行审计→修订">🔍 审计</button>
+          <button data-page-node-id="mEgrFiTTkO42MOWHVNjJkO" class="btn-ghost" id="btnPreset" data-tab="draft"><!--pnid:sbLErP1sMEvPl6YHi2TVLr-->爆款预设</button>
+          <button data-page-node-id="iTamIReAFolNUJ3Jovftbq" class="btn-ghost" id="btnChapCoverBtn" data-tab="draft"><!--pnid:TAH9fmKMdcUU3K4AAsUjYT-->本章配图</button>
+          <button class="btn-ghost" id="btnGenSOP" data-tab="draft"><!--pnid:xgLXnycfd75Sm4phJCGxnv-->生成 SOP 提示词</button>
+          <button class="btn-ghost" id="btnWxDraft" data-tab="draft" title="把本章正文存进公众号草稿箱（需先在系统设置配好公众号）">📤 发公众号草稿</button>
+          <button data-page-node-id="YoAozEUQuqn5FN1ku3SaZJ" class="btn-primary-sm" id="btnSaveChapter"><!--pnid:GJL8X2P9SxCNLt4wGuGsp0-->保存章节</button>
+          <button class="btn-ghost" id="btnExportWork" title="导出当前作品为 Markdown 文件，保存到电脑下载目录">📁 导出作品</button>
+        </div>
+        <div data-page-node-id="TVU5RI2ukcX6pNYpY7YSrC" class="chap-cover" id="chapCover" style="display:none">
+          <div data-page-node-id="z5u31QzCKqEp4eXmwqbmlD" class="cc-head"><span data-page-node-id="TAa71IhcHu0shTwmdnjHuD"><!--pnid:Ypl5iY2CTVa6D7Y7hqqTRu-->本章配图（Agnes）</span><span data-page-node-id="bYBn05v7brGKnhChtY72lV" class="ag-tip" id="ccMode"></span></div>
+          <textarea data-page-node-id="FRJvRDNFUQE7P5AdLYHDmg" class="editor" id="ccPrompt" placeholder="画面描述，留空则用本章正文自动生成" style="min-height:48px; flex:none"></textarea>
+          <div data-page-node-id="aSkZFA6He1vMxl43YwmpEG" class="cc-row">
+            <select data-page-node-id="xf6ltPTjKO8CefmF1cTFB0" class="sel" id="ccSize">
+              <option data-page-node-id="R8UM8vaw6QCXdQKO218l1o" value="768x1024"><!--pnid:PgjJ3iJNrY4xXvtpWbiss8-->小红书 3:4</option>
+              <option data-page-node-id="4fbiwr6FyXU8dbJ4rIOXTG" value="576x1024"><!--pnid:qVc9vaxX3UR5mkxyUnrU3J-->抖音 9:16</option>
+              <option data-page-node-id="iWHc8az5VOu1rWTf7mpmsL" value="1280x720"><!--pnid:NLVp6svqQPiHTRtj3RKs6E-->公众号 16:9</option>
+              <option data-page-node-id="kfcjPp10t2dOwmzxT5ENCR" value="1024x1024"><!--pnid:thnCcUjfrrjLxVaZHLTdeb-->方形 1:1</option>
+            </select>
+            <select data-page-node-id="FiFmtS9Bj4v3Av4pO5fKsN" class="sel" id="ccModel">
+              <option data-page-node-id="wTicf2M492gVHkMM80lKsn" value="agnes-image-2.1-flash"><!--pnid:YbvSwXPCNVOQ7qYoC2pBLE-->2.1-flash</option>
+              <option data-page-node-id="2NdYlpwcUpHkrps4JhUblu" value="agnes-image-2.0-flash"><!--pnid:SKAcXFwDyWtxHBOr7HMWIa-->2.0-flash</option>
+            </select>
+            <button data-page-node-id="tL40WrcgEX32LrlyOSd5Sq" class="btn-submit" id="btnChapSubmit"><!--pnid:GRXfSDuCjmeSNittXzmIhv-->提交提示词</button>
+            <button data-page-node-id="xVcCFJPI3mB4KsPYO4sToy" class="btn-primary-sm" id="btnChapCover"><!--pnid:EnAuXa7z0CbiHIcv91LOKY-->生成配图</button>
+          </div>
+          <div data-page-node-id="RTgPZ4hQUFtgsdd19qfIo0" id="ccSubmitStat"></div>
+          <div data-page-node-id="iMtXG7bfM3pcjxY6XwbGCe" class="ag-out" id="ccOut"></div>
+        </div>
+      </div>
+
+      <!--pnid:2bGIhB2P2s1FjelnOOhWkM--><!-- 右：状态面板 -->
+      <aside data-page-node-id="wisibRLiXMi1eRHEoH0jQA" class="novel-state">
+        <div data-page-node-id="JS7RCDYET1YTsVe9mTFZXg" class="side-head"><span data-page-node-id="FYKqWzkX9WBx5ALwwIFM9D"><!--pnid:PBVpjASgthQkwGcfsB0eOH-->记忆注入面板</span></div>
+        <div data-page-node-id="gwK4HJ2U8wWCyXMAeNIlQB" class="state-block">
+          <div data-page-node-id="gNsfAvTLB5TNGC8fB66aWY" class="state-label"><!--pnid:liPBbclhmIZOyLs78NTDT4-->目标模型</div>
+          <select data-page-node-id="CDtzcuuBWQcSWvGa9Vo49Q" class="sel" id="modelSelect"></select>
+          <div data-page-node-id="PtkdcpFespwayi3YWD4PyG" class="route-hint" id="routeHint"><!--pnid:0MEchvzh17CXjLuzyOE3Le-->切换 Tab 自动推荐</div>
+        </div>
+        <div data-page-node-id="G5xKv9NSJiQ52uSxf0FgvC" class="state-block">
+          <div data-page-node-id="oIgkREQWKAdwSeUZwl7zJ1" class="state-label"><!--pnid:RgRjHYFrxqVs812opQoUcX-->主灵魂</div>
+          <select data-page-node-id="vf0gz3w9tBH2hkt7uhCcH5" class="sel" id="soulSelect"></select>
+        </div>
+        <div data-page-node-id="sr70j8E5XEtTpiby5e5jLA" class="state-block">
+          <div data-page-node-id="2DAyH5KF3siyQvV74WQGn7" class="state-label"><!--pnid:WSvec6UNkZ2grlYbQLK94m-->消痕灵魂</div>
+          <select data-page-node-id="YFAOg1zi8hZWrymKoJROZx" class="sel" id="polishSelect"></select>
+        </div>
+        <div data-page-node-id="zmHw3xNx61TMF49BxxzYFa" class="state-block">
+          <div data-page-node-id="43WSjFmcnfLOo69Ix1wpJ9" class="state-label"><!--pnid:xVdWddhToRVCTqJA7GgarT-->近期摘要（注入最近3章）</div>
+          <div data-page-node-id="jq0FcsE1MHEGSKl3u5fTdJ" class="state-box" id="recentDigest"><!--pnid:KKpuAs6N6aoN2iswI41xeN-->暂无章节摘要</div>
+        </div>
+        <div data-page-node-id="ZdT6bepeo5rSjzsuEyCHeQ" class="state-block">
+          <div data-page-node-id="Fvp8tffnXQBkZVgCFIJKJH" class="state-label"><!--pnid:Sl2XPgesAI13yDNwoqVPCp-->待收伏笔</div>
+          <div data-page-node-id="WYrtUU36KyhZQ2krKP0qAe" class="state-box" id="foreshowBox"><!--pnid:v4oV60qKaxZmy8ZujI1kkz-->暂无伏笔</div>
+        </div>
+        <div data-page-node-id="ITf31G544BCU4L1pTyRWZ6" class="state-block">
+          <div data-page-node-id="lh80zcgaPUDxHFiPcCW8Q9" class="state-label"><!--pnid:Xr1Da3AhZh9RfPkM1vTO84-->人物状态</div>
+          <div data-page-node-id="xOYA3u7kBUwoxUovDyM0tr" class="state-box" id="charBox"><!--pnid:zJWXnWYec6NBppeXoI47LQ-->未设置</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!--pnid:dpI6Dkrsnz2D0rIhkB2E9c--><!-- ---------- 角色工坊（灵魂 + 角色） ---------- -->
+  <section data-page-node-id="N501ieMbxYApZSFlp9aRTj" class="page" id="page-souls">
+    <div data-page-node-id="8Kd2g9QEWSb4bgmS23Dxxv" class="page-head">
+      <div data-page-node-id="GER69fxQhRZivVPGBogHNE">
+        <h1 data-page-node-id="KW9GSCxilTyHimlhxedpVq"><!--pnid:0B6ytzTD4LuctkbNKQKKg7-->角色工坊</h1>
+        <p data-page-node-id="EUicvqiGvO09doaZsaHsfy" class="sub"><!--pnid:jF9fuLNVX5LhCx8rnGUVKS-->灵魂 = 可复用的风格 Prompt 包 ｜ 角色 = 智能拆解提取，支持文件上传</p>
+      </div>
+      <div data-page-node-id="vqfBELw5sL8Y08ohv4CLTC" style="display:flex; gap:8px; flex-shrink:0">
+        <button data-page-node-id="dpVIyGGKEUXai0uD2t2x3r" class="btn-ghost" id="btnExportChars"><!--pnid:GZ13FHQKXwI6wkN870F3TU-->导出角色设定</button>
+        <button data-page-node-id="YaoEDUC7HpE56ItNvPhOZc" class="btn-primary-sm" id="btnAddSoul"><!--pnid:E6UrJ7lJBlW6QZrvjPe8XH-->+ 新建灵魂</button>
+      </div>
+    </div>
+
+    <div data-page-node-id="c4IUmADPhUcc0hBVtuPs2I" class="tabs" id="workshopTabs">
+      <button data-page-node-id="Wgt2ggBwLqXDtu2moHx1UP" class="tab active" data-wtab="souls"><!--pnid:EJXtxofjdyde87EueyPDzt-->灵魂库</button>
+      <button data-page-node-id="sQqW7tKcqRazblb3GYatef" class="tab" data-wtab="chars"><!--pnid:5vOr0aXIEYTUVRvdDYzWy2-->角色库</button>
+    </div>
+
+    <!--pnid:kLDlBGWnNAodnqU0m3DgLN--><!-- 灵魂 Tab -->
+    <div data-page-node-id="HhKEIc6sV4iYGKuO8IljWI" class="wtab-pane active" id="wtab-souls">
+      <div data-page-node-id="2GGuHJciD0iJvtlk1oD0e9" class="filter-bar" id="soulFilter"></div>
+      <div data-page-node-id="YAGf7QYHFguKoQOgZsh99t" class="soul-grid" id="soulGrid"></div>
+    </div>
+
+    <!--pnid:53qFzKUCSNhDRoZDpLJdmO--><!-- 角色 Tab -->
+    <div data-page-node-id="bwanfwifKjAGH6MID28n6z" class="wtab-pane" id="wtab-chars">
+      <div data-page-node-id="R9HDfI0k1381ni4zyqiI22" class="upload-zone" id="uploadZone">
+        <span data-page-node-id="LsmzistclXwPnVpf2Q3ul7" class="uz-icon"><!--pnid:Y6jg9gYlh2MMio1GBYHNGK-->📄</span>
+        <div data-page-node-id="1XLhr08MvQ9mrl2VZ31HKe" class="uz-text"><!--pnid:QnPOoRNKE5VTtWlATcatml-->拖拽或点击上传小说 TXT / MD / DOCX / PDF</div>
+        <div data-page-node-id="JxzR4S8Pj3Dy2wTxNxrkLA" class="uz-sub"><!--pnid:uKSGmJKEZBtvp2EvbtayKS-->支持 .txt / .md / .docx / .pdf，自动按「第x章」切分并智能提取角色</div>
+        <input data-page-node-id="1sJB8cDut8Mcgsvrme8JDy" accept=".txt,.md,.docx,.pdf" hidden id="charFile" type="file">
+      </div>
+
+      <textarea data-page-node-id="Ipx60A1QbbysHufhzWBB4s" class="editor" id="charInput" placeholder="或直接粘贴小说正文…（建议至少 3000 字，角色提取更准）" style="min-height:130px; flex:none; margin-bottom:10px"></textarea>
+
+      <div data-page-node-id="IhMnmguzq2PHgqCEDfCAfo" class="editor-bar" style="margin-bottom:16px">
+        <span data-page-node-id="NrtxGZCurzWKQtVl02r111" id="charStat"><!--pnid:7TfR2Xxw1vEYBoLb0vyC0Q-->未载入文本</span>
+        <div data-page-node-id="Ci3IycKRUns6IgR2CnWJjL" class="spacer"></div>
+        <button data-page-node-id="aLB0eRiO7TUtHLVEztx5JL" class="btn-ghost" id="btnClearChar"><!--pnid:RIpe3PzkaEaZi2E3JFz4Bb-->清空</button>
+        <button data-page-node-id="UZ0HT2K5Ed1Hmsx0IGdURf" class="btn-primary-sm" id="btnExtract"><!--pnid:FN2bDBxe5tnrH7fpKNudt0-->智能拆解角色</button>
+      </div>
+
+      <div data-page-node-id="DDktdaud4G5ynZBknvKeYp" class="filter-bar" id="charFilter"></div>
+      <div data-page-node-id="LxkhSTeKgmpPi5esx2xxjt" class="char-grid" id="charGrid"></div>
+    </div>
+  </section>
+
+  <!--pnid:xWJHBqlvKJp1Id8zEiPZwV--><!-- ---------- 模型管理 ---------- -->
+  <section data-page-node-id="BsLbOWp2rQHQboq8a0WE8M" class="page" id="page-models">
+    <div data-page-node-id="y3VWHpxWJPlMhVzIX7MQo2" class="page-head">
+      <div data-page-node-id="lQSZAHOgE2Pd0FldCr4GNH">
+        <h1 data-page-node-id="4AqxpGMaUJUdC1qfRPv3jY"><!--pnid:l4478TWfNUHNyNDSLJ0LxT-->模型管理</h1>
+        <p data-page-node-id="TZyhrMcAmLufV030Vdlf2J" class="sub"><!--pnid:rEbk5vMQ5gCSfSctLVMz0U-->多模型分工协作 · 不同环节调用不同模型</p>
+      </div>
+      <button data-page-node-id="pHB00IkLEQyK9enAymYecK" class="btn-primary-sm" id="btnAddModel"><!--pnid:evPxqNyvmepJDXRtJhuJ0X-->+ 新增模型</button>
+    </div>
+
+    <!-- 生成 prompt 全文可视化（可观测）：不真调模型，只把"下一步正文会发给 AI 的 prompt 全文"dump 出来，
+         让你逐字核对「文风铁律」块确实在最顶、与消痕块同位。纯加法、不动生成逻辑。 -->
+    <div class="route-card" style="margin-bottom:16px;border-left:3px solid #a855f7">
+      <div class="route-head" style="display:flex;align-items:center;gap:8px">
+        <span>生成 prompt 全文可视化（可观测·不真调模型）</span>
+        <div style="flex:1"></div>
+        <button class="btn-ghost" id="btnPromptPreview">查看下一步正文 prompt</button>
+        <button class="btn-ghost" id="btnPromptCopy" style="display:none">复制 prompt 全文</button>
+      </div>
+      <div class="tool-hint" style="margin-top:6px">
+        点「查看」会把"下一章正文会发给 AI 的 prompt 全文"（含消痕铁律 + 文风铁律 + 作品信息 + 章节任务）按注入顺序拼出来给你看，
+        顶部第一块就是 <b># 文风铁律（与消痕同级…）</b>——亲眼确认系统确实把文风喂进去了。没选章节 / 没存文风画像时会提示。
+      </div>
+      <div class="result-box" id="promptPreviewOut" style="margin-top:8px;max-height:320px;white-space:pre-wrap;font-size:12px;color:#57606a">尚未查看。点「查看下一步正文 prompt」。</div>
+    </div>
+
+    <div data-page-node-id="ZMOsLX8CU0b7m3y0DGUTdd" class="route-card">
+      <div data-page-node-id="GWdnJ5BMAjz7xR50kE6bvu" class="route-head"><!--pnid:XxomF5WNaGCMsr30EVwmfd-->环节 → 模型路由（点击可改派）</div>
+      <div data-page-node-id="XjuZeSD1DUrzcVzz8V1X26" class="route-grid" id="routeGrid"></div>
+    </div>
+
+    <div data-page-node-id="KFFZu2Iuo8NXPPwegGRkgL" class="route-card" id="apiDirect" style="margin-bottom:16px">
+      <div data-page-node-id="O5WqygYD6H8w3apNAQCOYH" class="route-head"><!--pnid:0OCO1wP4seiQYGt6XkKjbb-->API 直连（双轨制）· 让工作台真正调用大模型</div>
+      <div data-page-node-id="AlDhEH1Eq0h51lF2G8xM2O" class="api-row">
+        <input data-page-node-id="wWw0voaoit4gXOxWteOzi1" class="sel" id="apiBase" placeholder="Base URL，如 https://api.deepseek.com/v1/chat/completions">
+        <input data-page-node-id="QtEVecxrN2cVw37MEtFwtt" class="sel" id="apiKey" placeholder="API Key（仅存本机浏览器，不上传）" type="password">
+        <input data-page-node-id="tXSxxOJrtc5Xk21RSbU3L9" class="sel" id="apiModel" placeholder="模型名，如 deepseek-chat">
+      </div>
+      <div data-page-node-id="ZhF4brcZv7Gspy8C7nrNo7" class="api-row" style="margin-top:9px">
+        <input data-page-node-id="FuQOKTBpMcLoDj2rh71m9c" class="sel" id="apiPreset" list="apiPresetList" placeholder="选预设，或直接输入 Base URL（如 https://open.bigmodel.cn/api/paas/v4/）" style="flex:1">
+        <datalist id="apiPresetList"></datalist>
+        <button data-page-node-id="pGtm4MjPFhpb36D18I36bJ" class="btn-ghost" id="btnApiTest"><!--pnid:4W0ahLHintTHVjM6gTJZtO-->连通测试</button>
+        <button data-page-node-id="jU97z7WlPSyNzD8uuHjElJ" class="btn-primary-sm" id="btnApiSave"><!--pnid:V37Y5wipMVpCWZGroUCRJx-->保存配置</button>
+      </div>
+      <div data-page-node-id="UNca5ghNXR5goLk37aXfoA" class="tool-hint" style="margin-top:11px">
+        <b data-page-node-id="X6lFVviHIfeV5EJFQkWz4W"><!--pnid:E4efo657H3v5MoXSvxmK2W-->双轨制</b><!--pnid:ercYjZ1rm9tVjSwjjxkqZA-->：配好后在拆解/续写等需真调用的环节，工作台经本地桥接服务转发请求；
+        不配则走「组装 Prompt + 复制」离线模式。密钥仅存本机 localStorage，不上传任何服务器。
+      </div>
+      <div data-page-node-id="lTpMv4N9zVSlaK1dHbijZR" class="result-box" id="apiOut" style="margin-top:11px; max-height:220px"><!--pnid:GxxVStfxrXktxDBEjckCfu-->尚未测试</div>
+    </div>
+
+    <!-- 公众号草稿发布配置 -->
+    <div class="route-card" id="wxCfgCard" style="margin-bottom:16px">
+      <div class="route-head">📤 公众号草稿发布 · 写好的章节一键存进公众号草稿箱</div>
+      <div class="api-row">
+        <input class="sel" id="wxAppId" placeholder="AppID（公众号后台 → 设置与开发 → 基本配置）" type="text">
+        <input class="sel" id="wxAppSecret" placeholder="AppSecret（仅存本机浏览器，不上传、不记日志）" type="password">
+      </div>
+      <div class="api-row" style="margin-top:9px">
+        <input class="sel" id="wxThumb" placeholder="封面图 media_id（点右侧上传按钮自动获取，或手动填入）" type="text">
+        <input type="file" id="wxThumbFile" accept="image/png,image/jpeg,image/jpg" style="display:none">
+        <button class="btn-ghost" id="btnWxUpload" title="选一张本地图片，自动上传到公众号素材库并填入 media_id">🖼 上传封面图</button>
+        <input class="sel" id="wxAuthor" placeholder="作者名（可留空）" type="text" style="max-width:180px">
+      </div>
+      <div class="api-row" style="margin-top:9px">
+        <input class="sel" id="wxSourceUrl" placeholder="原文链接（可留空，填了会在文末显示"阅读原文"）" type="text">
+        <button class="btn-ghost" id="btnWxTest">连通测试</button>
+        <button class="btn-primary-sm" id="btnWxSave">保存配置</button>
+      </div>
+      <div class="tool-hint" style="margin-top:11px">
+        需<b>已认证的公众号</b>；且要把本机出口 IP 加入公众号后台「IP 白名单」，否则微信会拒绝（测试时会告诉你当前 IP）。
+        密钥只存本机 localStorage、随请求临时透传给本地服务转发，不落盘、不记日志。微信只允许存草稿，<b>最后发布仍需你去公众号后台点</b>。
+      </div>
+      <div class="result-box" id="wxOut" style="margin-top:11px; max-height:220px">尚未测试</div>
+    </div>
+
+    <div class="route-card" id="multiModelCfg" style="margin-bottom:16px">
+      <div class="route-head">流水线多模型分工 · 一键跑完时四个环节各用各的模型</div>
+      <div class="api-row" style="margin-bottom:10px">
+        <label style="display:flex;align-items:center;gap:6px;white-space:nowrap"><input type="checkbox" id="routeMultiEnable"> 启用多模型分工</label>
+        <button class="btn-ghost" id="btnRouteFillDefault">用上方默认配置填充全部环节</button>
+        <button class="btn-ghost" id="btnRouteSyncDefault" title="把上方默认配置一键写入六个环节并保存，省得逐个改">⚡ 一键同步默认到全环节</button>
+        <button class="btn-primary-sm" id="btnRouteCfgSave">保存分工配置</button>
+        <button class="btn-ghost" id="btnModelHealth">🩺 连通性体检</button>
+      </div>
+      <div id="routeCfgRows"></div>
+      <div class="tool-hint" style="margin-top:10px">
+        不勾选则四环节都用上方默认配置（向后兼容）。勾选后每环节用它自己那行的 Base URL / Key / 模型名；某行留空则自动回退到默认配置。本地 Ollama 端点 Key 可留空。
+      </div>
+      <div class="result-box" id="routeCfgOut" style="margin-top:10px;max-height:180px">尚未保存分工配置</div>
+      <div class="result-box" id="modelHealthOut" style="margin-top:10px;max-height:220px">尚未体检。点「🩺 连通性体检」可检查 6 个环节（含审计/修订）是否能连上。</div>
+    </div>
+
+    <h2 data-page-node-id="tDggrnY9fr7Sjdt5y02E0t" class="sec-title"><!--pnid:MDEIZiTbbOoUIO8NiW2aIt-->模型库</h2>
+    <div data-page-node-id="ZTP0rUQi3n7sVopCXpLT83" class="filter-bar" id="modelFilter"></div>
+    <div data-page-node-id="PLyM90W53IGQCNfozPIIX1" class="model-grid" id="modelGrid"></div>
+  </section>
+
+  <!--pnid:yxCK2Qik9ddzNpOM4UAGlx--><!-- ---------- 项目宪法 ---------- -->
+  <section data-page-node-id="2NAM5REhMrDQ1ASdi4zHSK" class="page" id="page-constitution">
+    <div data-page-node-id="cBXkWzMCnLcDYMz1xAdmA1" class="page-head">
+      <div data-page-node-id="rCwNovA6Dqrs7QwUvlD4YH">
+        <h1 data-page-node-id="TN3Wy3teN4NXnZfLNvACSO"><!--pnid:kS45xOozAHwwtPnnCtHnGe-->项目宪法 · 长篇记忆机制</h1>
+        <p data-page-node-id="tO9zThB3YSUU9TxxwxwV3E" class="sub"><!--pnid:j8ShuqLFMP2XT0hbyfGKc7-->四层状态文件 = 复刻长文本记忆。生成时按序注入，生成后必须回写。</p>
+      </div>
+    </div>
+
+    <div data-page-node-id="3LpufQiECpluLgI6QqOidk" class="const-layout">
+      <div data-page-node-id="VUAICp1q80NbRpi17geHIK" class="const-files">
+        <details class="split-panel" id="splitPanel">
+          <summary>智能拆解 · 一篇拆成四份</summary>
+          <div class="split-body">
+            <div class="split-note">把别的 AI 写好的总文档贴进来，或点「上传文件」选本地 .txt/.md/.docx/.pdf 读进来，拆成下面四项。已有内容的项默认不勾选，不会替你改。</div>
+            <textarea class="split-input" id="splitInput" placeholder="在这里粘贴总文档，或点右侧「上传文件」选本地文件读进来……"></textarea>
+            <input type="file" id="splitFile" accept=".txt,.md,.docx,.pdf" hidden>
+            <div class="split-cfg">
+              <input class="sel" id="splitBase" placeholder="连接地址 Base URL（单独一路）">
+              <input class="sel" id="splitKey" type="password" placeholder="Key（本地可留空）">
+              <input class="sel" id="splitModel" placeholder="模型名">
+            </div>
+            <div class="split-acts">
+              <button class="btn-ghost" id="btnSplitUseDefault" title="沿用模型页填好的默认配置，不用在这里重复填一遍">沿用默认配置</button>
+              <button class="btn-ghost" id="btnSplitFile" title="选本地 .txt/.md/.docx/.pdf 文件读进上方框">上传文件</button>
+              <button class="btn-primary-sm" id="btnSplitRun">开始拆解</button>
+              <button class="btn-ghost" id="btnSplitClear">清空</button>
+              <span class="split-status" id="splitStatus"></span>
+            </div>
+            <div class="split-results" id="splitResults"></div>
+            <div class="split-acts split-foot">
+              <button class="btn-primary-sm" id="btnSplitApply">写入选中项</button>
+              <span class="split-note">写入后仍按原来的「保存」按钮落到当前作品</span>
+            </div>
+          </div>
+        </details>
+        <div data-page-node-id="QYHjYrfKLCNNUxEfozwcql" class="file-tabs" id="fileTabs">
+          <button data-page-node-id="Pq3d61J32B3xaBKuLZif2v" class="ftab active" data-file="constitution"><!--pnid:jc67qh8no1nQzgvgP4oIuV-->项目宪法</button>
+          <button data-page-node-id="jaHoQI8WWPyychXOoiJS7H" class="ftab" data-file="characters"><!--pnid:aQYfapdEtndTaSR2yDJMdD-->人物状态卡</button>
+          <button data-page-node-id="7Kc0EjpaEySua5ac1PAhJb" class="ftab" data-file="digests"><!--pnid:lu6A9Pgs1Q8ocFVS3B1pZS-->章节摘要链</button>
+          <button data-page-node-id="bqJRyazrEy503FMgVHlhWq" class="ftab" data-file="foreshow"><!--pnid:dJfd43h2L8Ept7i4PiutOv-->伏笔清单</button>
+        </div>
+        <textarea data-page-node-id="3GZmf7o3QSRamKBgQncbkC" class="editor const-editor" id="constEditor"></textarea>
+        <div class="const-preview" id="constPreview" style="display:none"></div>
+        <div data-page-node-id="zNXNzBnv2WwSBpW5QqxtdW" class="editor-bar">
+          <span data-page-node-id="fjtcMHNMqqwamuSGwrpmaU" id="constHint"></span>
+          <div data-page-node-id="lfX5InhkoOvX6cU9q6ONSh" class="spacer"></div>
+          <button class="btn-ghost" id="btnConstPreview" title="把下面的符号排版成人看得懂的样子，只看不改，原文一个字不动">👀 看懂模式</button>
+          <button data-page-node-id="HzKxBqDDXOLNYATqKmZtqa" class="btn-primary-sm" id="btnSaveFile"><!--pnid:TLScXU1STSIxePIIt5s2p0-->保存</button>
+        </div>
+      </div>
+
+      <div data-page-node-id="eD1KUTpRYvSCFaODv3UyUc" class="const-sop">
+        <div data-page-node-id="wmKTQFxR2i18ynBhfy73DW" class="sop-head">
+          <span>生成 SOP（八步）</span>
+          <button class="btn-ghost btn-ghost-sm" id="btnSopReset" title="恢复为默认八步">↺ 重置默认</button>
+        </div>
+        <ol data-page-node-id="87JUxvh7YvFNSguAlQltBe" class="sop-list" id="sopList"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!--pnid:msYBDJ9D3x7864tbRisycy--><!-- ---------- 拆文 ---------- -->
+  <section data-page-node-id="cBed2sLcqzqR0p0aLNrdc7" class="page" id="page-dissect">
+    <div data-page-node-id="pxhVmqRmW2DleGAwYjikzl" class="page-head">
+      <div data-page-node-id="vHnFZlH3lHNlxhsUBtmS14">
+        <h1 data-page-node-id="1U6iQruGTrjkWggZSu3FH4"><!--pnid:wanJmBapLFb27QRaqduWgF-->拆文仿写</h1>
+        <p data-page-node-id="H2EN01JvS42x5hf6sFwLI2" class="sub"><!--pnid:HMY32mOiEBdku8kQIr3xjl-->上传 txt（章节以「第x章」分隔）→ 提炼大纲 → 生成仿写素材</p>
+      </div>
+    </div>
+    <div data-page-node-id="Pr3Wu8arASnlDNhPXnTr3w" class="dissect-layout">
+      <div data-page-node-id="bj7YQnYAPurJ2xjMhw38i1" class="dissect-pane">
+        <div data-page-node-id="SDpsBVDKjkoD6A6LkigkEL" class="pane-head"><!--pnid:7PfMCFdqOxXTJOJk7hLGJo-->原文（粘贴或拖入 txt）</div>
+        <textarea data-page-node-id="eIi1eRHFkpOijVdnJyWdzp" class="editor" id="dissectInput" placeholder="在此粘贴小说正文…"></textarea>
+        <div data-page-node-id="aR20wQf0afwyUHQgrTglvS" class="editor-bar">
+          <label data-page-node-id="TEyiGhPYaJRvpnl7qdXBY0" class="file-label"><!--pnid:ZSwHyWuhIsagkMtErWYkpg-->
+            上传 TXT<input data-page-node-id="fP7qnzLsadF1Bywxacur7U" accept=".txt" hidden id="dissectFile" type="file">
+          </label>
+          <div data-page-node-id="kqtSHaqYwAUUSlj2mGvupr" class="spacer"></div>
+          <button data-page-node-id="z05zs9g3FesmGJdTXAbmKz" class="btn-ghost" id="btnDissect"><!--pnid:S4aP6wiZB4tz5hTl6CfOUN-->本地拆解</button>
+          <button data-page-node-id="mXmwsDEEemDdPRPA43Xy8B" class="btn-primary-sm" id="btnDissectAI"><!--pnid:5MzrPKQJgrzVE85rpTsXFp-->AI 智能拆解</button>
+        </div>
+      </div>
+      <div data-page-node-id="HFoT5DwRPdwmXhoNMn3WUS" class="dissect-pane">
+        <div data-page-node-id="0Bc5kvXeGztHNPnkRunX5r" class="pane-head"><!--pnid:tBgSvAp2ThYMVsp4RbH7rV-->拆解结果</div>
+        <div data-page-node-id="aUcgN4LY3MZ0iF7okqmp4R" id="dissectAiPanel"></div>
+        <div data-page-node-id="U5dV0WtqA2BqrjbllfuCL3" class="result-box" id="dissectResult"><!--pnid:ToQF8sbEA2XladXWdMV6tr-->等待输入…</div>
+      </div>
+    </div>
+  </section>
+
+  <!--pnid:B3ssJEa6ZQdskGwRxPBsKJ--><!-- ---------- 提示词库 ---------- -->
+  <section data-page-node-id="p0CZrEmVvWy87x9ePOoCFn" class="page" id="page-prompts">
+    <div data-page-node-id="Q2SJMH6ocyTAXa0nrX1i9v" class="page-head">
+      <div data-page-node-id="1sdB1bUrRHVEQ8ctYP024l">
+        <h1 data-page-node-id="XnFyDD6GOU0iwfpaDb3Pd8"><!--pnid:GLs5eNwH4omu7xhprYMn3x-->提示词库</h1>
+        <p data-page-node-id="O76HWtBnwcoldL2VBnf1No" class="sub"><!--pnid:paEHyJqu4UdEbUjOfkmBUT-->复刻提示词社区。自建模板沉淀，可复制、可分类、可评分。</p>
+      </div>
+      <button data-page-node-id="T6c8bdqSJzuV1BYX4QeDkM" class="btn-primary-sm" id="btnAddPrompt"><!--pnid:15ByGYJomO4DhFlPmWfVYJ-->+ 新建提示词</button>
+    </div>
+    <div data-page-node-id="nW6WT3gpexkmQaybosE6kF" class="filter-bar" id="promptFilter"></div>
+    <div data-page-node-id="XRO7ajDeloQC9CcDLnOqmQ" class="prompt-list" id="promptList"></div>
+  </section>
+
+  <!--pnid:hbmxKDtOjXUXC9MwqxY58a--><!-- ---------- 投稿指南 ---------- -->
+  <section data-page-node-id="rj77rUPHBJucm414KSN0Wv" class="page" id="page-submission">
+    <div data-page-node-id="sx76bw30HjKogDJiEsG3ah" class="page-head">
+      <div data-page-node-id="8UJwvh7Yqm23GKNpLz9DEq">
+        <h1 data-page-node-id="L471YOyM4zctucRDp6KMbE"><!--pnid:ZkIqdpHPTZU5hgG6ljjv7I-->投稿指南</h1>
+        <p data-page-node-id="dAyeH1zlW5XGPWFQOHHPPu" class="sub"><!--pnid:4wX3VT5OkodGKuS4H0b01s-->平台渠道 · 投稿邮箱 · AI 政策 · 保底信息</p>
+      </div>
+    </div>
+    <div data-page-node-id="SD2Wb3BMD759CeLQ04QZxm" class="plat-grid" id="platGrid"></div>
+  </section>
+
+  <!--pnid:CyU0I8SHAbmySZNl5sOnKM--><!-- ---------- 消痕 ---------- -->
+  <section data-page-node-id="x2DWqfRNG7bbOUEAi1sp2v" class="page" id="page-polish">
+    <div data-page-node-id="YO6VA1THYcM4QojBVsqpKI" class="page-head">
+      <div data-page-node-id="5H1525wJRP9efaED1Wfvpi">
+        <h1 data-page-node-id="4XbkLwn1hcEjTeOiAt06ne"><!--pnid:JI3hfE8Z9vBvBbuF3cIJJI-->消痕自检</h1>
+        <p data-page-node-id="ZZ043rcmVhqSC2NQzI150X" class="sub"><!--pnid:ngBEhU3c2lg9nYVogLZZO7-->应对番茄 2026 新规：平台打击的不是「用了AI」，而是「写得像AI」</p>
+      </div>
+    </div>
+    <details class="polish-recipe" id="recipeWrap">
+      <summary>✍️ 人味配方 100 条 · AI 写作铁律（可编辑 · 改完点保存，立即生效）</summary>
+      <div class="recipe-body">
+        <div class="recipe-note">这是 AI 写小说必须遵守的铁律，和上面 16 条清单一并注入灵感、大纲、细纲、正文每一环。你可以直接改，改完点保存——下次生成就按你改后的版本执行，本机持久保存。</div>
+        <textarea class="editor recipe-editor" id="recipeEditor" spellcheck="false" placeholder="人味配方 100 条…"></textarea>
+        <div class="editor-bar">
+          <span id="recipeHint"></span>
+          <div class="spacer"></div>
+          <button class="btn-ghost" id="btnRecipeReset" title="把你改过的内容恢复成原始 100 条；建议先复制一份再点">恢复原文</button>
+          <button class="btn-primary-sm" id="btnRecipeSave">保存配方</button>
+        </div>
+      </div>
+    </details>
+    <div data-page-node-id="RZd1wKHWcygGywaNzbsqCJ" class="polish-layout">
+      <div data-page-node-id="LMIJzdQsFSfM61JeHMZau3" class="dissect-pane">
+        <div data-page-node-id="YVMAU9bipUkOPHKN0nxacW" class="pane-head"><!--pnid:nA8ujC4rmh8zQ4dHZXT3Ft-->待检文本</div>
+        <details class="polish-checklist" id="polishChecklistWrap" open>
+          <summary>📋 发布前消痕自检清单（16条人话版，点此收起/展开）</summary>
+          <div class="polish-checklist-body" id="polishChecklist"></div>
+        </details>
+        <textarea data-page-node-id="A6JEFEBpbg84UQVWGsQq3N" class="editor" id="polishInput" placeholder="粘贴需要自检的文本…"></textarea>
+        <div data-page-node-id="TKG1oLAhm1DJgmppOa4B0V" class="editor-bar">
+          <div data-page-node-id="emxYBzfdMRw7AHIpBupvkH" class="spacer"></div>
+          <button data-page-node-id="w3uxFDVXt4oYmacynyQ7b8" class="btn-primary-sm" id="btnPolish"><!--pnid:f0oi8uCoamjEUGpLAqS7M9-->开始自检</button>
+        </div>
+      </div>
+      <div data-page-node-id="VgDUAMJlNTJ6CD8ZlsuQB9" class="dissect-pane">
+        <div data-page-node-id="21kC2McXLCMKLr1KJUprBW" class="pane-head"><!--pnid:sTFSobkF8S14EWl78X9zN0-->检测报告</div>
+        <div data-page-node-id="eJ35xSv1F1u9y9unLMKjyZ" class="result-box" id="polishResult"><!--pnid:pVy1JAriHbsoTnMF6FZ1IA-->等待输入…</div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="page" id="page-style">
+    <div class="page-head">
+      <div>
+        <h1>文风提取器</h1>
+        <p class="sub">把一篇中文文本喂进来，自动拆出五维画像（句法 / 用词 / 节奏 / 手感 / 文风），生成可直接注入 AI 的「仿写指令块」。指标是经验代理量，描述写法习惯，不是文学定论。</p>
+      </div>
+    </div>
+    <div class="polish-layout">
+      <div class="dissect-pane">
+        <div class="pane-head">待提取文本</div>
+        <textarea class="editor" id="styleInput" placeholder="粘贴小说 / 散文 / 说书文……建议至少 300 字，五维指标更稳。整本书建议用下方「读取 txt 文件」直接选文件，别手粘。"></textarea>
+        <div class="editor-bar">
+          <div class="spacer"></div>
+          <button class="btn-ghost" id="btnStyleSample">载入示例</button>
+          <button class="btn-primary-sm" id="btnStyleExtract">提取文风画像</button>
+        </div>
+        <div class="editor-bar" style="margin-top:6px">
+          <div class="spacer"></div>
+          <input type="file" id="styleFileInput" accept=".txt,.md,.text" style="display:none">
+          <button class="btn-ghost" id="btnStyleFile">读取 txt 文件（整本提取）</button>
+          <button class="btn-ghost" id="btnStyleExtractFile">提取所选文件</button>
+        </div>
+        <div class="tool-hint" style="margin-top:6px;color:#8b949e">20 万字整本：选 .txt 文件 → 提取。指标随样本变大更稳；不上传，仅本机读取。</div>
+      </div>
+      <div class="dissect-pane">
+        <div class="pane-head" style="display:flex;align-items:center;gap:8px">
+          <span>画像报告</span>
+          <div class="spacer"></div>
+          <button class="btn-ghost" id="btnStyleSaveRule">存为文风铁律</button>
+          <button class="btn-ghost" id="btnStyleCopyPrompt">复制仿写指令</button>
+        </div>
+        <div class="result-box" id="styleResult">等待提取……</div>
+      </div>
+    </div>
+    <!-- 特色归纳层（神似）：让模型读样本，归纳这位作者的可学特色 → 转化成平台写作优势。
+         与统计指标层（形似）并列：指标喂"形"，特色喂"神"。需模型 API。 -->
+    <div style="margin-top:14px">
+      <div class="pane-head" style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+        <span>特色归纳（可学写法 · 神似层）</span>
+        <div class="spacer"></div>
+        <button class="btn-primary-sm" id="btnStyleFeature">归纳可学特色</button>
+        <button class="btn-ghost" id="btnStyleFeatureSave" style="display:none">特色并入文风铁律</button>
+      </div>
+      <div class="tool-hint" style="color:#8b949e">用你已配置的模型读这段文本（或整本），归纳：<b>出彩写法</b>（值得学的笔法）· <b>风格标签</b>（一句话腔调）· <b>可吸收点</b>（能变成我们平台的写作规则）。点「特色并入文风铁律」后，神似层与形似指标一起喂 AI。未配模型会提示。</div>
+      <div class="result-box" id="styleFeature" style="margin-top:6px;white-space:pre-wrap;font-size:13px;color:#374151">尚未归纳。先提取画像（或读文件），再点「归纳可学特色」。</div>
+    </div>
+    <div style="margin-top:14px">
+      <div class="pane-head" style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+        <span>注入诊断（可观测）</span>
+        <div class="spacer"></div>
+        <button class="btn-ghost" id="btnStyleDiag">刷新诊断</button>
+      </div>
+      <div class="result-box" id="styleDiag" style="white-space:pre-wrap;font-size:12px;color:#57606a">尚未诊断。点「刷新诊断」查看文风铁律当前注入状态。</div>
+    </div>
+  </section>
+
+  <!--pnid:ptVVjoU2cGwPt47tRtHH41--><!-- ---------- 剧本 ---------- -->
+  <section data-page-node-id="RJUQKuxkzMN1KYnHkMbBBa" class="page" id="page-script">
+    <div data-page-node-id="u7no4EdrYnauGvrySSn2VA" class="page-head">
+      <div data-page-node-id="eQEAlGyd9jaqYQf2bcvmYk">
+        <h1 data-page-node-id="kDVs3SC2NyvGpv0KgfcuYZ"><!--pnid:QxQLNvzN4cTHUfrTdz3cVN-->剧本</h1>
+        <p data-page-node-id="Z1YYXhXe5QaNaOfKVjupKi" class="sub"><!--pnid:yA3upobrKEgaE4CV65Fd6k-->短剧 / 漫剧 / 剧本杀 · 分集大纲 → 场景表 → 台词</p>
+      </div>
+      <div data-page-node-id="wHhQVf1ISWaxqlyGH1xz7g" style="display:flex; gap:8px; flex-shrink:0">
+        <button data-page-node-id="SXMOxwOjYtqRx7VzohcOu3" class="btn-submit" id="btnScriptPrompt"><!--pnid:6CXfjcUAMrJlX59k8ZPaOT-->剧本 Prompt</button>
+        <button data-page-node-id="m3wAYZQ7MHNgJr1irp6eRQ" class="btn-ghost" id="btnImportNovel"><!--pnid:KsNPlLjG69Cl6arKRGfBHH-->从小说导入</button>
+        <button data-page-node-id="GOF0ZHQs9a3PYwvx0iqznL" class="btn-ghost" id="btnExportScript"><!--pnid:0aCFhaNHXzI5eKCRuqkyc6-->导出剧本</button>
+        <button data-page-node-id="h184Eag7xrZ9WQ3a0x0SUs" class="btn-primary-sm" id="btnAddEp"><!--pnid:F7VDCc7dXpmaUJiSb2klT6-->+ 新增集</button>
+      </div>
+    </div>
+    <div data-page-node-id="ux1pRB61CwlqlnjnpuIXem" class="novel-layout">
+      <aside data-page-node-id="NOjPmUv3MkFCz45fKxZNq0" class="novel-side">
+        <div data-page-node-id="rjeGKvAGT7ilVSGijV1nLU" class="side-head"><span data-page-node-id="W2R4PqKNKJubwc3aF1RQsY"><!--pnid:rgWrRpcsHjzgWU8aAzJkpG-->剧集</span></div>
+        <div data-page-node-id="ZYysdEZi7V9Gr2fJPpkJw9" class="chapter-tree" id="epTree"></div>
+      </aside>
+      <div data-page-node-id="M8hlqfnvGFJeY1vIglo6Mw" class="novel-main">
+        <div data-page-node-id="atppB9ybo1MG6KR7mVoTWr" class="tabs" id="scriptTabs">
+          <button data-page-node-id="mjJPKoIDblp5CYJH2aJyCq" class="tab active" data-stab="outline"><!--pnid:0JYdXhDSPyzBLKDnc3VgFq-->分集大纲</button>
+          <button data-page-node-id="NI3iETS4BZVmmILy76IPgZ" class="tab" data-stab="scenes"><!--pnid:lkJtxERVZgsMHD1rwxTfGS-->场景表</button>
+          <button data-page-node-id="GKe6Aq8sJNJV6FaR8zOkg7" class="tab" data-stab="lines"><!--pnid:BkbbGmucT62pmAqa03FwF1-->台词</button>
+        </div>
+        <textarea data-page-node-id="QTmCNYURDcqEeoaGjD6s66" class="editor" id="scriptEditor" placeholder="分集大纲：本集核心冲突 + 情绪落点&#10;场景表：场景N | 地点 | 时间 | 内外景 | 出场人物 | 内容梗概 | 戏剧功能&#10;台词：角色名：对白"></textarea>
+        <div data-page-node-id="BFF55wUYXXGugwOvq2l4jX" class="editor-bar">
+          <span data-page-node-id="DTp4MnrxHgWpKcpCkegAM6" id="scriptCount"><!--pnid:xgfB60Vx0x9vBkcr9dzTrT-->0 字</span>
+          <div data-page-node-id="kfPJmCugNZegPuVGHhjQFQ" class="spacer"></div>
+          <button data-page-node-id="YgRpBAE1oGZgCas3XwshB0" class="btn-primary-sm" id="btnSaveEp"><!--pnid:hVLR0CpqhSd3YsCU4biujo-->保存</button>
+        </div>
+      </div>
+      <aside data-page-node-id="lcmEyFDZUSsMvz876BkCIs" class="novel-state">
+        <div data-page-node-id="i4MuMGijRQYDkMqkGE62wu" class="side-head"><span data-page-node-id="N97mVNOB6ve8jfRVPBk3jR"><!--pnid:pGjkRr8Ws6MJONqkEUrVS8-->剧本设定</span></div>
+        <div data-page-node-id="3Eci8idKoerZWUJ0NMZMRE" class="state-block">
+          <div data-page-node-id="Xys6di3GsOCml1iqMLGOXU" class="state-label"><!--pnid:AgkTl7QbxVCbot63KbEnPN-->类型</div>
+          <select data-page-node-id="uA3ik1Kysevqvk5Zn5YtvW" class="sel" id="scriptType">
+            <option data-page-node-id="FtN9nMUJwA1QBN0PmylPOR"><!--pnid:JQ7uouIoydBURoObLQGyQ1-->短剧</option><option data-page-node-id="UW0QkRmmJNj6TWvitJxerv"><!--pnid:23ZqAS344gFu7UtshzyQie-->漫剧</option>
+            <option data-page-node-id="L8UzLGhPv4KqGdtsm7cxjY"><!--pnid:umcA2YyxBW7XiBFBZ4h5Js-->剧本杀</option><option data-page-node-id="tfB6Mj2mM8q9dwnChgIxUr"><!--pnid:HPq14ALI2VhLfsb85YnBor-->动态漫</option>
+          </select>
+        </div>
+        <div data-page-node-id="DJ8bCn1NvkgvjSx4eHS1KG" class="state-block">
+          <div data-page-node-id="uRpedVk6sk4AF5l4Hc2N7Y" class="state-label"><!--pnid:8pp6F0lnDIhMHcf5C2uHp0-->单集时长（秒）</div>
+          <input data-page-node-id="IfZTqO8DDLiJTF0uSAkk0R" class="sel" id="epDur" value="60">
+        </div>
+        <div data-page-node-id="rwGU9NwlbEWPtQd2hLJeaR" class="state-block">
+          <div data-page-node-id="RJWpZ6PHbZVBww23J9R6DV" class="state-label"><!--pnid:doDUTJqM76stlLVpa1LBvx-->场景统计</div>
+          <div data-page-node-id="g5pBnT9Z82X843gYKYwWwi" class="state-box" id="sceneStat"><!--pnid:zZOlVLQjk5kieoDJpyAToQ-->暂无场景</div>
+        </div>
+        <div data-page-node-id="r28vo0AAYsnyCT1gMzni3F" class="state-block">
+          <div data-page-node-id="BZAJVyaMw6y3Yl5J9NRUnq" class="state-label"><!--pnid:s82q8D2u3cNBJm1wgrXnXx-->节奏检查</div>
+          <div data-page-node-id="w9N3M5ZJPJABu5qz9J3yua" class="state-box" id="paceCheck"><!--pnid:8dvMNXGXggepcG6c3TOl2e-->—</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!--pnid:6VWfG8yDFz0nxqCpnasVWR--><!-- ---------- 漫剧 ---------- -->
+  <section data-page-node-id="Nr1nL4UkidXuLNlCENo3vl" class="page" id="page-comic">
+    <div data-page-node-id="3rWJmFiRJ5pEzoYUbHywiV" class="page-head">
+      <div data-page-node-id="UT2oQAsJxFmheZKAR94aoT">
+        <h1 data-page-node-id="JIjxcQXbMoxXknSdV3906o"><!--pnid:nkh07p36OcflNRHCtZlHo1-->漫剧分镜</h1>
+        <p data-page-node-id="2OL81j9kPDdMyplTyrhIMz" class="sub"><!--pnid:Wv4TfzJyGrALPEPtEmbHeu-->正文 → 分镜脚本 → 成片参数，角色一致性贯穿全流程</p>
+      </div>
+      <div data-page-node-id="iNo5b7NvLoltYM4pSWqA2D" style="display:flex; gap:8px; flex-shrink:0">
+        <button data-page-node-id="FW0sJ1OG0vt7EcrYlcjCtV" class="btn-ghost" id="btnExportStory"><!--pnid:zl0U5fPKsBtGRGkLas96XM-->导出分镜表</button>
+        <button data-page-node-id="chD4GvBs3QpTk622MFUaqx" class="btn-primary-sm" id="btnAddShot"><!--pnid:79Pj7oJjYJ7myLvDyLHWK5-->+ 新增分镜</button>
+      </div>
+    </div>
+    <div data-page-node-id="q7WD1DqDYCKykJkCqwl0pS" class="novel-layout">
+      <aside data-page-node-id="eXv57Scteoli0pXz1J4vbB" class="novel-side">
+        <div data-page-node-id="4Eg4pYcguod1yK6JnF2woS" class="side-head"><span data-page-node-id="5qVUD7nyZgFXsQEUFKNJ5J"><!--pnid:BVgmJ3ILuWLi0Gi0knFDIl-->分镜</span></div>
+        <div data-page-node-id="NzifKIXkpku31XcimvpRJU" class="chapter-tree" id="shotTree"></div>
+      </aside>
+      <div data-page-node-id="ZNttiHfTL4bz24Ul58mimk" class="novel-main">
+        <div data-page-node-id="RgdbVVuqFyoYITEJFEBhO7" class="shot-form">
+          <div data-page-node-id="LF5VDEQcqLQ2NUsCGmYxvD" class="sf-row">
+            <div data-page-node-id="jAEMoYlxfJIESkakbe353Y" class="sf-f"><label data-page-node-id="hQFZmVSslIkDukfMCCgUZM"><!--pnid:PtMhDFwWP3IuPmadpJWwPe-->景别</label>
+              <select data-page-node-id="liGX81wnBSYsPsbbo11bjx" class="sel" id="shotSize">
+                <option data-page-node-id="iYMmK1zCqCT5rxSypTM8pC"><!--pnid:noTXw4AyXCD659qon3y0C8-->特写</option><option data-page-node-id="uIBHk4Y8AKNXDcSlz3ndiq"><!--pnid:ANq5kyP7pReScGEemiCrbw-->近景</option><option data-page-node-id="08JgZMm36tlzlu4PwoUZlO"><!--pnid:uarkerKPkrLsCyhcKiBF4F-->中景</option>
+                <option data-page-node-id="GsAOtkvBIrybCMTqfMqeSI"><!--pnid:uIePnJH2X0pZ2Oxryhydfi-->全景</option><option data-page-node-id="njF5r28mb4UqAVRnzBA9Xt"><!--pnid:nFzGPOvibttS1lQLh7XkIZ-->远景</option>
+              </select></div>
+            <div data-page-node-id="tElATQdMLbX269R6BU5wL5" class="sf-f"><label data-page-node-id="zTpwzdIW2i7TbHStygiKTx"><!--pnid:NbWpo6L50VZdUi9dNzneGG-->运镜</label>
+              <select data-page-node-id="xNzrGvlfnJG3nQMq5fMU82" class="sel" id="shotMove">
+                <option data-page-node-id="niZETOR4GUvwQHqpsW7DVt"><!--pnid:RFIvqLsDZXcAUV0fl40yQJ-->固定</option><option data-page-node-id="vfVFa9OPaHG253EVXgIeOK"><!--pnid:2w8utKalsa6ZviYjufEjNz-->推</option><option data-page-node-id="HhBfN4B9uXLxkKnwl8R8pp"><!--pnid:cE6Z73FviVVrtq8YuSc3vM-->拉</option>
+                <option data-page-node-id="L5lgw8ntHkcrhF5DwPxn5f"><!--pnid:ioQXKbEepi377gVBM7nBIC-->摇</option><option data-page-node-id="YBi27f3kiNKa9OtiBCl2i7"><!--pnid:sR3oOLleeJTW95WDOlrk37-->移</option><option data-page-node-id="MqUmM4G3YU4bIBIGjnktE3"><!--pnid:dgyccpEPBQgegNZs7UXZa1-->跟</option><option data-page-node-id="EMx4YMqxPUPMfCzQhJ7yGT"><!--pnid:80jz9dAYuIRVHHjphqlqCt-->俯拍</option>
+              </select></div>
+            <div data-page-node-id="o10pEM1F0E6Di86ev52iaR" class="sf-f"><label data-page-node-id="P0EhiOhVSR4pcp0pJebUzH"><!--pnid:anwb3a1gjQFMMDl3IyOAaX-->时长（秒）</label>
+              <input data-page-node-id="3ACFxHSX4IpH1z5tlMH8HT" class="sel" id="shotDur" value="3"></div>
+          </div>
+          <label data-page-node-id="1gw2xdWe1gxbLnBXL3cuXH" class="sf-l"><!--pnid:X9flFJQOyN7fSnLXjd4WNK-->画面描述</label>
+          <textarea data-page-node-id="m2BepiyCHztgBbkNtdKJNV" class="editor" id="shotDesc" placeholder="谁在哪、做什么、什么表情、什么光线…" style="min-height:88px; flex:none"></textarea>
+          <label data-page-node-id="ZeQYkZZfHYKBRNzEBVoG1V" class="sf-l"><!--pnid:kA8aZuD3CyANvtYZdzYA3T-->台词 / 旁白</label>
+          <textarea data-page-node-id="N9MkLE8eKdi5DTkIS6Y8bv" class="editor" id="shotLine" placeholder="角色名：对白" style="min-height:64px; flex:none"></textarea>
+          <div data-page-node-id="JZK5WwqmPPa2WTwZ3er3cW" class="editor-bar">
+            <div data-page-node-id="l3k5PmZWmeNGqddiqOd4QT" class="spacer"></div>
+            <button data-page-node-id="kJPpgkXp09q61ylfmazb4L" class="btn-ghost" id="btnDelShot"><!--pnid:pwAiu6WSVozQTsBmvsFoGy-->删除</button>
+            <button data-page-node-id="QBTO50F6EhCMq284AvDo2I" class="btn-primary-sm" id="btnSaveShot"><!--pnid:IDovgtJpA9lnXCn4x7LNUb-->保存分镜</button>
+          </div>
+        </div>
+      </div>
+      <aside data-page-node-id="sktSnhycStwgG0WEI1OzBm" class="novel-state">
+        <div data-page-node-id="Rt9wJIzMEYuLyO76YeTgxp" class="side-head"><span data-page-node-id="op1cg9NdWgCfZoZNTfjBOo"><!--pnid:CqI3wy8MtZcvVS1A6MZlZC-->成片参数</span></div>
+        <div data-page-node-id="WdqZhZnFFBk6p8QKD63q6d" class="state-block">
+          <div data-page-node-id="Mpg4jQAlxAEiyfQs6oEuUA" class="state-label"><!--pnid:9KhDTaE9ZTXtDmJX8uVinW-->画幅</div>
+          <select data-page-node-id="bvIi9pFi8KMw4oIPRlHY5a" class="sel" id="comicRatio">
+            <option data-page-node-id="QI7GnR7M0UV8LSdF9VPbZ2" value="9:16"><!--pnid:Hk7RDro3NQagLYjjcHQgaL-->9:16 抖音/快手</option>
+            <option data-page-node-id="GKL79b2UFWv55Ymh5lz1Ch" value="3:4"><!--pnid:elwFYLCHJF1gifwGYPUcFg-->3:4 小红书</option>
+            <option data-page-node-id="rGVT3BHLvZTV9v0tygMqYM" value="16:9"><!--pnid:tv00Qiy3C49ALsPzYXjjfO-->16:9 公众号/B站</option>
+          </select>
+        </div>
+        <div data-page-node-id="ff1xqEKiy7cYbsUNuuw9sT" class="state-block">
+          <div data-page-node-id="vVVYlWYANaMCbv43CXSuXJ" class="state-label"><!--pnid:k6MpefKxuF5jpUxY09xkAJ-->视觉风格</div>
+          <select data-page-node-id="kINsq4rEDJsAMAujMDBwQq" class="sel" id="comicStyle">
+            <option data-page-node-id="i6H9Q6QECK1JqNWVJFX4OB"><!--pnid:knpSGtj9lg3qQ4tnt8Yvr8-->真人写实</option><option data-page-node-id="yaPfTvYhjy9D2JdnObvkCR"><!--pnid:Jd7sBTmB6hlK35awjoeMYm-->国风仙侠</option><option data-page-node-id="zgDpFIbR4o6cUurIoB7Qsg"><!--pnid:Lx54ummtnD85cNhznSJy3v-->日系动漫</option>
+            <option data-page-node-id="UaIZRLy6bX4ICSByr2dmHR"><!--pnid:uGHoakNbUN08LTfh4F9e9Z-->美漫厚涂</option><option data-page-node-id="pYXu24Hxp1pUZj684AgXH9"><!--pnid:zRCNpx5VVsxalhtSUhyS9b-->3D卡通</option><option data-page-node-id="1r34LwL50LxLEFOVrErgH7"><!--pnid:DUD4dMrvdC8LU2T6fR3fgS-->水墨</option>
+          </select>
+        </div>
+        <div data-page-node-id="qFWgaUnWr7AwM5aMV8cpDo" class="state-block">
+          <div data-page-node-id="xevpwLzUz3ECeQTDrih8Mi" class="state-label"><!--pnid:gXcfnhupMWbepsMBbZ63b7-->角色一致性（锁脸）</div>
+          <div data-page-node-id="oJidZ9LtjNy9w0mh1fa1xs" class="state-box" id="charLockBox"><!--pnid:F5aLOxgVuR03RhHcqGFwmT-->未配置</div>
+        </div>
+        <div data-page-node-id="uLm3SznqbeCCSOXe3LtZuD" class="state-block">
+          <div data-page-node-id="wT52DukYZVPD9cWcTwTxEQ" class="state-label"><!--pnid:IfSCsukGukoAQLcAveyhYv-->推荐出片工具</div>
+          <div data-page-node-id="Bn1QF0o54AKroktbCN1UDc" class="state-box" style="line-height:1.9"><!--pnid:1NJTv2CYbYfeiCni48y3RP-->
+            · 有戏AI（可导出剪映工程）<br data-page-node-id="CQPJfAwS87tXRTyhUB8FrR"><!--pnid:bCA0aEUqMj0wZyjQjPVGGU-->
+            · 白日梦AI（29元/月，推文场景）<br data-page-node-id="2YQEAjMOIFswC9dD3a76S4"><!--pnid:rKgqXkt0spLdJUyMGca5KG-->
+            · 纳米漫剧（360，公测免费）<br data-page-node-id="xufcUP6lOhTZ03hXXeTAaT"><!--pnid:NwO1TDGVTM6NvIGx0P7mri-->
+            · 橙星梦工厂（锁脸seed）
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!--pnid:5fY6G6dPwuneJVJhWospcK--><!-- ---------- 设定宇宙 ---------- -->
+  <section data-page-node-id="ej8GBWMtnJ3fNJMEUnSU3F" class="page" id="page-lore">
+    <div data-page-node-id="kZ2DqqWeO4whmzElh7mxMt" class="page-head">
+      <div data-page-node-id="xNINcIN3vUNGmyUfD13QyO">
+        <h1 data-page-node-id="QYGqoKFSBQVtUyMPyJ6f7k"><!--pnid:fBiJ7fCrM0JUVupBQLLKCt-->设定宇宙</h1>
+        <p data-page-node-id="Oq8iVjw4UbXwixW0JG6FDm" class="sub"><!--pnid:Srsew0EmlzvdBFPYGUbMit-->世界观 · 金手指 · 地图 · 势力 · 时间线 —— 档案化管理，写长篇不再人设漂移</p>
+      </div>
+      <button data-page-node-id="RftwXhVpKWUzylWqE3aJVg" class="btn-primary-sm" id="btnAddLore"><!--pnid:09PSZp8Y1wj72bYe6EARB1-->+ 新增条目</button>
+    </div>
+    <div data-page-node-id="ifPRrLmguOt6IgMADJAfNw" class="tabs" id="loreTabs">
+      <button data-page-node-id="VWaqQ0JtVmTrJfZXTtXZoO" class="tab active" data-lore="world"><!--pnid:hV7Ct9wxKgkYq1WJbqssd2-->世界观</button>
+      <button data-page-node-id="Zxriyz2EgPVZz61N6u2z3f" class="tab" data-lore="power"><!--pnid:Iv7gerCXIZnhg4aacChLq2-->金手指</button>
+      <button data-page-node-id="2XoupN7gw0hQJtu1SYUKgH" class="tab" data-lore="map"><!--pnid:WliEdhJdJIoStRkowFnDe2-->地图</button>
+      <button data-page-node-id="YygYxhmB1KObImUH25Vqcq" class="tab" data-lore="faction"><!--pnid:VcKflvTZy3GMRHx7QNXsNU-->势力</button>
+      <button data-page-node-id="wp28ihcuFPj8uRw2XJMy0L" class="tab" data-lore="timeline"><!--pnid:JXIuQkAp9EHEYxRTj6K3Gk-->时间线</button>
+    </div>
+    <div data-page-node-id="FHG2xiKHY3vBS2ZKokPLo4" class="lore-grid" id="loreGrid"></div>
+  </section>
+
+  <!--pnid:p7QgaYrhJBZEfjQO79zdr5--><!-- ---------- AI 封面 ---------- -->
+  <section data-page-node-id="g2yzjAoJ6Lk3CsILkffODj" class="page" id="page-cover">
+    <div data-page-node-id="9b0rIJVhlGHoUp6PSAMHTy" class="page-head">
+      <div data-page-node-id="L2BMyPb0ASuff2Uje149If">
+        <h1 data-page-node-id="EGzwp4XbFJcRjLT6UVok0p"><!--pnid:6Qhx6oFhDYSdITQq4ETkv5-->配图 · 封面</h1>
+        <p data-page-node-id="s7EQoflshs5Rg7U7uGHIXE" class="sub"><!--pnid:834aAUHop5dfaays3QmDKo-->配置风格 → 生成 Prompt，可复制到出图工具，也可直接调用 Agnes 出图</p>
+      </div>
+    </div>
+    <div data-page-node-id="a95HYsr0lclon0EIz55Ytp" class="dissect-layout">
+      <div data-page-node-id="hV33Kxu8UxKnZ2EBiAdiBj" class="dissect-pane">
+        <div data-page-node-id="Q7pmqD5o4yRmSCkZd9jJFE" class="pane-head"><!--pnid:fQLfDiWRXOA51c8alnwAI0-->风格配置</div>
+        <div data-page-node-id="tEZEUKht2CY79zWG4secDk" class="cover-form">
+          <div data-page-node-id="G2lKaNTNJLE7VYkuQ8s4y0" class="sf-row">
+            <div data-page-node-id="0mF5MwVsRgBUJbOBzDWZN3" class="sf-f"><label data-page-node-id="RSUNqhToyDMem35AxchUWL"><!--pnid:hucLJbK8IRpJQdWzkc7yM9-->题材</label>
+              <select data-page-node-id="JHYjdWz7wf9q9E2SNoDkKG" class="sel" id="cvGenre">
+                <option data-page-node-id="thed2PnoqkiAGqnvqPhAwI"><!--pnid:LtysyeRLXdiXPfIsvyXZr0-->都市</option><option data-page-node-id="1PHdqcsm8CqAxvx5kJH5NQ"><!--pnid:mPDv2l9yxcMwOmX9eHqQF7-->玄幻</option><option data-page-node-id="lpnrjZcObvMJAZm8B3DAnc"><!--pnid:NbnhG8eWMZaEtcL4ePZJNZ-->古风权谋</option>
+                <option data-page-node-id="KBQgGHGvUeUlxNdwyQQKLR"><!--pnid:Kb3MF0wggyST9cxLR4Efy3-->悬疑</option><option data-page-node-id="1Vdg0fISIE0CYUxcu410LR"><!--pnid:9i6iiK8wd89uUp6dF2HyUf-->言情</option><option data-page-node-id="3xI1bpBbP49rK4SlZQdxoH"><!--pnid:BSa1UWZgPInMnzrzS0R3If-->科幻</option><option data-page-node-id="EyUyARC3HmIqcjvNYMBHFa"><!--pnid:48OOADg4PmbsrOHaCUYdh8-->历史</option>
+              </select></div>
+            <div data-page-node-id="eV7im6kp5Rtngzt4NvutFO" class="sf-f"><label data-page-node-id="8OeF7u4cOqFkxo1IDhZNPh"><!--pnid:XIFo1D5kaJxxaGQ4tqDv6C-->画风</label>
+              <select data-page-node-id="S7JhErDPGK1zsKOIZXyqfT" class="sel" id="cvStyle">
+                <option data-page-node-id="yqrDU4CKbtzrmwIE2exITK"><!--pnid:xsOrLpAh6ducvBAAYl4rxr-->国风工笔</option><option data-page-node-id="Hh9Z4J1eQiAVH1tO2NJhH1"><!--pnid:tNb2WiMs6jaPz26juXI1Lw-->厚涂插画</option><option data-page-node-id="bL6Ee6BGbv75gSKf3fG4k3"><!--pnid:LTuV4BuZ3IqSQrBHquiSjP-->日系动漫</option>
+                <option data-page-node-id="97CRTD8q5vD9U6MWGLUmNt"><!--pnid:zWshU9Exxztc29dZUtrPh2-->写实摄影</option><option data-page-node-id="jSgJT1EJGJw6fzUJHQlHSM"><!--pnid:crVW4FQpYeZeAAQlM3LXcK-->3D渲染</option><option data-page-node-id="sCX8fykyv8aDoVagreTGco"><!--pnid:MKuiaZ9UNHDnxakhJoE4dG-->水墨留白</option>
+              </select></div>
+          </div>
+          <div data-page-node-id="GcYNhWECe5s3VYIsAA4ng1" class="sf-row">
+            <div data-page-node-id="PF2WKZmzhpCakJrHyw9crH" class="sf-f"><label data-page-node-id="1VfkCdactiSOgiEB8g2F4Y"><!--pnid:gtwL0fjSsAiuqBqDZP4gqg-->构图</label>
+              <select data-page-node-id="HgBXoJy71sBl2Zlm230iRt" class="sel" id="cvComp">
+                <option data-page-node-id="93fUIXNp1k9JyZ6Ro7uVDU"><!--pnid:lShgEJAWbHOzahkzelTVrS-->中心构图</option><option data-page-node-id="3jLUvPQThB5xgdkh25Nnd7"><!--pnid:qIDZG9xmWVAY7BWUaTNZjb-->三分法</option><option data-page-node-id="lwoVivTodo977zkZnr0j17"><!--pnid:LnS1tZcNKHgxrrmvKnHgSS-->对角线</option>
+                <option data-page-node-id="aulzlkVlVh2RoonzN5nqNc"><!--pnid:8JKbg7AdtsbDOE2FKgQ5YY-->框架构图</option><option data-page-node-id="KSzqtiQpjCGuJ8Regr58SU"><!--pnid:YFPQUfnRmdvJg05fOjHKQn-->低角度仰视</option>
+              </select></div>
+            <div data-page-node-id="hGdMVZ01YmwHjyLOVYGEpa" class="sf-f"><label data-page-node-id="pZiyy2eZQZSsigjdnGTjiH"><!--pnid:1am042mCAOzTjXiXxcstuT-->色调</label>
+              <select data-page-node-id="rcr0ArIERV1jvLlbAYK91G" class="sel" id="cvTone">
+                <option data-page-node-id="v3fziWknxOm8TcVIcUgzxS"><!--pnid:FpXcoeAf6UzEILy2vAdEyS-->暖橙</option><option data-page-node-id="ZRvUopxOW7EnuWvxeGRJH6"><!--pnid:pYPWOwzBkWm4itH7h2uyS4-->冷蓝</option><option data-page-node-id="i3sDWGZMUAWXCUnwrDwZ9q"><!--pnid:1usXWvE1pGXbY8emsXllcb-->青灰</option>
+                <option data-page-node-id="MkmSGlnDKd1b2orVsYiRZZ"><!--pnid:RvtwJh7PVGDrXUpn0fRYAo-->高饱和</option><option data-page-node-id="gvdh8nkVsBn0ynsySJVOt4"><!--pnid:UsMqo3aGxK5cVauKboB7S5-->低饱和高级灰</option><option data-page-node-id="Mavyh0rYTXZNSyBQBtDNic"><!--pnid:VCRTr3EDPdhdacHpJtd4oJ-->黑白</option>
+              </select></div>
+          </div>
+          <div data-page-node-id="ljEjLsFX8PXdZqLR3uPQde" class="sf-row">
+            <div data-page-node-id="MdLEoF9pE5ugAKUO4hQQbn" class="sf-f"><label data-page-node-id="B2UOLKU1IEg4gOF1RtJ4WS"><!--pnid:fAlx6jvscpgt5tu35BoliQ-->光线</label>
+              <select data-page-node-id="i5N8hJqq6As3JdIORRuijz" class="sel" id="cvLight">
+                <option data-page-node-id="ZvMm0IJcJVltgid4J3Cnwt"><!--pnid:YHvDjuehevTfWhu85Kh29Q-->逆光</option><option data-page-node-id="oAgLWXXEKkrlvl2slKl3SV"><!--pnid:B39Ml2vTNTtu0UQvrTVqwB-->侧光</option><option data-page-node-id="Fu3x5PVxg2Odzrite3DsLS"><!--pnid:wi0X42DYeHo7twm73cuzRg-->顶光</option>
+                <option data-page-node-id="JckJoTigLzxbDghPEgNJgF"><!--pnid:WmXPoaOk22H0MnvHomvTII-->柔光</option><option data-page-node-id="o0LT9gg3AILu4Bu1GN7Z5T"><!--pnid:DnBgPb10QlmxyauyX54m6x-->霓虹光</option><option data-page-node-id="JbAEOhKQRZepPCsrhlOsmE"><!--pnid:jMD6BZ17LkNW5qBIUBj9aH-->烛光</option>
+              </select></div>
+            <div data-page-node-id="FZqc89scCgQnalnatkmygF" class="sf-f"><label data-page-node-id="h4pfAX53cEOlJpmceFgme9"><!--pnid:mWHiGOld3stiY8DzcQD4aY-->尺寸</label>
+              <select data-page-node-id="6flVrrbyLfqAJdv8ZZQKoi" class="sel" id="cvSize">
+                <option data-page-node-id="Ele4HWUpuUKR2eMntZBUo5" value="3:4"><!--pnid:GAPbqxVMkkmpzGJVYMEEug-->3:4 小说封面</option>
+                <option data-page-node-id="t1vzXwlhmHhuiSNgtG9NE5" value="9:16"><!--pnid:wt0gwNLXgEU43gdGwtwZuX-->9:16 竖版</option>
+                <option data-page-node-id="fHnDJQ808ZVwoR0R5Fy9rP" value="16:9"><!--pnid:xOFz4NbGh9BJDJLoSA5snG-->16:9 横版</option>
+                <option data-page-node-id="mCDvao2jyh9gIznIDoQVMm" value="1:1"><!--pnid:O1X9OId7b8fRYgVvrrpCnE-->1:1 方图</option>
+              </select></div>
+          </div>
+          <label data-page-node-id="i1MVMmREPcyIJm1PJ2Q2AX" class="sf-l"><!--pnid:QGgOvFejaeuQECL5D2fNmm-->主体元素</label>
+          <textarea data-page-node-id="avJvixewB2WYHIMYywuNWL" class="editor" id="cvSubject" placeholder="主角形象：25岁男性，黑色风衣，短发，眼神锐利，站在天台边缘…" style="min-height:64px; flex:none"></textarea>
+          <label data-page-node-id="jJjZszYPxR7y5At3rx9TYO" class="sf-l"><!--pnid:DqLnIPhjrY9LxZqT7DlCcT-->氛围 / 附加要求</label>
+          <textarea data-page-node-id="JpFFjfcFMIpipxlc1IGnTw" class="editor" id="cvMood" placeholder="雨夜，霓虹倒影，孤独感，电影质感，8k，超清细节" style="min-height:56px; flex:none"></textarea>
+          <div data-page-node-id="BHwjmJ2XdTwuSnmjzUMLRB" class="editor-bar">
+            <div data-page-node-id="vqfg2Cqvz6BRgGOGkwI2cx" class="spacer"></div>
+            <button data-page-node-id="HBfbGFbPI3rVXeYJOSEc3M" class="btn-primary-sm" id="btnGenCover"><!--pnid:VAkUsJqFJc0xKbkGQ8bWja-->生成 Prompt</button>
+          </div>
+        </div>
+      </div>
+      <div data-page-node-id="a4LxXPx1fHlQDzEy5T06HI" class="dissect-pane">
+        <div data-page-node-id="cFhdQvkzlNVuARzWZOz22A" class="pane-head"><!--pnid:IBybMCXpQIfovYxchn6OGi-->输出</div>
+        <div data-page-node-id="8GCb6N3UnQpITiMDsBHyIt" class="result-box">
+          <h4 data-page-node-id="XuLxkB0Bk0Ss2rQnwzVHak"><!--pnid:JzlXfogfi0rgaghe4kAWO4-->中文 Prompt</h4>
+          <div data-page-node-id="lKpyqW5b4F7fPEsOqHmt9f" id="cvCn" style="margin-bottom:14px"><!--pnid:eQE5eHoaCxZ2PZ0kejR579-->点击左侧「生成 Prompt」…</div>
+          <h4 data-page-node-id="U3KzchCoNAdZSZh111V2kI"><!--pnid:YDgqlPMv3zLD2UERH1nPZx-->英文 Prompt（出图更准）</h4>
+          <div data-page-node-id="JtVQf7LexO13RevSI77WkC" id="cvEn"><!--pnid:NDypgUtoBrPlv5MRiphEA2-->—</div>
+        </div>
+        <div data-page-node-id="66Y8IUbFgdvSKrmlwRYQfa" class="editor-bar" style="margin-top:9px">
+          <div data-page-node-id="aBk4DJgRFxlhUBsvxz6BNs" class="spacer"></div>
+          <button data-page-node-id="aHTDUijRsMXCTm3u51RQY4" class="btn-ghost" id="btnCopyCoverCn"><!--pnid:pbGbTUdxUcjbaqD49fczAs-->复制中文</button>
+          <button data-page-node-id="ic59TLusJ9EpxlLBPnLcTa" class="btn-primary-sm" id="btnCopyCoverEn"><!--pnid:mqlF0ridBEMeidjH8YaZrp-->复制英文</button>
+        </div>
+        <div data-page-node-id="8Ajucxw40aS25NnI9FR3QO" class="tool-hint">
+          <b data-page-node-id="tygS4jb027fXFgkigRYpkD"><!--pnid:DmmQbjfJ8pL7OTuwicasSb-->出图工具</b><!--pnid:EiPjBT8MdExvh7nZBxn4hc-->：即梦 / 有戏AI（约0.2元/张）/ 白日梦AI（内置30+风格）/ 通义万相<br data-page-node-id="NO8uwli7uf8Oh3ic58sug3">
+          <b data-page-node-id="kpqsajrJsMGi6Ujz1ptGW7"><!--pnid:M7GIXGpRe49lVarRKmUQDr-->提示</b><!--pnid:9BM0HtZMRzGACzZp0SwmOp-->：封面决定点击率。番茄系封面偏好「高对比暖色 + 人物特写 + 大字标题」，
+          小红书偏好「低饱和 + 留白 + 氛围感」。
+        </div>
+
+        <div data-page-node-id="QvWvaBPLTZkb93VfzTRnsH" class="pane-head" style="margin-top:18px"><!--pnid:coUffZSGblHsZstdS3qRsf-->AI 直接出图（Agnes）</div>
+        <div data-page-node-id="04N2Hr9UTsv0TvtBD7OfSg" class="cover-form">
+          <div data-page-node-id="Y46pX2cVf0wpBtNzHbH8Ki" class="sf-row">
+            <div data-page-node-id="rROjoVqpclv8Yws1KTEZZ5" class="sf-f"><label data-page-node-id="5zb5pIC2eJzxdmaw2M7Rex"><!--pnid:ixKlXEztGGQGJUD4OqWFWs-->用途 / 尺寸</label>
+              <select data-page-node-id="SgRIce45k1iButBsgxyRc9" class="sel" id="agSize">
+                <option data-page-node-id="6Uzkolm5thovh62xmct0es" value="576x1024"><!--pnid:2IywvlwTsxg8OUoGeOKh17-->抖音竖版 9:16（576×1024）</option>
+                <option data-page-node-id="eSs8nT9RsNbI6Rs6T5vOZp" value="768x1024"><!--pnid:SIaY2ryMGMEtsOhTUcScpx-->小红书 3:4（768×1024）</option>
+                <option data-page-node-id="Ory06ysgZHKOF49vDBv3uT" value="1280x720"><!--pnid:WyIWdHRRu9i1tZunP2jJ33-->公众号 16:9（1280×720）</option>
+                <option data-page-node-id="uDQuLXuXMUArQ6S0grRclu" value="1024x1024"><!--pnid:kr0cNKvNwAVwbe2gK9yfhA-->方形 1:1（1024×1024）</option>
+              </select></div>
+            <div data-page-node-id="0s7XWJB1IHDWRLmf1cL2c1" class="sf-f"><label data-page-node-id="88GlpH35XGS3T3GjH3hNPH"><!--pnid:tCAvBgYPUhxPc6HNraDe8g-->模型</label>
+              <select data-page-node-id="NUa1obKYxCPq7WqLoimIOF" class="sel" id="agModel">
+                <option data-page-node-id="Z8d1chHW7nq34XYwKKzayb" value="agnes-image-2.1-flash"><!--pnid:goY7o0ERkEKAOWBhd8Tt68-->2.1-flash（高密度）</option>
+                <option data-page-node-id="Yw89hjzJ4PLANcpd6mqSl1" value="agnes-image-2.0-flash"><!--pnid:bGetld3gVIBd1wQwo1Feoe-->2.0-flash</option>
+              </select></div>
+          </div>
+          <label data-page-node-id="CVsFnWzK0IjgYNX2sx6Zzh" class="sf-l"><!--pnid:zcxdfvWXW7rr1eUDRd18Xe-->画面描述</label>
+          <textarea data-page-node-id="qubsrYhITzkAtB409hCFJb" class="editor" id="agPrompt" placeholder="留空则自动采用上方生成的英文 Prompt；也可自行描述，如：雨夜天台，黑风衣男子背影，霓虹倒影" style="min-height:56px; flex:none"></textarea>
+          <div data-page-node-id="VuZEUrXWngDaB8IRxLGwYB" class="ag-key-row" id="agKeyRow" style="display:none">
+            <input data-page-node-id="gl9fAg9hKx7c97pLTAduae" class="sel" id="agKeyInput" placeholder="粘贴 Agnes API Key（sk- 开头）" type="password">
+            <button data-page-node-id="IahjvOXZwMywWxwEZYx1yh" class="btn-primary-sm" id="btnAgKeySave"><!--pnid:rDmkgHT5bRtF33IVcrZWVh-->保存</button>
+          </div>
+          <div data-page-node-id="HjZ2YgsB8R1PymuuILO2vU" class="editor-bar">
+            <span data-page-node-id="ccv0MaoFTbCbZ2QSvzoJWW" class="ag-mode" id="agMode"><!--pnid:XD2uYRufrearcPBfnWBqRN-->检测中…</span>
+            <div data-page-node-id="xSHXv4DvE6OIhkqVTngldu" class="spacer"></div>
+            <button data-page-node-id="NGKjSk1X7MtKneLgeyX61G" class="btn-ghost" id="btnAgKey"><!--pnid:3mJNf4dAKJfJILMeLR5b9e-->设置 Key</button>
+            <button data-page-node-id="LYuQpC5uGEwRS91vMB6MLb" class="btn-submit" id="btnAgSubmit"><!--pnid:QBfmfmehfCh8LLmgKiHoyN-->提交提示词</button>
+            <button data-page-node-id="jkFl0xIwjWobH9jZ5RMSeh" class="btn-primary-sm" id="btnAgGen"><!--pnid:CW4g8lJdOTp8ty7WGHqEDD-->生成图片</button>
+          </div>
+          <div data-page-node-id="MIG81KoE1CEdx4F1bnB39D" id="agSubmitStat"></div>
+          <div data-page-node-id="3yviWfR4DsEi3vMZUyZTBK" class="ag-out" id="agOut"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--pnid:7YwzDElpme2hepkDORpmjQ--><!-- ---------- 成片剪辑 · OpenReel ---------->
+  <section data-page-node-id="yf8huXRWvJq71ELUY5q1Cs" class="page" id="page-cut">
+    <div data-page-node-id="iBEvA0hBk7URpEhymUs0ww" class="page-head">
+      <div data-page-node-id="Yc1p4zFqmYAXYi7HVH1Wsm">
+        <h1 data-page-node-id="mPMSCqFht8LaipqhzFWQpD"><!--pnid:V3mZmSwHnuxUjsGvXnOauI-->成片剪辑 · OpenReel</h1>
+        <p data-page-node-id="rmQd8RBloVIE32YpZyEYZF" class="sub"><!--pnid:HNR5bySJztLhPLrFyITytK-->开源 AI 剪辑器（模型无关、媒体本地、永久免费）· 复用工作台已接的 Agnes AI 当剪辑模型，补齐流水线「文案→成片」环节</p>
+      </div>
+    </div>
+
+    <div data-page-node-id="ejQX62PrYjicba0ds0TelZ" class="cut-cards">
+      <div data-page-node-id="3uuUyVjvuuk9JXoriQTxX5" class="cut-card">
+        <div data-page-node-id="0WY2G5V5PXFFKbAl8KEZLr" class="pane-head"><!--pnid:yZWqPDFcfbxe8Tma0UwwXa-->① 启动 OpenReel</div>
+        <div data-page-node-id="WnNzY0ajGdn4arIuIREMyt" class="cut-launch">
+          <a data-page-node-id="b1QHTeYZ2eJPz4CQvqVaMT" class="btn-primary-sm" href="https://app.openreel.video" rel="noopener" target="_blank"><!--pnid:fKPBwT0fLWSmTuWSd2wgfd-->网页版打开</a>
+          <a data-page-node-id="Vxce6LkI3e2bK5Oc4hUkZT" class="btn-ghost" href="https://github.com/Augani/openreel-video" rel="noopener" target="_blank"><!--pnid:s9mkfyXKHhXQVQGxunmvpJ-->桌面端 / 源码</a>
+          <a data-page-node-id="uOAfzccuBq1E4yXuSIVFDq" class="btn-ghost" href="https://apps.apple.com/app/openreel-video/id6770714857" rel="noopener" target="_blank"><!--pnid:l6mzDA7YQl7F08CqNCogf5-->iOS App</a>
+          <a data-page-node-id="lhGzNgVHD8fUdE47WPpt1x" class="btn-ghost" href="https://play.google.com/store/apps/details?id=com.pythonxi.openreelvideo" rel="noopener" target="_blank"><!--pnid:YVnTgkvkw5pSPfFEqubS0P-->Android App</a>
+        </div>
+        <div data-page-node-id="bo0emQGk0lmeb0JDrKrJSJ" class="tool-hint"><!--pnid:zDh5ttPELwo2aGWAFXlGO0-->媒体本地不上云 · MIT 协议永久免费 · 支持 9:16 / 3:4 / 16:9 与 4K 导出，直接对齐你抖音 / 小红书 / 公众号尺寸规范。</div>
+      </div>
+
+      <div data-page-node-id="2tlZzZ26D5SpN4phjux9pi" class="cut-card">
+        <div data-page-node-id="yQrAiQyUBqwJurTqeDbbPh" class="pane-head"><!--pnid:X8DuuGxSDTbh2EMbSXyfDb-->② 复用 Agnes 当剪辑模型</div>
+        <div data-page-node-id="CFlINL6kHXQhYL8NVeRmxS" class="tool-hint"><!--pnid:zXInsUFtwFQQknhwZlnqLU-->OpenReel「Bring Any Model」→ 选 OpenAI 兼容端点，填入下面两项，剪辑器即可用你的 Agnes 模型（手机/电脑通用）。</div>
+        <label data-page-node-id="CCtEUQtUKcs8hnITgnBOUD" class="sf-l"><!--pnid:0TEdyWTF9jTb1deOaiC9P0-->API Base（复制到 OpenReel）</label>
+        <div data-page-node-id="DA0ZR0SwdEKqw4TrHNGEwS" class="cut-copy"><code data-page-node-id="hoHSQXuJwtQiOBuEy8ASAE" id="cutAgnesBase"><!--pnid:0Ys92jupLIhqGNsjvOscmQ-->https://apihub.agnes-ai.com/v1</code><button data-page-node-id="xPB8p0HmzSnEwKJKeaot3H" class="btn-ghost" onclick="copy('https://apihub.agnes-ai.com/v1')"><!--pnid:kEus8D1IV2Ai5boi3mYJhz-->复制</button></div>
+        <label data-page-node-id="v0MQ4fCaMUbdPwlTOZHRwy" class="sf-l"><!--pnid:TGYtlVqENqXTI96ySCwOdH-->模型名</label>
+        <div data-page-node-id="krr9ZX0CwPZBa74rp63ePF" class="cut-copy"><code data-page-node-id="cLTSn8ELO8jHCRHyMRoesY" id="cutAgnesModel"><!--pnid:wTUG4o2zH0m2hyPeBY09P4-->agnes-2.5-flash</code><button data-page-node-id="EhQcAZIdskDVQQV5ISJZJY" class="btn-ghost" onclick="copy('agnes-2.5-flash')"><!--pnid:FNcrqImld6eg1ats8nkstx-->复制</button></div>
+        <div data-page-node-id="nXr9IxUkcmjA8W72H1zzKU" class="tool-hint"><!--pnid:V25acI1C2zlOkikTtJ8W7s-->Key 在你本机 OpenReel 内填（加密本地存储），不必暴露给网页工作台；电脑端若走桥接出图，Key 由服务端 <code data-page-node-id="QjBiQtAvjEtsL2bbHHwCtb"><!--pnid:KSQbvlW1jXesYAPYhRThwj-->~/.config/agnes/api_key</code><!--pnid:lCNzqilyqkmMa6BuK7aKk7--> 注入。</div>
+      </div>
+    </div>
+
+    <div data-page-node-id="YNAHKs9acdJMWeSsInFPxA" class="dissect-layout" style="margin-top:18px">
+      <div data-page-node-id="cJIBus9jDhbdg8EDzIk5HP" class="dissect-pane">
+        <div data-page-node-id="ZoSpDWn6QIbhvYfSRcdiFx" class="pane-head"><!--pnid:YNctgBD7EB4ZrzxrMGwIHH-->③ 生成剪辑指令书（Agnes 产出，直接进 OpenReel）</div>
+        <div data-page-node-id="29uEMoij6edQ6IzF1spu4j" class="cover-form">
+          <div data-page-node-id="KCjFnkVqnNw5l0EO1hMUmm" class="sf-row">
+            <div data-page-node-id="4Y6zGgst4EUCJb3zxJzEbk" class="sf-f"><label data-page-node-id="Kfk0q1gBpt9TgDwwBEHz0T"><!--pnid:OBvi8ItuzpM1i2E3kioGJB-->发布平台</label>
+              <select data-page-node-id="To2JFIv2VRdDEIdQqEPri4" class="sel" id="cutPlatform">
+                <option data-page-node-id="qEoCA8NKjxUcMHRJhSWv9J" value="douyin"><!--pnid:LtubYaKZGfPf5W6OPDd2ck-->抖音 9:16</option>
+                <option data-page-node-id="AcXcB2pNMypkADZ3Ig2IRl" value="xhs"><!--pnid:ey0hndnJjYzHOkBDseKJMX-->小红书 3:4</option>
+                <option data-page-node-id="Z8BJ9E3hoURbVNM1rvqQz5" value="wechat"><!--pnid:hjY5tHhlQlIcxZXLwq8Hds-->公众号 16:9</option>
+              </select></div>
+            <div data-page-node-id="hdwzUk14xXCDT22s47YZIh" class="sf-f"><label data-page-node-id="6TFj7q0VqVrXcvFoeWwF3N"><!--pnid:3ksT9Wmi8iGkSiq8lB0CtO-->栏目</label>
+              <select data-page-node-id="vOErSEdInkHMtsAuZ4v4H9" class="sel" id="cutCol">
+                <option data-page-node-id="cwRRE9JWjwgUMNDcSeRUMW" value="趣文闲学"><!--pnid:hL9RM0aashO637tg1HLwKT-->趣文闲学</option>
+                <option data-page-node-id="xVubk1fy2Gl0rYsqMFFcFH" value="易海学社"><!--pnid:GrRFpbowBfWFLTGfn7Lchm-->易海学社</option>
+                <option data-page-node-id="yHS2oXN1te1NTAyQAYUkF5" value="早安电台"><!--pnid:caBd6O4r3vhzbls4rIFZw3-->早安电台</option>
+              </select></div>
+          </div>
+          <label data-page-node-id="Sk98GY9JzdcCtwrKxhMdy4" class="sf-l"><!--pnid:nmb0bTmyeJQaDugPkPQphP-->文案 / 章节正文 / 脚本</label>
+          <textarea data-page-node-id="xmhv2B5jefgKLlmxrJivVJ" class="editor" id="cutScript" placeholder="粘贴本章正文、口播稿或脚本…" style="min-height:120px; flex:none"></textarea>
+          <label data-page-node-id="bNjO6HCCRuOykRJig5v9ZT" class="sf-l"><!--pnid:ITpub19xejHrOs3LRCFysb-->附加要求（可选）</label>
+          <textarea data-page-node-id="VGWSFljA2ZtP0RSFwzEr2z" class="editor" id="cutReq" placeholder="如：前3秒强钩子、暖色调、加钢琴 BGM、片尾金句字幕" style="min-height:48px; flex:none"></textarea>
+          <div data-page-node-id="BOByxQTjKQvpVY7NYDVJaB" class="editor-bar">
+            <span data-page-node-id="GgqTF6ilI91h2D37xVfG5P" class="ag-mode" id="cutMode"><!--pnid:wZ50U27HSHwId5UedqCKwr-->检测中…</span>
+            <div data-page-node-id="9Pe8URh2zCf6PG7mBTZsOo" class="spacer"></div>
+            <button data-page-node-id="sXFRBhCABJEQ26JMwGO2QE" class="btn-submit" id="btnCutSubmitBrief"><!--pnid:Q6COV4pffyftdJ93WRbmJq-->提交提示词</button>
+            <button data-page-node-id="fEBwGhKChap5rNReC3H3QL" class="btn-primary-sm" id="btnCutGenBrief"><!--pnid:LszGMs3VwqCgFwl4V9yxMW-->生成剪辑指令书</button>
+          </div>
+          <div data-page-node-id="qR31Dqish30ULkiPm5ir0d" id="cutBriefStat"></div>
+        </div>
+      </div>
+      <div data-page-node-id="XgQuA1ZoqWsDp8D2VBWeip" class="dissect-pane">
+        <div data-page-node-id="3WDJhLmKiqtsX4xYSgSzyN" class="pane-head"><!--pnid:rJAWlAKkT5irOE4UGzTeqh-->输出：OpenReel 编辑指令书</div>
+        <div data-page-node-id="HFFnlMgSqrQ0YXNpRx6hqu" class="result-box" id="cutBriefOut"><!--pnid:DAiWMBmJHEt47FLi3Pz0zi-->点击左侧「生成剪辑指令书」…</div>
+        <div data-page-node-id="dnF2M7lpeE8XRFF9QPxfXy" class="editor-bar" style="margin-top:9px">
+          <div data-page-node-id="gkvijC93gxSOEm5aiWEPw6" class="spacer"></div>
+          <button data-page-node-id="5SPAlxbwglSuwxN6IodzDw" class="btn-ghost" id="btnCutCopyBrief"><!--pnid:crKAenAySD8lkr6M57zrhn-->复制指令书</button>
+          <button data-page-node-id="1aQiLkZOdx3EOE4f39T39W" class="btn-ghost" id="btnCutOpenReel"><!--pnid:tf4Qev468IG30a3jzP5DvR-->带指令打开 OpenReel</button>
+        </div>
+        <div data-page-node-id="3DEmd1uCZxV4GPKZdzcyyW" class="tool-hint" id="cutSendHint"><!--pnid:OPyaEXyGMM4F9mbyfhitP0-->生成后复制，到 OpenReel 网页版 AI 编辑器粘贴执行；或下方桥接直接驱动桌面端。</div>
+      </div>
+    </div>
+
+    <div data-page-node-id="qYP2Jf2cxnwbU4tdQ7rnEv" class="cut-card" style="margin-top:18px">
+      <div data-page-node-id="d5IeVroiVFxeCs27LjomyQ" class="pane-head"><!--pnid:lgXdwQ84dPyF7AslIkZeb5-->④ 桥接驱动（电脑端 · 需本地 OpenReel 桌面端运行并开启 MCP / 代理）</div>
+      <div data-page-node-id="GMjfSWVueE0034loaZIKu9" class="tool-hint"><!--pnid:GjmPa0aQzSwyWPp7vzrHPS-->工作台桥接服务把剪辑指令转发到你本机 OpenReel 桌面端的代理端点。桌面端未运行或端点未填时显示「未连接」，不影响上面 ①②③ 的使用。</div>
+      <div data-page-node-id="5HbRKVa6VnDNDfJn5V3I3w" class="sf-row">
+        <div data-page-node-id="WiI7Hf09cXH31N1OkKIPPz" class="sf-f" style="flex:1"><label data-page-node-id="0G3j7VgpL3dtx1G2NMHlHj"><!--pnid:efoO1KmsqVbWNK5P8QBTOv-->OpenReel 本地端点（如 http://localhost:8788 或代理地址）</label>
+          <input data-page-node-id="WLSA8xRY4Pp1Q3dRQN7YUh" class="sel" id="cutEp" placeholder="http://localhost:8788"></div>
+        <div data-page-node-id="cJXsGy5JgyE7S5OcmRf300" class="sf-f" style="flex:none"><label data-page-node-id="Kex9REzqiJVZXQH2qBZHYI"><!--pnid:1eGXtGdJh1ME5YxhPKRSpL-->&nbsp;</label>
+          <button data-page-node-id="SnDicwo9BLa1gsjYVziiIq" class="btn-primary-sm" id="btnCutConnect"><!--pnid:lQ7vf4KKLnKlQ634Qgck3S-->连接</button></div>
+      </div>
+      <div data-page-node-id="9Knt1IcyBJDW64AMKv9fM8" class="ag-stat" id="cutBridgeStat"><!--pnid:1bV2FvubdNmtfBO6PnDvVn-->未连接</div>
+      <label data-page-node-id="Z8o6GyInpdahw2I5Xs1ZW4" class="sf-l"><!--pnid:j9axERfupLFSd3eoFNWJyE-->剪辑指令（可直接用上方生成的指令书，或手填）</label>
+      <textarea data-page-node-id="IK7OQ7poeunmEE83URIMZC" class="editor" id="cutCmd" placeholder="切成 9:16 竖屏，加可读字幕，暖色调电影感，导出 MP4" style="min-height:96px; flex:none"></textarea>
+      <div data-page-node-id="IvaHabgEpr2IJoazibV5H2" class="editor-bar">
+        <div data-page-node-id="MRgiqrQP2wP6by51jKkMHN" class="spacer"></div>
+        <button data-page-node-id="8XkvuD9qS6LtdNVzoKVW8G" class="btn-primary-sm" id="btnCutSend"><!--pnid:if5AegHqagkze00qXmM0o3-->发送到 OpenReel</button>
+      </div>
+      <div data-page-node-id="UzE6ypqcH24jcYysXQcE7B" class="ag-out" id="cutSendOut"></div>
+    </div>
+  </section>
+
+  <!--pnid:2e8A77E50RrtEno8moTubV--><!-- ---------- 配音 ---------- -->
+  <section data-page-node-id="Tdo9VpYJUrIuAILQ77Adgn" class="page" id="page-voice">
+    <div data-page-node-id="AyFsgXEkXWB7GV29uQXOWA" class="page-head">
+      <div data-page-node-id="hCu6t648Mal6wXqXtrj8oK">
+        <h1 data-page-node-id="5QsNLU8G5p7L25A1rU4QUc"><!--pnid:RW6cUS7P6tVq9kIhqvyMBr-->多角色配音</h1>
+        <p data-page-node-id="xWwVIMhsbXcMezOKkrmJdB" class="sub"><!--pnid:yQZmuYT4Pf0H4TUQhfyPxF-->角色声线配置 → 台词分配 → 导出配音脚本</p>
+      </div>
+      <button data-page-node-id="mdf7sbjPaDBVyWjNuDk2JQ" class="btn-primary-sm" id="btnExportVoice"><!--pnid:xV5azq9gwZXrUTFK2RkAZd-->导出脚本</button>
+    </div>
+    <div data-page-node-id="zVJNV3JHr6UcPcRhxy0EMo" class="dissect-layout">
+      <div data-page-node-id="Urr85IAyUSAP1CZK4rAp6k" class="dissect-pane">
+        <div data-page-node-id="q9pfOhqlsK8mMH7d5y0y4r" class="pane-head"><!--pnid:FH8SWnA4U8oQV280ntChGX-->台词文本（格式：角色名：对白）</div>
+        <textarea data-page-node-id="HapNjrzcb45SAdA3vNRUSi" class="editor" id="voiceInput" placeholder="林默：这一次，我不会再错过了。&#10;苏晴：你变了。&#10;陈晚舟：资金够吗？"></textarea>
+        <div data-page-node-id="DoEMhd8HftLo8R1yJi4tx2" class="editor-bar">
+          <div data-page-node-id="PjSpnpBGfiwmCrZF8AKsAN" class="spacer"></div>
+          <button data-page-node-id="boY3WfZBfqhyklsFG9mIjL" class="btn-primary-sm" id="btnParseVoice"><!--pnid:U2t67JQhBOvlKCF2bSYboQ-->解析角色</button>
+        </div>
+      </div>
+      <div data-page-node-id="c2FdNNM09DJSLxGim9l2up" class="dissect-pane">
+        <div data-page-node-id="6xTbHm3Dhr1SHIoDXRWCXj" class="pane-head"><!--pnid:sovDolmicZQjy2NBaKatMj-->声线配置</div>
+        <div data-page-node-id="5NpslMMFR5zumEnLoJlXuu" class="voice-list" id="voiceList"></div>
+        <div data-page-node-id="7cjcl5PPblU1sEWYo4RMv3" class="tool-hint">
+          <b data-page-node-id="I0WgjlLznfhbtk6pelRCl5"><!--pnid:ifi4PmoUTNtRUeb39Raqdx-->配音工具</b><!--pnid:XbklklMq1rfAcjBY7Zkre7-->：冬瓜配音（中文多角色700+音色，免费版无水印，与剪映衔接）/
+          ElevenLabs（情感强） / Lovoice（多语种）<br data-page-node-id="TEcS0g4X69anUup7143UJ5">
+          <b data-page-node-id="jVKZJXO4TdJf4lHImOolD2"><!--pnid:RQEcxsAtDLco1xWtTu9Ahs-->提示</b><!--pnid:maTElX5FSYkDpOVdAKD6SU-->：为每个角色固定音色与情绪参数，跨集保持一致。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--pnid:iplVGWL43jDZW3QPPaAYbY--><!-- ---------- 爆款诊断 ---------- -->
+  <section data-page-node-id="0ImF511nqKaAGFuPkQndQ8" class="page" id="page-diagnose">
+    <div data-page-node-id="TJxVH29HjPQSrYh2Fs0v7s" class="page-head">
+      <div data-page-node-id="1H9nnNlEZcJygFPDG2L78g">
+        <h1 data-page-node-id="dMNS7ByiBM8VnDNIXHVpAJ"><!--pnid:enkQmYpGqdWDLyewvnm5Uf-->爆款诊断</h1>
+        <p data-page-node-id="HNsYCh7GiiSxdYo288n9M5" class="sub"><!--pnid:toUjqHLsU0T1bhaIQo2Zqv-->多维商业打分 —— 短视频与网文双模式</p>
+      </div>
+      <button data-page-node-id="ef3KrCPmo3c4lAh1F7Mt87" class="btn-ghost" id="btnEmotion" style="align-self:flex-start"><!--pnid:vM0xZ0PkXJa2LynnbNhvvB-->读者情绪热力图</button>
+    </div>
+    <div data-page-node-id="gH3ufNlUFgaJmRuE5IGGt8" class="tabs" id="diagTabs">
+      <button data-page-node-id="hxSkQ8smlvrPT7HLbHMsQw" class="tab active" data-dg="video"><!--pnid:pXaOq059sxw0lGTJG5uVGB-->短视频诊断</button>
+      <button data-page-node-id="vXvHyaWUXocEC6ZUIl8hxk" class="tab" data-dg="novel"><!--pnid:MPKOToLC4LmiKGvqMXzRpo-->网文诊断</button>
+    </div>
+    <details data-page-node-id="pIyPIu1GVHjkHy8pqzn3Ig" class="dg-ai" id="dgAiPanel">
+      <summary data-page-node-id="N8wjSIOD6Sdt6IiGWrneZm"><!--pnid:r8zZy1UF0letEwnZqb0wd7-->🤖 AI 辅助提取（粘贴后台数据，自动提取指标评分）</summary>
+      <textarea data-page-node-id="u5soGeYkwwRoho3n2FrT9f" class="editor" id="dgRaw" placeholder="粘贴 抖音 / 番茄 等平台后台数据文本，AI 自动提取指标并评分…&#10;例如：播放量 52300，完播率 28.4%，点赞 1980 评论 312 收藏 540 转发 88，前3秒钩子强，字幕清晰"></textarea>
+      <button data-page-node-id="jNCVSyN7svWWn6dPQ7DplL" class="btn-ghost" id="dgAiBtn" style="width:100%; margin-top:6px"><!--pnid:5XlW8cJe4QcMPRuqqnChtE-->AI 提取并评分</button>
+      <div data-page-node-id="Ngv1MhxLkAE6yZJlddkOsJ" class="tool-hint" style="margin-top:8px"><!--pnid:WkjNM13JidI7bFIWqheoG2-->未配置 API 直连时此功能不可用，请到「模型管理」配置后使用，或手动填写左侧指标。</div>
+    </details>
+
+    <div data-page-node-id="Vjr9fWRr0b1rbEnyiORWM1" class="diag-layout">
+      <div data-page-node-id="89EmpAxu8E1tXkLv4nZH3F" class="diag-input" id="diagInput"></div>
+      <div data-page-node-id="Zy4UeTvgPp9U62ecBo4OVo" class="diag-out">
+        <div data-page-node-id="Bo1hOb8MmXeCIUrF53FDVJ" class="score-ring" id="scoreRing">
+          <div data-page-node-id="EvC3nAvqgbci4NPygftrRy" class="sr-num" id="srNum"><!--pnid:4DhggLk54CHnwEdGJ5x2Q2-->—</div>
+          <div data-page-node-id="EyKImk9kVRKLl43N5SFchn" class="sr-lb" id="srLb"><!--pnid:dTdjcKdoPOiXhLhTDp6Xz8-->待评分</div>
+        </div>
+        <div data-page-node-id="M9mqUHGrWsYh5pNeqvT8ZU" class="result-box" id="diagResult" style="flex:1"><!--pnid:6AfUmmAVgTTZHQhJLzYRDn-->
+          填写左侧指标后点击「开始诊断」
+        </div>
+      </div>
+    </div>
+    <div data-page-node-id="xM7oFIl6UMk4eSuc1sOyg5" class="emo-panel" id="emoPanel" style="display:none">
+      <div data-page-node-id="Axf3CpNqjOEU6wHskfHAiT" class="emo-head"><!--pnid:ZooQTw1zAzIE09Qi99XX1t-->读者情绪热力图（输入每章完读率 %，诊断留存与流失）</div>
+      <div data-page-node-id="C3Z9ns7n84ylo5yrtkcDMi" class="emo-input">
+        <textarea data-page-node-id="tQPovK3GNH5FF7qhOkw8AE" class="editor" id="emoInput" placeholder="每行一章的完读率，例如：&#10;92&#10;85&#10;73&#10;61&#10;48&#10;55&#10;40" style="min-height:90px; flex:none"></textarea>
+        <button data-page-node-id="jhKCjHVvTqECDiRbjzJhjE" class="btn-primary-sm" id="btnEmoRun" style="align-self:flex-start"><!--pnid:EPRqH3W2YBdmqqSwtu6rwY-->生成热力图</button>
+      </div>
+      <div data-page-node-id="op8wocntHzhHbiq8ozBmtI" class="emo-out" id="emoOut"></div>
+    </div>
+  </section>
+
+  <!--pnid:JLTXKpiyedDxQxpVzXLIwH--><!-- ---------- 扫榜 ---------- -->
+  <section data-page-node-id="d6w6cJt1R2V9TGUzNzjzA0" class="page" id="page-ranking">
+    <div data-page-node-id="OzC6SRODUapdQp7uENTXZQ" class="page-head">
+      <div data-page-node-id="m0PTcwYw79BpiTT1CnEh7U">
+        <h1 data-page-node-id="bvfgV7lnf0vvbp00CNI0hk"><!--pnid:smYHaSOojt7FPvItoDQSgg-->扫榜记录</h1>
+        <p data-page-node-id="x9WhJir7tc0ZT6yvpo58db" class="sub"><!--pnid:K8SkRXJec65a2HdTv3i7MX-->对标作品追踪 · 爽点结构记录</p>
+      </div>
+      <button data-page-node-id="w9tcaiO4DUjReF0TPrxdMQ" class="btn-ghost" id="btnHookTpl"><!--pnid:69wotZiQEKp6Qr7VChYRVB-->钩子结构模板</button>
+      <button data-page-node-id="hKkWhgww9P1A3llFQFWoUY" class="btn-ghost" id="btnRankLearn"><!--pnid:F6T1fh7WD33jUsSgcDCONh-->自动学习</button>
+      <button data-page-node-id="wzj4WTmjGsfY6EyXULGYZ9" class="btn-ghost" id="btnRankAi"><!--pnid:fKYF0Vy3bOr92e9qxRQ2GA-->AI 深度总结</button>
+      <button data-page-node-id="ybk2P7BdJW8fNCN1w2xWVL" class="btn-primary-sm" id="btnAddRank"><!--pnid:NZWOoIUlGWxdvXLsMLbV8R-->+ 新增记录</button>
+    </div>
+    <div data-page-node-id="MGHMxAjzPHri2lWeCTnRpp" class="table-wrap">
+      <table data-page-node-id="rlvENUHhTxY43v6wN3gLQf" class="tb">
+        <thead data-page-node-id="aWmVoOMXM4oBOLY7NHfmVG">
+          <tr data-page-node-id="mXUdXBDgDnjc6ztgA9Npgt"><th data-page-node-id="kVqaqCcemFoGmjvEB3ldhV"><!--pnid:gvOhtXy4lOVvUzEphaTzMi-->书名</th><th data-page-node-id="gN0XdUn5nhhMJOJbb0ANGF"><!--pnid:il6jP1sbeSSy30unXjcPlF-->平台</th><th data-page-node-id="rKACOcbjIVOoZ5fYKSa99b"><!--pnid:3SJJmPDcCuWQbwRtpJquCy-->排名</th><th data-page-node-id="L694wVFveGP7hCm43OkAAU"><!--pnid:FwgiM3zJnx8WEoPZZkaV6S-->题材</th><th data-page-node-id="shiXU5tA0fjVL7J5y7lAJk"><!--pnid:KAqKNvHEqMBTN1juuT4zxf-->钩子结构</th><th data-page-node-id="Lz1TAdL23dL9gTMGto27Uy"><!--pnid:k8JbuPvBg0yXayLKUbo2Sz-->操作</th></tr>
+        </thead>
+        <tbody data-page-node-id="tk8Yg8HtRFD4XLdSSvnf41" id="rankBody"></tbody>
+      </table>
+    </div>
+    <div data-page-node-id="02n672pLpxno99NT83eMcC" class="rank-learn" id="rankLearn"></div>
+  </section>
+
+  <!--pnid:Ff7WojjjhJfniFhe1egKNt--><!-- ---------- 知识中枢（IMA + 腾讯文档） ---------- -->
+  <section data-page-node-id="8NBUt49KbmQYuGU6PWFwMG" class="page" id="page-hub">
+    <div data-page-node-id="gOquU8JACI6uzx4SrCj4Ze" class="page-head">
+      <div data-page-node-id="Opt1ObyevuMsYkja9hzg3I">
+        <h1 data-page-node-id="wgQwUmQnHQNoVK47X6uCFK"><!--pnid:yJZnJ6tprUdQ5CvKGQz6De-->知识中枢</h1>
+        <p data-page-node-id="BJwS16Jav4dEF9JfGgKu1L" class="sub"><!--pnid:IQ71TjyvEvXISJobgYw8dy-->工作台 ↔ IMA 知识库 / 笔记 ↔ 腾讯文档，双向打通</p>
+      </div>
+      <div data-page-node-id="OEKPsLcZFlGntxqX0zChl6" style="display:flex; gap:8px; flex-shrink:0; align-items:center">
+        <span data-page-node-id="G4FG3miLDuodXhOnS9tDxz" class="hub-dot" id="hubDot"></span>
+        <span data-page-node-id="8iZPRLW9q2NwCzqkdGVd6x" id="hubStatus" style="font-size:12px; color:var(--text-mute)"><!--pnid:H58ykjjB0fpm7Sne9tX3Et-->检测中…</span>
+      </div>
+    </div>
+
+    <div data-page-node-id="IMVNKSpfWEFYzmWQcNSbnp" class="tabs" id="hubTabs">
+      <button data-page-node-id="anDtuvNSNgV7G1HQ62Jt4N" class="tab active" data-hub="kb"><!--pnid:mVCdSBtXOva0mJLjryUdaH-->IMA 知识库</button>
+      <button data-page-node-id="4sKP5ou7C5EX68SoVq03Xt" class="tab" data-hub="note"><!--pnid:1a7bfkAH0bpY9nR25bIMRD-->IMA 笔记</button>
+      <button data-page-node-id="y30h4EcpjDfKDJEhfKBzVx" class="tab" data-hub="push"><!--pnid:DPPOBzOeh7Moyl7Xsgx4TJ-->导入工作台</button>
+      <button data-page-node-id="y2paG2n1lase4jbPy5QNkF" class="tab" data-hub="tdocs"><!--pnid:KtNgahBte8hzlxrpPkqyts-->腾讯文档</button>
+      <button data-page-node-id="lAJhllJMKfR5dYQuiGJ7F5" class="tab" data-hub="bak"><!--pnid:9ehdqIEe1qHFL21urKbfBq-->数据备份</button>
+    </div>
+
+    <!--pnid:RF6k4Mn7yqF5BJoCK2nq2P--><!-- 知识库 -->
+    <div data-page-node-id="tojIuqeFFc6joZAov88KZO" class="hub-pane" id="hubKb">
+      <div data-page-node-id="XmuLJrbIZKrjEbbbUxoJke" class="hub-bar">
+        <select data-page-node-id="oA3lilsjbSEowNssGxE4bV" class="sel" id="kbPick" style="flex:1; max-width:340px"></select>
+        <input data-page-node-id="VY5A8JP6rP1LVDq09X6pSN" class="sel" id="kbQuery" placeholder="搜索知识库内容…">
+        <button data-page-node-id="OLmQrsOTtKO5Qa8hPji8dU" class="btn-primary-sm" id="btnKbSearch"><!--pnid:OSIi6GqL7rObrvFqh2z3Ay-->搜索</button>
+        <button data-page-node-id="DbeCA0xnPdFW9kF09A0Oo3" class="btn-ghost" id="btnKbList"><!--pnid:EIpFvFhHbNKaOVydEIsX0L-->浏览</button>
+      </div>
+      <div data-page-node-id="0JtAnR9QiekUrYEnARiyWC" class="hub-list" id="kbList"></div>
+    </div>
+
+    <!--pnid:qTfW5i0d8wiJ43wPQ4aS9e--><!-- 笔记 -->
+    <div data-page-node-id="4Yd4axy2DluRPTAXamlxp7" class="hub-pane" id="hubNote" style="display:none">
+      <div data-page-node-id="hVrI2ccewAu4jPptqhRkiX" class="hub-bar">
+        <select data-page-node-id="wAeVj0HAzfdTlJ2P0Hn2fD" class="sel" id="nbPick" style="flex:1; max-width:340px"></select>
+        <input data-page-node-id="RqH17KawvSZogZnQ7IXbv9" class="sel" id="nbQuery" placeholder="搜索笔记…">
+        <button data-page-node-id="BVjFMNtXL15cV3H2cpWPo3" class="btn-primary-sm" id="btnNbSearch"><!--pnid:SGKFKxwp3eR6dLrSJIf7zZ-->搜索</button>
+        <button data-page-node-id="7RB5gESvUfoCY1RsoKf81X" class="btn-ghost" id="btnNbList"><!--pnid:sJXnodahlt1Ih2Z2VWexqz-->浏览</button>
+      </div>
+      <div data-page-node-id="TbpYPWLYDVpWWEDEGpgemX" class="hub-list" id="nbList"></div>
+    </div>
+
+    <!--pnid:Nl2zMcKNDTFOzSjdCQsk5j--><!-- 导入 -->
+    <div data-page-node-id="L0NJvoCw3B1SVVLRXkrwyw" class="hub-pane" id="hubPush" style="display:none">
+      <div data-page-node-id="0tBIrEfJHummn894QFUqjv" class="dissect-layout">
+        <div data-page-node-id="sR8CTXSmLiH6ti7P5S6G3i" class="dissect-pane">
+          <div data-page-node-id="IKkS3BaGLSdwiW6nx5AwTK" class="pane-head"><!--pnid:RP3PRHdAhUY9UEcL38pmKi-->选择要导入 IMA 的内容</div>
+          <div data-page-node-id="lFrO7zzrpcG3rCBGFPEXpm" class="push-list" id="pushList"></div>
+        </div>
+        <div data-page-node-id="bZb7ySqWwOnXli4BkZ2z3H" class="dissect-pane">
+          <div data-page-node-id="S6wxcSsfB9TBMI7sAMGAhe" class="pane-head"><!--pnid:e7eYvCaetuKZTZtbeNEnH6-->导入目标</div>
+          <div data-page-node-id="UkWVsh2y1J77v3ZcGuBSwg" class="diag-field">
+            <label data-page-node-id="5nHXqbTwII3WlplijnuaPu"><!--pnid:PRZXlV4aGVjBYuzSP6ylUJ-->目标笔记本</label>
+            <select data-page-node-id="2ZbR9H6jmARlZkRem2R9Cw" class="sel" id="pushTarget"></select>
+          </div>
+          <div data-page-node-id="ADqBrqkejCvMvml1b9qmIg" class="diag-field">
+            <label data-page-node-id="VtGEy7IugG37sIqBU39po8"><!--pnid:agQNd1MrOpmBJf9Xwf5Rt2-->笔记标题</label>
+            <input data-page-node-id="lIIimiBs5iMUadSV5bq2g1" class="sel" id="pushTitle" placeholder="自动生成，可修改">
+          </div>
+          <div data-page-node-id="jIswH7UljpXtMbWbJxluOG" class="editor-bar" style="margin-top:6px">
+            <div data-page-node-id="b5aJmUqxLSbZsYIW93ZZ1k" class="spacer"></div>
+            <button data-page-node-id="FSF1XgpGT7A5OkzAAi6XO7" class="btn-ghost" id="btnPushPreview"><!--pnid:S1qV06pKsAL1FaLoY1nzPX-->预览</button>
+            <button data-page-node-id="D4f1rQmxKP26sdeYx7x3D6" class="btn-primary-sm" id="btnPushIma"><!--pnid:FDvu9diwxDmzxQRawIQfGE-->导入到 IMA</button>
+          </div>
+          <div data-page-node-id="zZjzAx0NPtnSMqJHNTCS2k" class="result-box" id="pushPreview" style="margin-top:12px; max-height:300px; overflow:auto"><!--pnid:HzMSv2pioxffiz6nVd6u7j-->
+            点击「预览」查看将要写入的内容
+          </div>
+          <div data-page-node-id="m7Q4pOFP1POWnYgkREKxx7" class="tool-hint" style="margin-top:12px">
+            <b data-page-node-id="BAJ2HdRLyzrupo4aQ6VuZ2"><!--pnid:holvnMPYfpZENdfhPwXgtC-->说明</b><!--pnid:zZsZwxVTN6I6LQoaC6PArP-->：导入会以 Markdown 新建一篇 IMA 笔记。
+            重复导入同名笔记会生成新笔记，不会覆盖已有内容。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--pnid:dMdxjbxMfmt8p3BdeOhCpC--><!-- 腾讯文档 -->
+    <div data-page-node-id="2eCaDEsvTaq9mIUxjn3JHX" class="hub-pane" id="hubTdocs" style="display:none">
+      <div data-page-node-id="9oDBFy7PuUfAWzfDiHmft9" class="dissect-layout">
+        <div data-page-node-id="K4YnmTFUNUVnmkUanPCz22" class="dissect-pane">
+          <div data-page-node-id="Kxq2ORnK73nEMaIZMKtFRh" class="pane-head"><!--pnid:EHIwTrEVthUMbKZCzQVi0d-->同步到腾讯文档</div>
+          <div data-page-node-id="rupA3Ehc0MiE8C2gCmX5Ky" class="diag-field">
+            <label data-page-node-id="Hpzlai8HFgh3x6zRJ39LaJ"><!--pnid:SnWHr4Hc2WR4pnVmdMxLIF-->选择内容</label>
+            <select data-page-node-id="LZSIjvZFvNf9vXU6vUMa9X" class="sel" id="tdPick"></select>
+          </div>
+          <div data-page-node-id="lSJ3Tedf8XAJ2VyTFU68Cy" class="editor-bar" style="margin-top:6px">
+            <div data-page-node-id="JmAH5dyzLan5xURZFa9j5k" class="spacer"></div>
+            <button data-page-node-id="8e0J0dM8T70HQL5Ou27a35" class="btn-ghost" id="btnTdCopy"><!--pnid:OtqXP77xyTvnKixzFqKmTM-->复制内容</button>
+            <button data-page-node-id="1UfpfeY2IW9Lu7W4QrFfsH" class="btn-primary-sm" id="btnTdDownload"><!--pnid:7Y0C0rfzQs5XsRcpThPLcq-->下载 .md</button>
+          </div>
+          <div data-page-node-id="WNflIsxemwDKtJNGseR34A" class="tool-hint" style="margin-top:12px">
+            <b data-page-node-id="Gbexp8FBU1lEPkDW7phdNh"><!--pnid:8UKmWttqgDSs5U7B4K5aAz-->腾讯文档已连通</b><!--pnid:hL1aPcBQy2ixFeWioFs7aQ-->：账号「超辉~飞歌..Flytide」<br data-page-node-id="Mt37KGm8h5cUvIXPIvQXSR"><!--pnid:lg1O3JnuxnzvpV4Te5Zysy-->
+            工作台 → 腾讯文档走两条路：<br data-page-node-id="5Tl9E6ArsYSrQ01yogicN2"><!--pnid:z2vi0tFdMGkbXOwB8sosEo-->
+            · <b data-page-node-id="9ba1a8rmnMjgAF7qtoRzmq"><!--pnid:wFnXsJlzZsd7mEaKtmYOLY-->自动</b><!--pnid:qI730Ow4HWiumnCqTYSzZk-->：把内容交给 WorkBuddy，由它用腾讯文档接口直接写入/更新在线文档；<br data-page-node-id="0Glh2SVRrl8ZtyBV4wnugr"><!--pnid:Mr3JOGj8BpxcFSMDUf8wpF-->
+            · <b data-page-node-id="n3kylS2wxAjCNUXY84zZFR"><!--pnid:NfiEwcQRO8jH9WKh4PtAMj-->手动</b><!--pnid:dlofvpcfuHu7kFyf53BGMK-->：复制或下载后，粘贴进你的腾讯文档。<br data-page-node-id="1WmM4t8qc9UhqQ0u8jK8zJ">
+            <span data-page-node-id="YB18qnwfCXZEZkiswi82TE" style="color:var(--text-mute)"><!--pnid:seRgNoCnN5nLh0KX73MAJ5-->浏览器无法直连腾讯文档开放接口（跨域限制），
+            因此写入必须由 WorkBuddy 侧代为执行。</span>
+          </div>
+        </div>
+        <div data-page-node-id="hoQPYywiSFaxP0w7Rs2GlD" class="dissect-pane">
+          <div data-page-node-id="GvbhJ6Hg6QrNRweCqJ5r5y" class="pane-head"><!--pnid:FfiTJA9jGq7NmixZyV6e9u-->已有腾讯文档（最近）</div>
+          <div data-page-node-id="pW5aSm3W0ER7u5uMCZv1ji" class="hub-list" id="tdList" style="max-height:420px">
+            <div data-page-node-id="KJ0kn5amTMaHY19jYbd2pq" class="empty"><!--pnid:Zo37YqLIdHSBLsH0wsWMLY-->由 WorkBuddy 侧读取，请让它「列出我的腾讯文档」</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--pnid:XumlYJvOHvEpCo10G9H75y--><!-- 数据备份 -->
+    <div data-page-node-id="uce9GzXYyjsRLovTmgyD01" class="hub-pane" id="hubBak" style="display:none">
+      <div data-page-node-id="sqRmBdq3HcxFEsg8fIEqGl" class="pane-head"><!--pnid:gKhB6dRWlA50V3445f3i18-->本地数据备份</div>
+      <div data-page-node-id="KRkv87j165d6oS9loNU1Om" class="tool-hint" style="margin-bottom:12px"><!--pnid:MUS2QSO5zMhMqVYcSrZi8h-->
+        作品、章节、灵魂、角色都存在<b data-page-node-id="Yru2lRXPg9wkqwjCnuJrtj"><!--pnid:6Ngdfu3BdaYA99NJ4Dkmub-->浏览器本地</b><!--pnid:QVDMmX4uQSe7DWVWNoprJt-->（localStorage），清缓存或换设备会丢失。
+        <b data-page-node-id="E85SBXCzZAIKo9cIYH1xsC"><!--pnid:SnQGEIiiiahekt7zBbcTrJ-->导出 JSON</b><!--pnid:W8DllUJEB111H0QFMxdd6T--> 可完整还原；<b data-page-node-id="YhkedQqZHPCO8kODXVMFPF"><!--pnid:Gk8sc4P95kGy79APHAKpRH-->同步到 IMA</b><!--pnid:4bEA3PodxYAygc4L8rk6t0--> 会在知识库留一份可读快照供检索。
+      </div>
+      <div data-page-node-id="uipyf75Wm1AcB5pkc5VMih" class="bak-stats" id="bakStats"></div>
+      <div data-page-node-id="JKxODR79XBE00mzgsKOep4" class="editor-bar" style="margin-top:6px">
+        <button data-page-node-id="M2YkMLQQXwUs0ZwfDE31PB" class="btn-primary-sm" id="btnBakExport"><!--pnid:aoRv7vN3tRuEbUVlLlHX1Z-->导出全部（JSON）</button>
+        <button data-page-node-id="rdks5R9MzPuwWgD6pCtpJI" class="btn-ghost" id="btnBakIma"><!--pnid:qGCsbFR1vfFhHdyJWryvOa-->同步到 IMA</button>
+        <div data-page-node-id="Xz11ziIfoWrAhLk1bOiCN1" class="spacer"></div>
+        <button data-page-node-id="It6rOT0DxkYBpjHuDvm9q8" class="btn-ghost" id="btnBakImport"><!--pnid:piPX8EjCSIc1Z3oDsCmGxk-->导入恢复</button>
+      </div>
+      <input data-page-node-id="Nior7Hz4NK5EoVceG7emmV" accept="application/json,.json" id="bakFile" type="file" style="display:none">
+      <div data-page-node-id="nAvUsBQhG0JqZIyIdiWLBz" class="hub-list" id="bakOut" style="margin-top:12px; max-height:280px"></div>
+      <div class="pane-head" style="margin-top:16px; font-size:14px">运行日志（工程可观测）</div>
+      <div class="tool-hint" style="margin-bottom:8px">
+        记录每次「一键跑完 / 连写」各生成调用：环节 · 模型 · prompt 字数 · 结果 · 耗时。最多 100 条，新在前。用于排查「哪一步挂了、为什么」。
+      </div>
+      <div class="editor-bar" style="margin-top:4px">
+        <button class="btn-ghost" id="btnRunLogRefresh">刷新</button>
+        <button class="btn-ghost" id="btnRunLogExport">导出日志</button>
+        <div class="spacer"></div>
+        <button class="btn-ghost" id="btnRunLogClear">清空</button>
+      </div>
+      <div class="hub-list" id="runLogList" style="margin-top:8px; max-height:260px"></div>
+      <div class="pane-head" style="margin-top:16px; font-size:14px">自动快照（本地，防清缓存）</div>
+      <div class="tool-hint" style="margin-bottom:10px">
+        作品/设定/角色/断点每次落盘后自动留一份最近 5 份；点「恢复」会用快照覆盖当前数据，建议先导出 JSON 备份。
+      </div>
+      <div class="hub-list" id="bakSnapshots" style="margin-top:10px; max-height:220px"></div>
+      <div class="pane-head" style="margin-top:16px; font-size:14px">跨设备自动同步</div>
+      <div class="tool-hint" style="margin-bottom:10px">
+        设一个只有你知道的<b>同步码</b>，两台设备填同一个码即可看到同一份作品。改动后自动上传、打开自动拉取；两边不一致会弹窗让你选，<b>绝不自动覆盖</b>。API Key 不上传，每台设备各填各的。
+      </div>
+      <div class="editor-bar" style="margin-top:6px">
+        <button class="btn-primary-sm" id="btnSyncSetup">设置同步码 / 开启</button>
+        <button class="btn-ghost" id="btnSyncNow">立即同步</button>
+        <div class="spacer"></div>
+        <span id="syncBadge" style="font-size:12px; opacity:.7">未开启</span>
+      </div>
+      <div class="hub-list" id="syncStatus" style="margin-top:10px; max-height:140px"></div>
+      <div class="pane-head" style="margin-top:16px; font-size:14px">云端同步（WorkBuddy 账号）</div>
+      <div class="tool-hint" style="margin-bottom:10px">
+        数据存到云端你的账号下，<b>两台设备登录同一个 WorkBuddy 账号</b>即可互通。云端为空时用本地初始化；两边都有会弹窗让你选，<b>绝不自动覆盖</b>。
+      </div>
+      <div class="editor-bar" style="margin-top:6px; flex-wrap:wrap; gap:6px">
+        <button class="btn-primary-sm" id="btnCloudLogin">使用 WorkBuddy 登录</button>
+        <button class="btn-ghost" id="btnCloudUpload">上传到云端</button>
+        <button class="btn-ghost" id="btnCloudDownload">从云端恢复</button>
+        <button class="btn-ghost" id="btnCloudLogout">退出登录</button>
+        <div class="spacer"></div>
+        <span id="cloudBadge" style="font-size:12px; opacity:.7">未登录</span>
+      </div>
+      <div class="hub-list" id="cloudStatus" style="margin-top:10px; max-height:140px"></div>
+    </div>
+  </section>
+
+  <!--pnid:p8eYh9gdsXGIFCcxrmVnAb--><!-- ---------- 短剧拉片 ---------- -->
+  <section data-page-node-id="NdjQ4jHP5P2bTqChS1kflo" class="page" id="page-pull">
+    <div data-page-node-id="XJ2DlbXjNL8yZmKjZMu4bS" class="page-head">
+      <div data-page-node-id="L0DySd1WW0TAv6HgOUDYOQ">
+        <h1 data-page-node-id="7RJ3ohhawwPW3UubkcwY48"><!--pnid:fM6jpWiGBhU8dWcyYEmuP6-->短剧拉片</h1>
+        <p data-page-node-id="ItuCJuZKTgCO5F83XLfQkm" class="sub"><!--pnid:Ewf59slwhK32xYavuXsaJc-->对标爆款逐镜拆解 · 结构 / 钩子 / 节奏分析（本地分析，无需联网）</p>
+      </div>
+      <div data-page-node-id="0h8ILhUCUfjvUNlvTtzLbU" style="display:flex; gap:8px; flex-shrink:0">
+        <button data-page-node-id="kpWXMcsH0Stl2iTSFXtfsh" class="btn-ghost" id="btnPullTpl"><!--pnid:pAMqb1NTwPnNZ94zFIDk3b-->标杆结构卡</button>
+        <button data-page-node-id="Sc8I06R7OTDzsZKX8lhrpQ" class="btn-primary-sm" id="btnPullAnalyse"><!--pnid:yAYYiQ85F2dPQtd27ln54G-->逐镜分析</button>
+      </div>
+    </div>
+    <div data-page-node-id="LZeVX8sXjCZ3OSwLI56mar" class="dissect-layout">
+      <div data-page-node-id="swYJSI5l2g8n51XCdoDegX" class="dissect-pane">
+        <div data-page-node-id="CWcd70FRWTI1xNWgEZLkyd" class="pane-head"><!--pnid:PCVE72h0LBswE9eix4VQVM-->对标文稿 / 分镜（按「场景」或空行分隔每段）</div>
+        <textarea data-page-node-id="ekXM2HUHtu4mbgKU9B56QG" class="editor" id="pullInput" placeholder="场景1 · 雨夜天台&#10;男主把离婚协议甩在桌上：『签字。』&#10;&#10;场景2 · 车内&#10;女主冷笑：『你以为我会怕？』"></textarea>
+        <div data-page-node-id="6RrHLQWpUsUdutvmchT72O" class="editor-bar">
+          <span data-page-node-id="HWJM50fOV8Rp7PkO3O6Ca9" id="pullStat"><!--pnid:rsA8WXrYbwzSBOhTg7jDVA-->未载入</span>
+          <div data-page-node-id="JDohwgMZroLCvH9wy5IMUJ" class="spacer"></div>
+          <button data-page-node-id="bhJIC3FIU3OPL18znevFMK" class="btn-ghost" id="btnPullClear"><!--pnid:RBe40eRoxphYW6FGCIon14-->清空</button>
+        </div>
+      </div>
+      <div data-page-node-id="A0JO89RWyxsG2LMzGde3qI" class="dissect-pane">
+        <div data-page-node-id="w7D0sG2CiSh16AhAChKEju" class="pane-head"><!--pnid:WiApb6dWqHRJ0VsedDBCS6-->拉片报告</div>
+        <div data-page-node-id="Ce9qzO0lOJA77xSk3Na3fJ" class="result-box" id="pullResult"><!--pnid:hNxnErW6lDXNfO3FPeINpC-->粘贴对标文稿，点击「逐镜分析」生成结构报告</div>
+      </div>
+    </div>
+  </section>
+
+  <!--pnid:2gag9KKegF7D5JU4ufQjTs--><!-- ---------- 工具箱 ---------- -->
+  <section data-page-node-id="3OYDyLFD0RjEIq88P4FmeJ" class="page" id="page-tools">
+    <div data-page-node-id="uEHIJWGx70wOh83HLu5EpU" class="page-head">
+      <div data-page-node-id="OuN7ShuC5noKcIYgrh4dwE">
+        <h1 data-page-node-id="g6avIfiXYWgjZQOJgbG2Q0"><!--pnid:CL4q4ySbpbr9Ziotfl4nva-->创作工具箱</h1>
+        <p data-page-node-id="YAlkEQ1kGcbgdbkw6unkkS" class="sub"><!--pnid:kpXe0rrPdiHc8IDnMiLRNr-->即开即用的小工具 · 一键组装 Prompt，复制后交给任意 AI</p>
+      </div>
+    </div>
+    <div data-page-node-id="tddBZ94k9mCYrGTb7xqwlS" class="tool-grid" id="toolGrid"></div>
+  </section>
+
+  <!--pnid:IXXsNhw0bdj1MB0sDRHJa5--><!-- ---------- 灵感转盘 ---------- -->
+  <section data-page-node-id="iT5CgxqU7xTWRPhnjleB6f" class="page" id="page-wheel">
+    <div data-page-node-id="430DgPsEpUqE0wmxslCBwR" class="page-head">
+      <div data-page-node-id="TwnoY9Rj37wVbmARQKGA3f">
+        <h1 data-page-node-id="NNDctjGZqWWu6sCmqdbPEs"><!--pnid:lIgAy8DgRXnEVyFY71JTUq-->灵感转盘</h1>
+        <p data-page-node-id="yKi5wSBHlS8PbwKx72TInp" class="sub"><!--pnid:35FHOoLUvh97uFx0RqiDwe-->转一转，随机组合 题材 / 人设 / 金手指 / 冲突 / 钩子 / 开头</p>
+      </div>
+      <button data-page-node-id="mxHCulXN05DFWlhdbIm9GW" class="btn-primary-sm" id="btnSpin"><!--pnid:KbqBuIhDVJ2d82AZVHBhW7-->🎡 转一下</button>
+    </div>
+    <div data-page-node-id="Lb23f7mYAMs3ls7g6vk8zF" class="wheel-wrap">
+      <div data-page-node-id="OrtzBJFTNJPouiWbgvYgA9" class="wheel-stage">
+        <svg data-page-node-id="p8CH5Osg3FQv0jWzqztwRT" class="wheel-svg" id="wheelSvg" viewBox="0 0 300 300"></svg>
+        <div data-page-node-id="cTXKTDFh2XfT3TnkYWVwXq" class="wheel-ptr"><!--pnid:5mUt81IvDNan0gddsIuheT-->▼</div>
+      </div>
+      <div data-page-node-id="cAZx46MQtNIIf9ozLMrl0C" class="wheel-out" id="wheelOut">
+        <div data-page-node-id="dRpv20pVRgTvEUbBAGBLvK" class="wo-placeholder"><!--pnid:qsvWwWPXopogrRQbGcBjAB-->点击「转一下」，随机生成一组创作灵感</div>
+      </div>
+    </div>
+  </section>
+
+  <!--pnid:GIZ7WNDUo27JJXi965U2KR--><!-- ============ 对标对象自动学习 ============ -->
+  <section data-page-node-id="rdNmy3N0dLOXHphNeS2amy" class="page" id="page-bench">
+    <div data-page-node-id="VnJ1PRDieGl4wAoHKAl6qj" class="page-head">
+      <h2 data-page-node-id="6OtW9er3mfTlZ1UID7C7el"><!--pnid:0jXrOx6X9P0AFTyjiMhHmh-->对标对象 · 自动学习</h2>
+      <p data-page-node-id="MqSdyGSUr3pIA3MMalDA50" class="sub"><!--pnid:4uDVFCz6TrOWhQz2xG0xvl-->自动学习本工作台的对标竞品（量子探险等），维护对标矩阵、计算能力差距、沉淀方法论回流创作流水线</p>
+    </div>
+    <div data-page-node-id="Te3arqr6mZKUyrSQ7Jg8GS" class="bench-wrap">
+      <!--pnid:jnyjEwLBgFoiSsuwCCGrxU--><!-- 竞品矩阵 + 自动差距分析 -->
+      <div data-page-node-id="Ubg6LwznO2Yf6ijwQzRGF2" class="bench-card">
+        <div data-page-node-id="4awPP5MTR1fim8FSJOVmf3" class="bc-head">
+          <b data-page-node-id="Le94fMzYB7VT8peKpiNCgQ"><!--pnid:udbtf3h8egHIapI5Ip38W0-->① 对标竞品矩阵 · 自动能力差距分析</b>
+          <span data-page-node-id="33jJs67umyX3QxlbCp8vIf" class="bc-meta" id="benchMeta"></span>
+        </div>
+        <div data-page-node-id="Y4Lon6jZzirokBjKaQ7ozD" class="bench-obj" id="benchObjs"></div>
+        <div data-page-node-id="7bXF74eEYWsnt4fkHTbQYg" class="bench-gap" id="benchGap"></div>
+      </div>
+
+      <!--pnid:1RxcyR9fR1Ow8M6KuXM6SF--><!-- 量子探险专项深学：方法论库 -->
+      <div data-page-node-id="9vJ65yGKlaF4cneMQeHi8J" class="bench-card">
+        <div data-page-node-id="HrWOWj3ygDgKJEtawzVNll" class="bc-head"><b data-page-node-id="TYnjgVhhMdItRcSURq2Xr8"><!--pnid:ho43aS2oNZSyn3smkalfLB-->② 量子探险专项深学 · 六大方法论</b><span data-page-node-id="Ht0VbtekxCL8wZhbo2efwH" class="bc-meta"><!--pnid:FbUhWsgMywazKFpU6a290m-->零成本白嫖 · 可沉淀回流</span></div>
+        <div data-page-node-id="oCGMPZvJzHlzV2YhvToE8o" class="bench-methods" id="benchMethods"></div>
+      </div>
+
+      <!--pnid:2wh0STMdwKjrlvbrXsh83o--><!-- 灵魂映射 -->
+      <div data-page-node-id="eF8WaLzeEtoeXDx5hFNI3G" class="bench-card">
+        <div data-page-node-id="qpOIwmAbEw5Ha77nlsdSJm" class="bc-head"><b data-page-node-id="1UG9q0bo0MS6YTrwbFi7yT"><!--pnid:xwDfdh4t6wU18INAGhaAqe-->③ 灵魂风格模板映射（三线定位）</b><span data-page-node-id="GHFsNxMlx79t5MnwfiOlq0" class="bc-meta"><!--pnid:xjM5KzqfPP1zzncIDmc1VL-->点击复制风格指令</span></div>
+        <div data-page-node-id="4q8JB7a33HT8XPSd97Eq2J" class="bench-souls" id="benchSouls"></div>
+      </div>
+
+      <!--pnid:XcL0kgTVmdfPEwKPW2p3DK--><!-- 接入场景 + 流水线映射 -->
+      <div data-page-node-id="DZH4ewBA7w2TYUwi0f1Ek8" class="bench-card">
+        <div data-page-node-id="ckBJjJ4NIEeWCj57BkenJW" class="bc-head"><b data-page-node-id="x4lP6AVUDMrQ2OcQvqwVfw"><!--pnid:gKokyGuFe7rsrJjCOLlgvR-->④ 接入场景 · 七步流水线映射</b></div>
+        <div data-page-node-id="VbdWEBMTALvixrHsFBbIKf" class="bench-scen" id="benchScen"></div>
+        <div data-page-node-id="MOmNQV99DT1A1jCuVTqXkJ" class="bench-pipe" id="benchPipe"></div>
+      </div>
+
+      <!--pnid:wMNwO7YH04yKbXh20005W9--><!-- AI 重新学习 -->
+      <div data-page-node-id="k7LVbQpWZk13CAnzcI0WtO" class="bench-card dg-ai">
+        <div data-page-node-id="LPBKC86JMDB7oAknE9XgxE" class="bc-head"><b data-page-node-id="kr8qAvnk07geXu0OUBE7Dr"><!--pnid:RlcFvrYlLP3LBHIQs4DHbi-->⑤ AI 重新学习（对标素材更新时）</b><span data-page-node-id="xKpz83pf3UO3BIVddNjmcM" class="bc-meta"><!--pnid:uAzMv446sHfB0uIom44byY-->粘贴最新对标文档 → 自动提炼合并</span></div>
+        <p data-page-node-id="7Ot7GyX1umaE7ovDYAzzek" class="tool-hint"><!--pnid:B5qCCE0isQw0peyXRw8rhC-->当对标对象（如量子探险）发布新版或你补充新调研时，把文档原文粘贴进来，AI 会提取新增方法论/场景并合并进本库（需配置 API 或电脑端桥接；未配置则仅手动维护）。</p>
+        <textarea data-page-node-id="rXqXQnwb1MBg2kXCitXBto" class="ta" id="benchPaste" placeholder="粘贴量子探险/对标竞品的最新文档原文…"></textarea>
+        <div data-page-node-id="QVHwzziTFnkEhPm6QXjXDq" class="row">
+          <button data-page-node-id="N83hL86jdnMJ82bd3kFKXA" class="btn-primary-sm" id="btnBenchLearn"><!--pnid:eP9K0buRm0bib9jnnB2fqU-->🤖 AI 重新学习并合并</button>
+          <span data-page-node-id="UvtVhwtPwXc6QW9YlRGVQ8" class="tool-hint" id="benchLearnMsg"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--pnid:qzUAWrWmYuytxq49JXNrSu--><!-- ---------- 编导 / 分镜（通用） ---------- -->
+  <section data-page-node-id="dRLiUmQrOThCxppItMGTql" class="page" id="page-bian">
+    <div data-page-node-id="SLolVBi2AR0Cr2aOTwt65c" class="page-head">
+      <div data-page-node-id="Qez56bzMKKlUEYWn4i867U">
+        <h1 data-page-node-id="sq22HFdO4iBaSuyFuMNa3K"><!--pnid:EJCg5vUSzmtKWq5dPQr2aM-->编导 · 分镜</h1>
+        <p data-page-node-id="12C7MMcVyFz4tOB0M1Yykl" class="sub"><!--pnid:JPUPU9sPx6db9G0DHThoDc-->文案 → 分镜（景别/运镜/转场/卡点）→ 成片，补全流水线缺的那一环</p>
+      </div>
+      <div data-page-node-id="lxoEdXub1AAlVs4LyOe0ly" style="display:flex; gap:8px; flex-shrink:0">
+        <button data-page-node-id="Q9kvCGOm8UXfFYmKM0f8R3" class="btn-ghost" id="btnExportBoard"><!--pnid:fUzPt9A5q48SpZX7bCgpKf-->导出分镜表</button>
+        <button data-page-node-id="dkAb4nHhS0riUu29wcWHLR" class="btn-primary-sm" id="btnAddBoard"><!--pnid:7jMG3ZZH0v27juPBWeQ2k0-->+ 新增镜头</button>
+      </div>
+    </div>
+    <div data-page-node-id="5fIfjLNYbppEjnG76KUfrf" class="novel-layout">
+      <aside data-page-node-id="rDUjZTuKDTaEsSV1y4a9LB" class="novel-side">
+        <div data-page-node-id="dWVlNtKvldX4dy1cDL3jrx" class="side-head"><span data-page-node-id="21A8rAWn4c4Ayfc7bqxOXx"><!--pnid:RZr9FgOudfBpBI0HVSvJ8o-->分镜</span></div>
+        <div data-page-node-id="AZ7KvGByngoZtWYXj4Ca3I" class="chapter-tree" id="boardTree"></div>
+      </aside>
+      <div data-page-node-id="Rh1TgxCKaN9vsaIkEjIRGQ" class="novel-main">
+        <div data-page-node-id="dJHtTH1siaVMxSQYF084vQ" class="shot-form">
+          <div data-page-node-id="vhQjaX24s1JyG7L5iNSHsq" class="sf-row">
+            <div data-page-node-id="jF85YNciUhiDOa0NYEK6B2" class="sf-f"><label data-page-node-id="zkFc6SElupo7Rc4y0kp8DC"><!--pnid:DVMEzFPTkuQ61tf9jyj1yE-->景别</label>
+              <select data-page-node-id="xBtRn83Q0a5QWhF0XUxgpo" class="sel" id="boardSize">
+                <option data-page-node-id="spqKOHFsxsJuxm614zWIKC"><!--pnid:3M570GE0Lv9F2GiVOAW9xI-->特写</option><option data-page-node-id="kZhAyiiTZt0xFx5P4Jvvq3"><!--pnid:VkNtG10c8jq1BHU0Jan1X7-->近景</option><option data-page-node-id="A7xSDjxZjFWiPC2gjK1TrY"><!--pnid:L1ZbGyxLad4DGKYkZjyCKj-->中景</option>
+                <option data-page-node-id="kv8TqKhE17OGLY8UI1CsAW"><!--pnid:uy4uGGRbmeBT7czG491RSF-->全景</option><option data-page-node-id="XDF1QQ8PTZ0HLqtWNgNBbJ"><!--pnid:wmWtGVgmJUPpLDC2h4zr9P-->远景</option>
+              </select></div>
+            <div data-page-node-id="g3tr8vCzSYweEwqLV4ABzS" class="sf-f"><label data-page-node-id="1lRlV2WadnLI19yJnUJlLI"><!--pnid:aYvR3fvYOHXXsLbHviUoWg-->运镜</label>
+              <select data-page-node-id="4RiwAZp3k7Aq029cWnWYQP" class="sel" id="boardMove">
+                <option data-page-node-id="HEOxV9WpQLClcMfsorRFiV"><!--pnid:iISpDSJhxGQRdRe0l9YwaC-->固定</option><option data-page-node-id="X3kT6WPbR3WExMLtn9kMoQ"><!--pnid:QaNeMa7DwMY1grkViqUaXC-->推</option><option data-page-node-id="rzn996fJlmp3MEG3FImVsJ"><!--pnid:Ezo8hcttaRpUrVSrmXpXY5-->拉</option>
+                <option data-page-node-id="NIH7sIWOiHPRhsIW2dQRNd"><!--pnid:Nlh98qLpOmjgFTv4VLeOfS-->摇</option><option data-page-node-id="dTIR2aFntxdvMl55UUX21v"><!--pnid:MKdEI1Klp4441L4OnfpkGL-->移</option><option data-page-node-id="f6PPBeW5UQyGkecLpaM6iJ"><!--pnid:pNCYdUD3RKRRxpy0ZxuE8O-->跟</option><option data-page-node-id="BDE8cdbnxL8z4mkk7pxU3Y"><!--pnid:OrvnfKrghbxyuXTWLcInMu-->俯拍</option>
+              </select></div>
+            <div data-page-node-id="0dBtswzXgqfKIQdvI5TwAX" class="sf-f"><label data-page-node-id="O91AYpXYTUtTqgxeziMHFa"><!--pnid:ekq5Yqcx6rO2DKnRuFfk0h-->时长（秒）</label>
+              <input data-page-node-id="VINB8dkR3LJnoomhKsH2a7" class="sel" id="boardDur" value="3"></div>
+          </div>
+          <div data-page-node-id="LYxpmo2kt9z25Lkgz1bZc7" class="sf-row">
+            <div data-page-node-id="2qoqx8c7Ti62IaB3Et5fFy" class="sf-f"><label data-page-node-id="VSgOPrrKIp3xCEyiQihcgX"><!--pnid:lDdngjVHPWvv0sKRXa4ss6-->转场</label>
+              <select data-page-node-id="MqSdSTmSMgCshczvCt91hP" class="sel" id="boardTrans">
+                <option data-page-node-id="TJ9VJDnbrgwUk9NO90yG9R"><!--pnid:kbpCsAxXySJ8UiQIatXJUL-->硬切</option><option data-page-node-id="zixqBQsbJocPO12A2UaQRd"><!--pnid:yBum0xay7jv4DOoDzFlIdV-->淡入淡出</option><option data-page-node-id="a0QCmUqu8FaZVhobHsfaax"><!--pnid:1dBkEIhw1JC1feks7stj1b-->叠化</option>
+                <option data-page-node-id="e4hkPrgmYGjVZ33j6p4P1t"><!--pnid:AR57M5zVvaIBLSkXQtc9mq-->遮罩</option><option data-page-node-id="zgAZZhi6X1e3N6nVURWF6s"><!--pnid:nsD5LlwqFkpGfv228FFtsF-->推拉</option><option data-page-node-id="NafS76J4Btat3Wzx7GbmLh"><!--pnid:9eLvRPHMzWqNnzHUiNoCit-->缩放</option>
+              </select></div>
+            <div data-page-node-id="FiFlMQ2G1NWKv7BF07TYe6" class="sf-f"><label data-page-node-id="uoDDVrapHFGbDdHdn6xMPn"><!--pnid:yiBhLqRf9aHbqi4UZUatpu-->音乐卡点</label>
+              <input data-page-node-id="R2rFwByABXrmE1TmWHu7Di" class="sel" id="boardBeat" placeholder="如：副歌起 / 鼓点落"></div>
+          </div>
+          <label data-page-node-id="tqg73hMxbOxlrVbTa6Ty6k" class="sf-l"><!--pnid:TNZCm6tybetyo2KTMB4PzV-->画面描述</label>
+          <textarea data-page-node-id="LGJWpLGZaQj6nqWuB3xK7a" class="editor" id="boardDesc" placeholder="谁在哪、做什么、什么表情、什么光线…" style="min-height:88px; flex:none"></textarea>
+          <label data-page-node-id="tRyHbvTsfkB75TAW0afNE2" class="sf-l"><!--pnid:HyxXwdKM1aMbsyceqd3du2-->台词 / 旁白</label>
+          <textarea data-page-node-id="lwjUL7UocH8eDGfzrlzsMM" class="editor" id="boardLine" placeholder="角色名：对白 / 或旁白文案" style="min-height:64px; flex:none"></textarea>
+          <div data-page-node-id="qFouhr4Nz6HWe7eNM309KH" class="editor-bar">
+            <div data-page-node-id="S3tLcOQzGHziXt1TkhzLC1" class="spacer"></div>
+            <button data-page-node-id="Izmtn8T0267Fqb2QwboFHE" class="btn-ghost" id="btnDelBoard"><!--pnid:UPLgN8nxDr5uzte1dKNHgK-->删除</button>
+            <button data-page-node-id="4WrE1r3jNnLuHhhbdp331Q" class="btn-primary-sm" id="btnSaveBoard"><!--pnid:Ecgbpxdw5vRnIoWRmuuXaz-->保存镜头</button>
+          </div>
+        </div>
+      </div>
+      <aside data-page-node-id="YY6yV2B47isJNrmwOl3gBr" class="novel-state">
+        <div data-page-node-id="TzozON6iQbhAmJKIuEKznz" class="side-head"><span data-page-node-id="lbd4smQUBu7ZylXCkUcwaI"><!--pnid:y2bdRBAGoKWkvEW5URyESy-->AI 编导</span></div>
+        <div data-page-node-id="dFF12TreKtGVZlzatXiKA9" class="state-block">
+          <div data-page-node-id="62w0NlvHhrWezq9pTRqhga" class="state-label"><!--pnid:DAJH4iEUvYk8pTyMWGf8yQ-->粘贴文案 / 脚本（生成分镜）</div>
+          <textarea data-page-node-id="k1LY30mDhxdiqpNCxOtZXZ" class="editor" id="boardSeed" placeholder="把短视频文案、口播稿或章节正文贴这里，AI 帮你拆成镜头方案…" style="min-height:120px; flex:none"></textarea>
+        </div>
+        <div data-page-node-id="SsNYAJVM6zMRZyNleVpMPl" class="state-block" style="display:flex; gap:8px; flex-wrap:wrap">
+          <button data-page-node-id="QapUqzOQmqcGvPfsNlwNRZ" class="btn-primary-sm" id="btnGenBoard"><!--pnid:IpWW1xnBBNwCXRAMzVnQxV-->🤖 AI 生成分镜</button>
+          <button data-page-node-id="VpX1mxmmgOrcHeeWXSTL2g" class="btn-ghost" id="btnBoardToCut"><!--pnid:hRucN2KIOWRDes6ouMcZnj-->送往成片 ▶</button>
+        </div>
+        <div data-page-node-id="oAdqf10oUUPoH7EuZ492YO" class="state-box" id="boardAiMsg" style="font-size:12px; color:var(--text-mute)"></div>
+        <div data-page-node-id="ZEBBMieVVSAjNLT6fv7Cp5" class="side-head" style="margin-top:10px"><span data-page-node-id="bP1gPl1uwV7GWmZnw6u9gk"><!--pnid:XDdhGjmkf8hhjH6udAxoiO-->镜头语言</span></div>
+        <div data-page-node-id="oQIf3ybO6WNZspLbGcbMtF" class="state-box" id="boardLang" style="font-size:12px; line-height:1.9"></div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<!--pnid:YY6ZjUjwN3IsVUBHujKDE3--><!-- ============ 模态框 ============ -->
+<div data-page-node-id="4tH94Vc4iv53NkpVp9vdSW" class="modal-mask" id="modalMask">
+  <div data-page-node-id="QsWTdqQX5gnSDDxWVE94Cz" class="modal">
+    <div data-page-node-id="t1VgOHj9RpRQzwSmpuWWIa" class="modal-head">
+      <span data-page-node-id="bpOmPoGfvq1XDP5bGSj8kT" id="modalTitle"><!--pnid:OUrQ6WlvRrl0Cbyh1j9Nql-->标题</span>
+      <button data-page-node-id="M3rdwMXYYoo4v4tgsakLhM" class="icon-btn" id="modalClose"><!--pnid:ArOtyOmhmvVb4wJ2f8NRtB-->✕</button>
+    </div>
+    <div data-page-node-id="LzEcA77fA3Tlmk9UwOrMvJ" class="modal-body" id="modalBody"></div>
+    <div data-page-node-id="sGW1nvO06zc3xIKnNQrLAr" class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<div data-page-node-id="f4IxI0ijEcip8D4TFyIvPV" class="toast" id="toast"></div>
+
+<script data-page-node-id="tchi68pAxnGfkOx1GegtTX" src="vendor/mammoth.browser.min.js"></script>
+<script data-page-node-id="TOF5gipUDdLDtgx5sNwdVX" src="vendor/pdf.min.js"></script>
+<script data-page-node-id="ll6K0HdQ0seFra5YMjkzI7" src="data.js"></script>
+<!-- 云服务 SDK（CDN，纯 HTML 项目无构建步骤）；须在 app.js 之前加载 -->
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script data-page-node-id="Cc0VCjCXFD1qTpdYGHfZkg" src="app.js"></script>
+<script src="style_extract.js"></script>
+</body>
+</html>
